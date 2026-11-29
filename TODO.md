@@ -1,6 +1,6 @@
 # TODO
 
-当前分支：`dev`，版本 `2.5.1`。
+当前分支：`dev`，版本 `2.6.0`。
 
 ## 已完成（2.4.0）
 
@@ -15,6 +15,11 @@
 - @DocumentNaming / @DocumentInclude
 - 对象映射便捷 API
 - reified 扩展迁移到 serialization-kotlin
+
+## 已完成（2.6.0）
+
+- 11 个格式配置项与行为补全、公开配置矩阵、1924 tests 通过
+- 新增 `mingli-document-all` 聚合模块
 
 ## 已完成（2.5.1）
 

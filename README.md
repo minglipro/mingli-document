@@ -60,13 +60,13 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.5.1")
+    implementation("com.mingliqiye.document.format:json:2.6.0")
 
     // 需要 Kotlin data class 时
-    implementation("com.mingliqiye.document:serialization-kotlin:2.5.1")
+    implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
 
-    // 需要 Java record 支持时（JDK 17+，2.5.1 起）
-    implementation("com.mingliqiye.document:record-support:2.5.1")
+    // 需要 Java record 支持时（JDK 17+，2.6.0 起）
+    implementation("com.mingliqiye.document:record-support:2.6.0")
 }
 ```
 
@@ -92,7 +92,7 @@ protobuf
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.5.1"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
 
     implementation("com.mingliqiye.document:core")
     implementation("com.mingliqiye.document:serialization")
@@ -110,7 +110,7 @@ Maven：
         <dependency>
             <groupId>com.mingliqiye.document</groupId>
             <artifactId>mingli-document-bom</artifactId>
-            <version>2.5.1</version>
+            <version>2.6.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -120,7 +120,7 @@ Maven：
 
 ### JPMS 模块与 module-info
 
-全部 26 个可发布模块的主 jar 都是 **Multi-Release JAR**：JDK 9+ 使用 jar 内显式的
+全部 27 个可发布模块的主 jar 都是 **Multi-Release JAR**：JDK 9+ 使用 jar 内显式的
 `META-INF/versions/9/module-info.class`（`jar --describe-module --release 9` 不再显示
 `automatic`），JDK 8 仍按 classpath 使用原有 JDK 8 字节码，行为不变：
 
@@ -131,6 +131,7 @@ Maven：
 | `jpa-hibernate` | `com.mingliqiye.document.jpa.hibernate` | ✅ 显式 `module-info`（Multi-Release） |
 | `serialization-kotlin` / `openapi` / `codegen` / `codegen-test` | `com.mingliqiye.document.serialization.kotlin` / `.openapi` / `.codegen` / `.codegen.test` | ✅ 显式 `module-info`（Multi-Release，本批新增） |
 | `record-support` | `com.mingliqiye.document.record.support` | ✅ 显式 `module-info`（Multi-Release，本批新增；JDK 17 字节码，`provides JavaRecordSupport`） |
+| `all` | `com.mingliqiye.document.all` | ✅ 显式 `module-info`（Multi-Release；聚合模块，JDK 17+） |
 
 `serialization` 依赖的 `alias-for` 自 1.0.4 起提供合法模块名
 （`Automatic-Module-Name: com.mingliqiye.utils.aliasfor`），不再是显式 `module-info` 的阻塞项。
@@ -540,6 +541,7 @@ gradle :benchmarks:jmh
 | `jpa` | JPA / Hibernate 实体注解映射 |
 | `jpa-hibernate` | Hibernate Session / EntityManager 运行期集成 |
 | `format-*` | 各格式 Mapper |
+| `all` | 全部模块聚合依赖：`mingli-document-all`（JDK 17+） |
 | `bom` | Maven BOM：`mingli-document-bom` |
 | `benchmarks` | JMH 性能基准（不发布） |
 | `fuzz` | 解析器模糊测试（不发布） |
@@ -571,6 +573,7 @@ gradle :benchmarks:jmh
 [smile](format-smile/README.md) ·
 [avro](format-avro/README.md) ·
 [protobuf](format-protobuf/README.md) ·
+[all](all/README.md) ·
 [bom](bom/README.md) ·
 [benchmarks](benchmarks/README.md) ·
 [fuzz](fuzz/README.md)
@@ -615,7 +618,7 @@ gradle publish
 
 - 目标字节码：JDK 8（`record-support` 为 JDK 17）
 - Java record：需要 JDK 17+ 运行时 + `record-support` 模块；未引入时按普通 Bean 处理
-- JPMS：全部 26 个可发布模块提供 Multi-Release 显式 `module-info`（JDK 9+），没有本库的
+- JPMS：全部 27 个可发布模块提供 Multi-Release 显式 `module-info`（JDK 9+），没有本库的
   自动模块；主 classes 仍是 JDK 8 字节码（`record-support` 为 JDK 17 字节码，仅 JDK 17+），
   JDK 8 按 classpath 使用；`record-support` / `codegen` 通过 `provides` 声明服务；`format-json` 依赖链已支持
   `jlink`（`:format-json:jlinkImage`），其余模块仍受第三方自动模块限制；
@@ -638,7 +641,7 @@ Apache License, Version 2.0。
 ## 变更记录
 
 - [CHANGELOG.md](CHANGELOG.md)
-- [1.0.0 -> 2.5.1 迁移指南](MIGRATION.md)
+- [1.0.0 -> 2.6.0 迁移指南](MIGRATION.md)
 
 ## 贡献
 

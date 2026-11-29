@@ -25,6 +25,7 @@ dependencies {
         api(project(":serialization-kotlin"))
         api(project(":codegen"))
         api(project(":openapi"))
+        api("com.mingliqiye.document:mingli-document-all:$version")
 
         api("com.mingliqiye.document.format:json:$version")
         api("com.mingliqiye.document.format:yaml:$version")

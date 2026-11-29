@@ -12,7 +12,7 @@ DocumentTypeException
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:exception:2.5.1")
+implementation("com.mingliqiye.document:exception:2.6.0")
 ```
 
 ## 说明

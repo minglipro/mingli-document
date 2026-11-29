@@ -1,6 +1,17 @@
 # Changelog
 
-## 2.6.0（未发布）
+## 2.6.0
+
+### 新增
+
+- 新增 `com.mingliqiye.document:mingli-document-all` 聚合模块，聚合全部 25 个可发布模块（JDK 17+）
+- 11 个格式模块（JSON/YAML/XML/CSV/TOML/Properties/Ion/CBOR/Smile/Avro/Protobuf）配置项补齐：
+  - 格式专属 Read/Write Feature 枚举、默认值、`enable/disable/configure`
+  - 各格式 Config/ConfigBuilder 与 Mapper 配置接入
+  - 公共 `DocumentMapperConfig` 便捷方法：命名、字符集、文件写入、限制、引用、Validator、反序列化特性
+- CBOR 读取/写出特性与底层库升级
+- YAML/CSV/TOML/Properties/Ion/Smile/Avro/Protobuf 专属配置矩阵与行为
+- 全量测试 1924
 
 ### 变更
 
@@ -15,9 +26,9 @@
 
 ### 说明
 
-- null 默认写 `xsi:nil="true"`，并自动声明 `xmlns:xsi`
 - 不输出 `type` 时，二进制、空容器、看起来像数字/布尔的字符串无法严格保真；
   需要协议保真时开启 `typeAttributes(true)`
+- 各格式配置明细见对应 `docs/formats/*.md` 与模块 README
 
 ## 2.5.1
 

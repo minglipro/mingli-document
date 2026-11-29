@@ -118,6 +118,7 @@ export default defineUserConfig({
           children: [
             '/modules/codegen.md',
             '/modules/openapi.md',
+            '/modules/all.md',
             '/modules/bom.md',
           ],
         },

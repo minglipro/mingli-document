@@ -114,10 +114,10 @@ allprojects {
             publications {
                 create<MavenPublication>("mavenJava") {
                     from(components["java"])
-                    artifactId = if (project.name.startsWith("format-")) {
-                        project.name.removePrefix("format-")
-                    } else {
-                        project.name
+                    artifactId = when {
+                        project.name == "all" -> "mingli-document-all"
+                        project.name.startsWith("format-") -> project.name.removePrefix("format-")
+                        else -> project.name
                     }
                     artifact(tasks.named("javaDocJar"))
                     artifact(tasks.named("kotlinDocJar"))
@@ -379,6 +379,7 @@ tasks.register("generateSbom") {
         publishableProjects.forEach { project ->
             val artifactId = when {
                 project.name == "bom" -> "mingli-document-bom"
+                project.name == "all" -> "mingli-document-all"
                 project.name.startsWith("format-") -> project.name.removePrefix("format-")
                 else -> project.name
             }

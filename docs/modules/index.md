@@ -25,9 +25,9 @@
 
 | 项目 | 值 |
 |---|---|
-| 当前版本 | `2.5.1`（根 `gradle.properties` 的 `projectVersion`）；`record-support` 为 2.5.1 新增 |
+| 当前版本 | `2.6.0`（根 `gradle.properties` 的 `projectVersion`）；`record-support` 为 2.6.0 新增 |
 | 目标字节码 | JDK 8（`jvmVersion=8`）；`record-support` 为 JDK 17 |
-| 构建 Kotlin | 2.5.1（根 `build.gradle.kts`） |
+| 构建 Kotlin | 2.6.0（根 `build.gradle.kts`） |
 | KSP | `2.0.0-1.0.21`（仅 `codegen` 与使用方需要） |
 | 构建工具 | Gradle 8.x（仓库自带 wrapper） |
 | 许可证 | Apache License 2.0 |
@@ -60,6 +60,7 @@
 |---|---|---|---|
 | [`codegen`](./codegen.md) | `com.mingliqiye.document:codegen` | KSP 编译期代码生成（枚举转换器 + `DocumentModule`） | KSP `symbol-processing-api`（实现依赖） |
 | [`openapi`](./openapi.md) | `com.mingliqiye.document:openapi` | 由 `DocumentSchema` 生成 OpenAPI 3.0 文档 | `schema`、`core`、`exception` |
+| [`all`](./all.md) | `com.mingliqiye.document:mingli-document-all` | 全部可发布模块聚合依赖（JDK 17+） | 全部 25 个模块 |
 | [`bom`](./bom.md) | `com.mingliqiye.document:mingli-document-bom` | Maven BOM，统一依赖版本 | 无（`java-platform`） |
 
 ### 扩展模块
@@ -161,8 +162,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.5.1")
-    implementation("com.mingliqiye.document:serialization-kotlin:2.5.1")
+    implementation("com.mingliqiye.document.format:json:2.6.0")
+    implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
 }
 ```
 
@@ -170,7 +171,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.5.1"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
 
     implementation("com.mingliqiye.document:core")
     implementation("com.mingliqiye.document:serialization")

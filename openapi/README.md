@@ -10,7 +10,7 @@
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:openapi:2.5.1")
+implementation("com.mingliqiye.document:openapi:2.6.0")
 ```
 
 ## 主要 API

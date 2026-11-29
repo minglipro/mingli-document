@@ -307,6 +307,13 @@
 - Gitea CI / Maven Central：已放弃
 - 私服 / GitHub Release 已发布
 
+## 2.6.0 交付状态
+
+- 新增 `mingli-document-all` 聚合模块
+- 11 个格式模块配置项与行为补全
+- 全量构建 1924 tests 通过
+- master / v2.6.0 发布
+
 ## 2.5.1 交付状态
 
 - 修复 YAML / JSON `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性时的类型错误
