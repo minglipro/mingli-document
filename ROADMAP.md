@@ -111,7 +111,7 @@
 - [x] SHA-256 校验和
 - [x] CycloneDX JSON SBOM
 - [x] JPMS 自动模块名（`Automatic-Module-Name`，所有可发布 jar）
-- [x] JPMS `module-info`（Multi-Release jar：全部 26 个可发布模块；`record-support` 为 JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP 处理器，见 docs/guide/jpms.md）
+- [x] JPMS `module-info`（Multi-Release jar：全部 28 个可发布模块；`record-support` 为 JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP 处理器，见 docs/guide/jpms.md）
 - [x] GraalVM Native Image 实测通过（GraalVM JDK21 + VS BuildTools + Windows SDK）
 
 > 已放弃：Gitea CI、Maven Central。
@@ -129,7 +129,8 @@
 | 第五批 | 2.3.0 | JPA、显式 MR-JAR、Native Image 实测 | 完成 |
 | 第六批 | 2.4.0 | 对象映射 API、反序列化/命名/包含注解、JPMS 全量 | 完成 |
 | 第七批 | 2.5.0 | record-support、jlink、Hibernate 细节、native-image CI | 完成 |
-| 后续 | 2.6.0 | 第三方依赖显式模块化、扩大 jlink 范围 | 规划中 |
+| 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
+| 后续 | 2.7.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
 
 ---
 
@@ -267,7 +268,7 @@
 
 ## dev 开发状态
 
-- JPMS：全部 26 个可发布模块（含本批 `serialization-kotlin` / `record-support` / `codegen` /
+- JPMS：全部 28 个可发布模块（含本批 `serialization-kotlin` / `record-support` / `codegen` /
   `codegen-test` / `openapi`）为 Multi-Release JAR，JDK 9+ 使用显式 `module-info`，不再有
   本库自动模块；JDK 8 字节码、classpath 用法与自动模块名保持不变。`record-support` 为
   JDK 17 字节码并通过 `provides JavaRecordSupport` 提供 record 支持；`codegen` 通过
@@ -309,10 +310,16 @@
 
 ## 2.6.0 交付状态
 
-- 新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块
-- 11 个格式模块配置项与行为补全
+- 11 个格式模块（JSON/YAML/XML/CSV/TOML/Properties/Ion/CBOR/Smile/Avro/Protobuf）
+  的 Read/Write Feature、Config/Builder、公共配置便捷方法与行为补全
+- 新增 `mingli-document-all`（25 个模块，JDK 17+）聚合模块
+- 新增 `mingli-document-jdk8-all`（21 个 JDK 8 模块）聚合模块
+- BOM 收录两个聚合模块
+- XML 默认不输出 `type`，新增 null/xsi:nil/空元素配置
+- JPMS 显式模块增至 28 个
+- 注释与 Markdown 文档清理
 - 全量构建 1909 tests 通过
-- master / v2.6.0 发布
+- master / v2.6.0 / 私服 / GitHub Release / 文档站点发布
 
 ## 2.5.1 交付状态
 

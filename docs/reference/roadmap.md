@@ -120,7 +120,7 @@
 - [x] SHA-256 校验和
 - [x] CycloneDX JSON SBOM
 - [x] JPMS 自动模块名（`Automatic-Module-Name`）
-- [x] JPMS `module-info`（Multi-Release jar：全部 26 个可发布模块；`record-support` 为
+- [x] JPMS `module-info`（Multi-Release jar：全部 28 个可发布模块；`record-support` 为
   JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP
   处理器，见 [JPMS 指南](../guide/jpms.md)）
 - [x] GraalVM Native Image（GraalVM JDK 21 + VS BuildTools + Windows SDK 实测）
@@ -141,7 +141,8 @@
 | 第五批 | 2.3.0 | JPA、显式 MR-JAR、Native Image 实测 | 完成 |
 | 第六批 | 2.4.0 | 对象映射 API、反序列化/命名/包含注解、JPMS 全量 | 完成 |
 | 第七批 | 2.5.0 | record-support、jlink、Hibernate 细节、native-image CI | 完成 |
-| 后续 | 2.6.0 | 第三方依赖显式模块化、扩大 jlink 范围 | 规划中 |
+| 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
+| 后续 | 2.7.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
 
 > 原 1.x 的「第二批～第五批」已经通过后续版本完成，不再按原表单独收口；
 > 上表按实际发布版本重新组织。
@@ -279,32 +280,21 @@
 |---|---|---|
 | 2 | `jlink` 支持：`format-json` 链已实测，其余受第三方自动模块限制 | 阶段 6 |
 
-> 2.4.0 已发布；`2.5.0` 已发布。
+> 2.5.0 / 2.5.1 已发布；当前状态为 2.6.0。
 
 > 仓库根的 `TODO.md` 记录了更细粒度的待办项，本表只列路线图级目标。
 
 
-## 当前状态（2.5.1）
+## 当前状态（2.6.0）
 
-- 修复 YAML / JSON `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性时的类型错误
-- 新增 YAML 与 serialization-kotlin 回归测试
-- 全量构建 1632 tests 通过
-
-- **Java record 支持独立为 `record-support` 模块**（JDK 17+ 字节码）：`serialization`
-  不再内嵌 record 反射探测，改为公共 `JavaRecordSupport` SPI + `ServiceLoader`；
-  JDK 17+ 应用需额外引入 `com.mingliqiye.document:record-support`，未引入或运行在
-  JDK 8-15 时安全降级为普通 Bean 行为
-- 删除 `:serialization:recordTest`；record 映射测试迁移到 `:record-support:test`
-  （JDK 17 工具链）
-- BOM 纳入 `record-support`；GraalVM 运行期初始化参数改指 `JavaRecordSupportLoader`
-- **JPMS 全部 26 个可发布模块显式化**：补齐 `serialization-kotlin` / `record-support` /
-  `codegen` / `codegen-test` / `openapi` 的 Multi-Release `module-info`；`record-support`
-  提供 `provides JavaRecordSupport`，`codegen` 提供 KSP `provides SymbolProcessorProvider`
-- JPA 剩余映射细节：`@Convert(attributeName)` 嵌套路径、关系属性 `@Convert`、
-  `@MapKeyJoinColumn` 实体 Map 键（`@EmbeddedId`/`@IdClass` 复合主键文本）、
-  jpa-hibernate 复合主键关联引用解析；classpath 扫描评估为不实现（保持显式注册）
-- 已验证：`:serialization:ktlintFormat :serialization:test :record-support:ktlintFormat
-  :record-support:test` 通过；`:jpa:build :jpa-hibernate:build` 通过
+- 11 个格式模块配置项与行为补全：Read/Write Feature、Config/Builder、公共配置便捷方法
+- 新增 `mingli-document-all` 聚合模块（25 个模块，JDK 17+）
+- 新增 `mingli-document-jdk8-all` 聚合模块（21 个 JDK 8 模块）
+- BOM 收录两个聚合模块；JPMS 显式模块增至 28 个
+- XML 默认不输出 `type`，新增 null/xsi:nil/空元素配置
+- 注释与文档中的外部实现名称清理
+- 全量构建 1909 tests 通过
+- master / v2.6.0 / 私服 / GitHub Release / 文档站点发布
 
 ## 状态说明
 
