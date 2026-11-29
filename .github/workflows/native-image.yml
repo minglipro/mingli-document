@@ -19,6 +19,9 @@ concurrency:
   group: native-image-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   native-image:
     runs-on: ubuntu-latest
