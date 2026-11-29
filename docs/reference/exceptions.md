@@ -142,7 +142,7 @@ public class DocumentSerializationException @JvmOverloads constructor(
 | 多态类型缺失/未知/类型属性非字符串 | 类型属性名与值 |
 | 值类转账失败 | `Cannot box/unbox value class ...` |
 | 转换器实例化/执行失败 | `Cannot instantiate converter ...` / cause |
-| Kotlin value class / sealed 不支持 | 见 [serialization-kotlin](../modules/serialization-kotlin.md) |
+| Kotlin value class / sealed 不支持 | 见 [kotlin-module](../modules/kotlin-module.md) |
 
 ### format-json
 

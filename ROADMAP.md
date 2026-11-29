@@ -111,7 +111,7 @@
 - [x] SHA-256 校验和
 - [x] CycloneDX JSON SBOM
 - [x] JPMS 自动模块名（`Automatic-Module-Name`，所有可发布 jar）
-- [x] JPMS `module-info`（Multi-Release jar：全部 28 个可发布模块；`record-support` 为 JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP 处理器，见 docs/guide/jpms.md）
+- [x] JPMS `module-info`（Multi-Release jar：全部 29 个可发布模块；`record-support` 为 JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP 处理器，见 docs/guide/jpms.md）
 - [x] GraalVM Native Image 实测通过（GraalVM JDK21 + VS BuildTools + Windows SDK）
 
 > 已放弃：Gitea CI、Maven Central。
@@ -130,7 +130,8 @@
 | 第六批 | 2.4.0 | 对象映射 API、反序列化/命名/包含注解、JPMS 全量 | 完成 |
 | 第七批 | 2.5.0 | record-support、jlink、Hibernate 细节、native-image CI | 完成 |
 | 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
-| 后续 | 2.7.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
+| 第九批 | 2.7.0 | contract 模块、Mapper API/实现拆分、kotlin-module 改名、DocumentEnum | 完成 |
+| 后续 | 2.8.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
 
 ---
 
@@ -268,7 +269,7 @@
 
 ## dev 开发状态
 
-- JPMS：全部 28 个可发布模块（含本批 `serialization-kotlin` / `record-support` / `codegen` /
+- JPMS：全部 29 个可发布模块（含本批 `kotlin-module` / `record-support` / `codegen` /
   `codegen-test` / `openapi`）为 Multi-Release JAR，JDK 9+ 使用显式 `module-info`，不再有
   本库自动模块；JDK 8 字节码、classpath 用法与自动模块名保持不变。`record-support` 为
   JDK 17 字节码并通过 `provides JavaRecordSupport` 提供 record 支持；`codegen` 通过
@@ -300,13 +301,23 @@
 - TOML parseCommented / formatCommented
 - 显式 MR-JAR module-info 扩展到 21 个模块
 - 对象映射便捷 API：readTree / writeTree / readValue / writeValueAs* / readerFor / writer
-- Kotlin reified 扩展迁移到 serialization-kotlin
+- Kotlin reified 扩展迁移到 kotlin-module
 - DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES
 - @DocumentNaming / @DocumentInclude 类级与字段级注解
 - DocumentModule 的 converter/serializer/deserializer 注册完善
 - 全量构建 1566 tests 通过
 - Gitea CI / Maven Central：已放弃
 - 私服 / GitHub Release 已发布
+
+## 2.7.0 交付状态
+
+- 新增 `contract` 模块，`annotation` 只保留注解
+- `DocumentMapperApi` 拆分为六个方向/形态接口，`DocumentMapper` 实现拆分
+- `serialization-kotlin` 改名为 `kotlin-module`（包名不变）
+- 新增 `DocumentEnum<T>` 枚举值接口
+- JPMS 显式模块增至 29 个
+- 全量构建 1918 tests 通过
+- master / v2.7.0 / 私服 / GitHub Release / 文档站点发布
 
 ## 2.6.0 交付状态
 
@@ -324,7 +335,7 @@
 ## 2.5.1 交付状态
 
 - 修复 YAML / JSON `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性时的类型错误
-- 新增 YAML 与 serialization-kotlin 回归测试
+- 新增 YAML 与 kotlin-module 回归测试
 - 全量构建 1632 tests 通过
 - master / v2.5.1 发布
 

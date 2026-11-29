@@ -11,4 +11,4 @@ package com.mingliqiye.document.serialization
 public interface DocumentBaseConverter<T> :
     DocumentBaseSerializer<T>,
     DocumentBaseDeserializer<T>,
-    com.mingliqiye.document.annotation.DocumentBaseConverter<T>
+    com.mingliqiye.document.contract.DocumentBaseConverter<T>

@@ -7,7 +7,7 @@ import java.lang.reflect.Type
  * [InstantiationContext] 默认实现。
  */
 internal class DefaultInstantiationContext(
-    private val mapper: DocumentMapper,
+    private val mapper: DocumentMapperCore,
     override val path: String,
 ) : InstantiationContext {
 

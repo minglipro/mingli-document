@@ -16,7 +16,7 @@ Java record 支持模块（JDK 17+）。
 
 ```kotlin
 // JDK 17+
-implementation("com.mingliqiye.document:record-support:2.6.0")
+implementation("com.mingliqiye.document:record-support:2.7.0")
 ```
 
 `record-support` 依赖 `serialization`，因此引入本模块后不需要再单独声明
@@ -136,7 +136,7 @@ com.mingliqiye.document.serialization.record.Jdk17RecordSupport` 提供服务实
   这是刻意的安全降级，不是 bug；
 - SPI 只负责「识别 record + 读取组件元数据」，record 的序列化/反序列化规则仍由
   `serialization` 统一实现，本模块不提供额外的映射配置；
-- 与 Kotlin data class 支持（`serialization-kotlin`）互不影响。
+- 与 Kotlin data class 支持（`kotlin-module`）互不影响。
 
 ## 构建
 

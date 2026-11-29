@@ -50,7 +50,7 @@ val bean = yaml.parse(yamlText, User::class.java)
 | `annotation` | 格式无关注解 |
 | `exception` | 异常基类 |
 | `serialization` | DocumentMapper、Bean 映射、Token、配置 |
-| `serialization-kotlin` | Kotlin data class / value class / sealed |
+| `kotlin-module` | Kotlin data class / value class / sealed |
 | `schema` | 格式无关 Schema |
 | `codegen` | KSP 编译期代码生成 |
 | `openapi` | OpenAPI 3.0 生成 |
@@ -67,4 +67,4 @@ val bean = yaml.parse(yamlText, User::class.java)
 
 ## 版本
 
-当前文档对应 `2.6.0`。历史变更见 [CHANGELOG](./reference/changelog.md)。
+当前文档对应 `2.7.0`。历史变更见 [CHANGELOG](./reference/changelog.md)。

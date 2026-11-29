@@ -19,13 +19,14 @@ kotlin {
 
 dependencies {
     api(project(":annotation"))
+    api(project(":contract"))
     api(project(":exception"))
     api(project(":core"))
     api(project(":schema"))
     api(project(":schema-registry"))
     api(project(":jdbc"))
     api(project(":serialization"))
-    api(project(":serialization-kotlin"))
+    api(project(":kotlin-module"))
     api(project(":codegen"))
     api(project(":openapi"))
 

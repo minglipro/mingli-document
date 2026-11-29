@@ -12,11 +12,11 @@ import java.nio.file.Path
 /**
  * Kotlin 专用的文档映射扩展函数。
  *
- * 这些 API 依赖 `reified` 类型参数，因此放在 `serialization-kotlin` 模块，
+ * 这些 API 依赖 `reified` 类型参数，因此放在 `kotlin-module` 模块，
  * 不进入纯 Java 的 `serialization` 模块。使用前需要添加：
  *
  * ```kotlin
- * implementation("com.mingliqiye.document:serialization-kotlin")
+ * implementation("com.mingliqiye.document:kotlin-module")
  * ```
  *
  * 非 reified 版本仍然位于 [DocumentMapperApi]。

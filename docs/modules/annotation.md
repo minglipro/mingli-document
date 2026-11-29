@@ -1,11 +1,12 @@
 # annotation 模块
 
-`annotation` 是格式无关的注解模块，只包含注解类型和三个标记接口，不依赖任何其他模块。
+`annotation` 是格式无关的注解模块，只包含注解类型；公共接口已拆分到 `contract` 模块。
 `serialization` 与各 `format-*` 模块通过反射读取这些注解，决定字段名、忽略、转换器、
 多态类型、实例化方式、日期/数字格式等行为。
 
 - 坐标：`com.mingliqiye.document:annotation`
-- 当前版本：`2.6.0`
+- 依赖：`com.mingliqiye.document:contract`（`api`）
+- 当前版本：`2.7.0`
 - 包名：`com.mingliqiye.document.annotation`
 - 目标字节码：JDK 8
 - 保留策略：除 `@DocumentEnumCodec` 外全部为 `RUNTIME`
@@ -28,19 +29,22 @@
 ## 依赖关系
 
 ```text
-annotation（零依赖）
+contract（零依赖）
+   ▲ api
+   │
+annotation
    ▲ api
    │
 serialization ── api ── core ── api ── exception
    ▲
    │ implementation
-serialization-kotlin
+kotlin-module
 ```
 
 - `serialization` 通过 `api(project(":annotation"))` 暴露注解，使用方无需单独声明；
-- `annotation` 中的 `DocumentBaseConverter` / `DocumentBaseSerializer` /
-  `DocumentBaseDeserializer` 只是**标记接口**，真正的方法接口在 `serialization` 并继承
-  它们（避免注解模块反向依赖 `serialization`）。
+- `contract` 中的 `DocumentBaseConverter` / `DocumentBaseSerializer` /
+  `DocumentBaseDeserializer` / `DocumentEnum` 是格式无关公共接口；真正的方法接口在
+  `serialization` 并继承它们。
 
 ## 注解总表
 
@@ -447,7 +451,7 @@ class Bean {
 注意：`@DocumentConverter` / `@DocumentSerializer` / `@DocumentDeserializer` 的目标包含
 getter/setter，**不包含** `VALUE_PARAMETER`；`@DocumentCreator` 的参数名需要
 `@DocumentName` 写在构造参数上；value class 的注解规则见
-[serialization-kotlin](./serialization-kotlin.md)。
+[kotlin-module](./kotlin-module.md)。
 
 ## 扩展点
 

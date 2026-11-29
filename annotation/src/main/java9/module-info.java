@@ -9,6 +9,7 @@
  */
 module com.mingliqiye.document.annotation {
     requires transitive kotlin.stdlib;
+    requires transitive com.mingliqiye.document.contract;
 
     exports com.mingliqiye.document.annotation;
 }

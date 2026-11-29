@@ -5,7 +5,7 @@
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-all:2.6.0")
+implementation("com.mingliqiye.document:mingli-document-all:2.7.0")
 ```
 
 ## 内容
@@ -13,7 +13,7 @@ implementation("com.mingliqiye.document:mingli-document-all:2.6.0")
 ```text
 annotation / exception / core / schema / schema-registry / validation
 jdbc / jpa / jpa-hibernate
-serialization / serialization-kotlin / record-support
+serialization / kotlin-module / record-support
 codegen / openapi
 11 个 format-* 模块
 ```

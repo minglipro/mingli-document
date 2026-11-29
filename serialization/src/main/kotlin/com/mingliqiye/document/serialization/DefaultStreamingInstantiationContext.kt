@@ -6,7 +6,7 @@ import java.lang.reflect.Type
  * [StreamingInstantiationContext] 默认实现。
  */
 internal class DefaultStreamingInstantiationContext(
-    private val mapper: DocumentMapper,
+    private val mapper: DocumentMapperCore,
     override val path: String,
 ) : StreamingInstantiationContext {
 

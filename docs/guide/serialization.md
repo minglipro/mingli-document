@@ -4,7 +4,7 @@ title: Bean 序列化
 
 # Bean 序列化
 
-> 本页覆盖 `serialization` 与 `serialization-kotlin` 两个模块的全部映射规则：
+> 本页覆盖 `serialization` 与 `kotlin-module` 两个模块的全部映射规则：
 > Bean 识别、注解、构造器 / Builder / record、Kotlin data class、命名策略、
 > null 与缺字段、多态、merge、自定义转换器与模块。
 
@@ -94,10 +94,10 @@ Mapper 会把字段、getter（`getXxx$annotations`）等处的注解合并到�
 | `Byte/Short/Int/Long/Float/Double` 及包装 | 数字，越界/精度不符抛异常 |
 | `BigDecimal` / `BigInteger` | 精确数字 |
 | `ByteArray` | `BinaryNode` / Base64 字符串（取决于格式与上下文） |
-| 枚举 | 文档字符串 == 枚举 `name()`（大小写敏感，未知值抛异常） |
+| 枚举 | 默认文档字符串 == 枚举 `name()`；实现 `DocumentEnum<T>` 时按 `getEnumValue()` 匹配（大小写敏感，未知值抛异常） |
 | 数组 `T[]` | `ArrayNode` |
 | `Collection` / `List` / `Set` / `Queue` | `ArrayNode`；集合实现类会尝试实例化，失败则回退标准集合 |
-| `Map<K, V>` | `ObjectNode`；key 支持 String、枚举、Boolean、整数、浮点、BigDecimal/BigInteger |
+| `Map<K, V>` | `ObjectNode`；key 支持 String、枚举（含 `DocumentEnum` 值）、Boolean、整数、浮点、BigDecimal/BigInteger |
 | 嵌套 Bean | `ObjectNode` |
 | `Node` / `ObjectNode` / ... | 直接取文档树，不做类型转换 |
 | `Any` / `Object` | 解析为 `Node` |
@@ -111,7 +111,7 @@ Java 类型与 Node 的对应（写出方向）：
 | `CharSequence` / `Char` | `StringNode` |
 | `Boolean` | `BooleanNode` |
 | `Byte/Short/Int/Long/BigInteger/BigDecimal/Float/Double` | `NumberNode`（`Float/Double` 必须是有限值） |
-| 枚举 | `StringNode(value.name)` |
+| 枚举 | 默认 `StringNode(value.name)`；实现 `DocumentEnum<T>` 时写出 `getEnumValue()` 的文档值 |
 | `Map` | `ObjectNode`，key 用 `toString()`，`null` key 写成 `"null"` |
 | `Iterable` | `ArrayNode` |
 | `Array<*>` / 反射数组 | `ArrayNode` |
@@ -347,7 +347,7 @@ Mapper 会自动识别 record 组件：
 
 ```kotlin
 // 依赖：serialization（或任一格式模块）+ record-support（JDK 17+）
-implementation("com.mingliqiye.document:record-support:2.6.0")
+implementation("com.mingliqiye.document:record-support:2.7.0")
 ```
 
 ```java
@@ -416,7 +416,7 @@ public final class ReadOnlyUser {
 ### 引入模块
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
+implementation("com.mingliqiye.document:kotlin-module:2.7.0")
 ```
 
 ```kotlin
@@ -800,7 +800,7 @@ class Order {
 ```
 
 - `@DocumentConverter` 只接受**双向** `DocumentBaseConverter`；单向实现请用
-  `@DocumentSerializer` / `@DocumentDeserializer`（2.6.0 收紧的行为）；
+  `@DocumentSerializer` / `@DocumentDeserializer`（2.7.0 收紧的行为）；
 - 转换器必须有**无参构造器**，或声明为 Kotlin `object`（通过 `INSTANCE` 取单例）；
 - 转换器实例按类型缓存在 Mapper 内，**必须无状态**，不要在转换器里保存请求级数据；
 - 内置的日期/数字格式转换器内部对 `SimpleDateFormat` / `DecimalFormat` 做了同步，

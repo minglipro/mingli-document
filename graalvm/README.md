@@ -27,7 +27,7 @@
 | `annotation` / `exception` / `core` | ✅ 无需额外配置 | 纯数据/异常类，库 jar 已内嵌最小配置 |
 | `serialization` | ✅ 需要用户补充配置 | Bean 映射依赖反射，用户模型类必须注册（见第 4 节） |
 | `format-*`（json/yaml/xml/cbor/ion/smile/csv/toml/properties/protobuf/avro） | ✅ 无需额外配置 | 通过 `JsonMapper()` 等具体类显式实例化，没有运行期 SPI/ServiceLoader，全部静态可达 |
-| `serialization-kotlin` | ⚠️ 未验证 | 依赖 `kotlin-reflect`，镜像更大且需要 Kotlin 数据类构造器注册 |
+| `kotlin-module` | ⚠️ 未验证 | 依赖 `kotlin-reflect`，镜像更大且需要 Kotlin 数据类构造器注册 |
 | `validation` | ⚠️ 需额外配置 | Jakarta Bean Validation Provider 由 ServiceLoader 查找，建议用 tracing agent 采集 |
 | `codegen`（KSP/注解处理器） | ✅ 构建期工具 | 不进入运行期镜像 |
 | `schema` / `openapi` / `jdbc` / `schema-registry` | ⚠️ 未验证 | 不含在本目录的 smoke 范围内 |
@@ -171,8 +171,8 @@ plugins {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document:serialization:2.6.0")
-    implementation("com.mingliqiye.document.format:json:2.6.0")
+    implementation("com.mingliqiye.document:serialization:2.7.0")
+    implementation("com.mingliqiye.document.format:json:2.7.0")
 }
 
 application {
@@ -327,9 +327,9 @@ graalvmNative {
 外部字符串间接使用、代码中没有静态引用，需要保证该枚举类可达（例如在应用代码中直接引用它，
 或按 4.1 注册反射）。
 
-### 4.6 Kotlin data class（serialization-kotlin，可选模块）
+### 4.6 Kotlin data class（kotlin-module，可选模块）
 
-`serialization-kotlin` 依赖 `kotlin-reflect` 读取 Kotlin 元数据与主构造器，除了 4.1 的注册外，
+`kotlin-module` 依赖 `kotlin-reflect` 读取 Kotlin 元数据与主构造器，除了 4.1 的注册外，
 还需要 `kotlin-reflect` 及其内部元数据的可达性；这一步本仓库**未验证**。建议直接使用 tracing
 agent 采集，或暂时用 Java 风格可变 Bean 替代不可变 Kotlin 数据类。
 
@@ -447,7 +447,7 @@ schema 为准；也可直接用 tracing agent 生成对应条目。）
    第 4 节注册 + tracing agent 为准，并在 CI 中加入 native 冒烟测试（`nativeTest` 或运行镜像）。
 4. **注解反射比常见框架更敏感**：库会遍历元素上的全部注解并读取注解方法，任何一个未注册的
    注解类型都可能让整个映射失败（见 4.2）。
-5. **`serialization-kotlin` 未验证**：`kotlin-reflect` 体积大、元数据注册复杂，建议本阶段在
+5. **`kotlin-module` 未验证**：`kotlin-reflect` 体积大、元数据注册复杂，建议本阶段在
    native 场景使用 Java 风格 Bean 或先做 PoC。
 6. **字符集 / Locale / 时区数据默认被裁剪**，使用非默认值时按第 7 节加参数，否则运行期会抛
    `UnsupportedCharsetException` / 缺少时区的异常。
@@ -466,7 +466,7 @@ schema 为准；也可直接用 tracing agent 生成对应条目。）
 
 1. `gradle --offline :core:jar :serialization:jar` 构建成功；
    `core` / `serialization` jar 内已包含 `META-INF/native-image/**` 资源
-   （可用 `jar tf core/build/libs/core-2.6.0.jar` 查看）。
+   （可用 `jar tf core/build/libs/core-2.7.0.jar` 查看）。
 2. 本目录下所有 JSON 配置文件均通过 JSON 解析校验，字段符合
    [reflect-config-schema](https://www.graalvm.org/docs/reference-manual/native-image/assets/reflect-config-schema-v1.1.0.json)
    中的已有配置项。

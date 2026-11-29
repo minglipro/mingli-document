@@ -5,15 +5,15 @@
 ## Maven 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-all:2.6.0")
+implementation("com.mingliqiye.document:mingli-document-all:2.7.0")
 ```
 
 ## 聚合内容
 
 ```text
-annotation / exception / core / schema / schema-registry / validation
+contract / annotation / exception / core / schema / schema-registry / validation
 jdbc / jpa / jpa-hibernate
-serialization / serialization-kotlin / record-support
+serialization / kotlin-module / record-support
 codegen / openapi
 11 个 format-* 模块
 ```
@@ -32,5 +32,5 @@ codegen / openapi
 ```text
 com.mingliqiye.document.all
   exports com.mingliqiye.document.all
-  requires transitive 全部 25 个可发布模块
+  requires transitive 全部 26 个可发布模块
 ```

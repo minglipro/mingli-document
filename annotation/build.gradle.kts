@@ -9,6 +9,7 @@ kotlin {
 }
 
 dependencies {
+    api(project(":contract"))
     testImplementation(kotlin("test"))
 }
 

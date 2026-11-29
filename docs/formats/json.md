@@ -10,14 +10,14 @@ description: format-json 模块：JsonMapper、JsonConfig、参考实现 2.15.3 
 ## Maven 坐标与依赖
 
 ```kotlin
-implementation("com.mingliqiye.document.format:json:2.6.0")
+implementation("com.mingliqiye.document.format:json:2.7.0")
 ```
 
 | 项 | 值 |
 |---|---|
 | groupId | `com.mingliqiye.document.format` |
 | artifactId | `json` |
-| 版本 | `2.6.0`（由根 `gradle.properties` 的 `projectVersion` 决定） |
+| 版本 | `2.7.0`（由根 `gradle.properties` 的 `projectVersion` 决定） |
 | 传递依赖 | `core`、`exception`、`serialization` |
 | 第三方依赖 | `第三方底层库坐标.core:JSON Token 底层库:2.15.3` |
 | 字节码 | JDK 8 |
@@ -272,7 +272,7 @@ import com.mingliqiye.document.serialization.kotlin.kotlinModule
 
 val mapper = JsonMapper.builder()
     .config(JsonConfig.builder().pretty(true).build())
-    .addModule(kotlinModule())   // 需要 serialization-kotlin 模块
+    .addModule(kotlinModule())   // 需要 kotlin-module 模块
     .build()
 ```
 
@@ -586,7 +586,7 @@ public class JsonDemo {
 
 ### 13. Kotlin data class
 
-需要 `serialization-kotlin` 模块：
+需要 `kotlin-module` 模块：
 
 ```kotlin
 import com.mingliqiye.document.format.json.JsonMapper

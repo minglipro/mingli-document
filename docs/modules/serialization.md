@@ -1,14 +1,16 @@
 # serialization 模块
 
 `serialization` 是库的核心映射模块：它定义 `DocumentMapper` / `DocumentMapperApi`，
+`DocumentMapperApi` 按序列化/反序列化方向与文本/流形态拆分为六个父接口；
+`DocumentMapper` 直接继承 `DocumentMapperCore` 并实现 `DocumentMapperApi`；节点/Bean 引擎按职责拆分到同包 internal 文件，不引入多余抽象层。
 负责 Java Bean、集合、Map、泛型与 `Node` 树之间的双向转换，并提供注解处理、命名策略、
 多态、构造器/Builder 实例化、合并、`$ref`、Token 与流式读写、安全限制等能力。
 
 - 坐标：`com.mingliqiye.document:serialization`
-- 当前版本：`2.6.0`
+- 当前版本：`2.7.0`
 - 包名：`com.mingliqiye.document.serialization`
 - 目标字节码：JDK 8
-- 公开依赖：`core`、`exception`、`annotation`、`com.mingliqiye.utils.aliasfor:alias-for:1.0.3`；Java record 额外依赖可选模块 `record-support`（JDK 17+，2.6.0 起）
+- 公开依赖：`core`、`exception`、`annotation`、`com.mingliqiye.utils.aliasfor:alias-for:1.0.3`；Java record 额外依赖可选模块 `record-support`（JDK 17+，2.7.0 起）
 - 测试依赖：`format-json`（仅测试用）
 
 ## 职责
@@ -32,12 +34,12 @@ annotation ──api──┐
 exception ──api───┼── api ── serialization ── api ── record-support（JDK 17，提供 SPI 实现）
 core ───────api───┘                 │
 alias-for ──api─────────────────────┘
-                                    └── api ── serialization-kotlin
+                                    └── api ── kotlin-module
 ```
 
 - `format-*` 继承 `DocumentMapper` / `BinaryDocumentMapper`，通过构造器注入
   `parseText`/`writeText`（或 `parseBytes`/`writeBytes`），不接触映射逻辑；
-- `serialization-kotlin` 通过 `DocumentModule` 注入实例化策略与属性元数据解析器；
+- `kotlin-module` 通过 `DocumentModule` 注入实例化策略与属性元数据解析器；
   `record-support`（JDK 17+）实现 `JavaRecordSupport` SPI 并由 `ServiceLoader` 加载；
   `serialization` 不依赖具体格式（唯一格式依赖在测试范围）。
 
@@ -87,7 +89,7 @@ alias-for ──api────────────────────�
 
 Kotlin 的 reified 扩展（`parse<T>(String/ByteArray/File/Path/InputStream/Reader)`、
 `fromNode<T>(node)`、`convert<T>(source)`、`readerFor<T>()`）位于
-`serialization-kotlin` 模块的 `com.mingliqiye.document.serialization.kotlin` 包，
+`kotlin-module` 模块的 `com.mingliqiye.document.serialization.kotlin` 包，
 例如 `mapper.parse<List<User>>(text)`；非 reified 版本仍在 `DocumentMapperApi`。
 
 ## DocumentMapper 额外 API
@@ -233,7 +235,7 @@ strict.isEnabled(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES) // true
 基本类型及包装类型、`String`、枚举、`BigDecimal`/`BigInteger`、数组、`Collection`、
 `Map`；标准 Java Bean（getter/setter 或 public 字段 + 无参构造）；`@DocumentCreator`
 构造器注入；`@DocumentBuilder`/`@DocumentBuild`；Java record（JDK 17+ 运行时、需 `record-support`）；只读属性；
-显式注册的多态类型；Kotlin data class / value class / sealed（需 `serialization-kotlin`）。
+显式注册的多态类型；Kotlin data class / value class / sealed（需 `kotlin-module`）。
 
 ## 功能详解
 
@@ -454,7 +456,7 @@ println(mapper.fromNode(node, User::class.java).userName) // 小于
 - 多态只使用显式注册表，不会反射扫描子类（Kotlin sealed 由 `kotlinSealedSubtypes` 展开）；
 - 自定义转换器在 Mapper 内缓存实例，必须无状态；
 - `namingStrategy` 不作用于 Kotlin data class 构造参数（见
-  [serialization-kotlin](./serialization-kotlin.md)）；
+  [kotlin-module](./kotlin-module.md)）；
 - Java record 支持依赖 JDK 17+ 运行时与 `record-support` 模块；主代码仍按 JDK 8 编译；二进制 Mapper
   不支持 `Reader`/`Writer` 重载；内置序列化深度上限 128；
 - `DocumentMapperApi` 默认的 `parse(ByteArray)` / `formatBytes` 抛
@@ -463,11 +465,11 @@ println(mapper.fromNode(node, User::class.java).userName) // 小于
 ## 坐标与构建
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization:2.6.0")
-implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0")) // 或使用 BOM
+implementation("com.mingliqiye.document:serialization:2.7.0")
+implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0")) // 或使用 BOM
 
-// Java record 映射额外依赖（JDK 17+，2.6.0 起）
-implementation("com.mingliqiye.document:record-support:2.6.0")
+// Java record 映射额外依赖（JDK 17+，2.7.0 起）
+implementation("com.mingliqiye.document:record-support:2.7.0")
 ```
 
 ```bash
@@ -476,4 +478,4 @@ gradle :record-support:test        # Java record 映射测试（JDK 17 工具链
 gradle :serialization:ktlintCheck
 ```
 
-相关文档：[注解](./annotation.md) · [API](../reference/api.md) · [异常](../reference/exceptions.md) · [Token](../reference/token.md) · [serialization-kotlin](./serialization-kotlin.md)
+相关文档：[注解](./annotation.md) · [API](../reference/api.md) · [异常](../reference/exceptions.md) · [Token](../reference/token.md) · [kotlin-module](./kotlin-module.md)

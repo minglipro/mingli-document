@@ -1,4 +1,4 @@
-package com.mingliqiye.document.annotation
+package com.mingliqiye.document.contract
 
 /**
  * 注解层使用的反序列化器标记。

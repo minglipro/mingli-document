@@ -6,6 +6,8 @@
  * 的运行期要求按这两个模块的约束处理。
  */
 module com.mingliqiye.document.all {
+    requires transitive com.mingliqiye.document.contract;
+
     exports com.mingliqiye.document.all;
 
     requires transitive com.mingliqiye.document.annotation;
@@ -18,7 +20,7 @@ module com.mingliqiye.document.all {
     requires transitive com.mingliqiye.document.jpa;
     requires transitive com.mingliqiye.document.jpa.hibernate;
     requires transitive com.mingliqiye.document.serialization;
-    requires transitive com.mingliqiye.document.serialization.kotlin;
+    requires transitive com.mingliqiye.document.kotlin.module;
     requires transitive com.mingliqiye.document.record.support;
     requires transitive com.mingliqiye.document.codegen;
     requires transitive com.mingliqiye.document.openapi;

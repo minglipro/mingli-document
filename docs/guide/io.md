@@ -44,7 +44,7 @@ title: 文件与流
 | 写 | `OutputStream` | `format(value, output)` / `formatPretty(value, output)` |
 | 写 | `Writer` | `format(value, writer)` / `formatPretty(value, writer)` |
 
-Kotlin 的 reified 扩展（`parse<T>(file)` 等）位于 `serialization-kotlin` 模块，
+Kotlin 的 reified 扩展（`parse<T>(file)` 等）位于 `kotlin-module` 模块，
 需要添加该依赖并导入：
 
 ```kotlin
@@ -111,7 +111,7 @@ pretty.writeValue(user, outputStream)          // 只 flush，不关闭流
 - **Reader/Writer 是轻量包装**：只固定目标类型或输出风格，不提供完整配置能力，
   读取/写出行为仍由创建它们的 Mapper 决定；
 - **Java 可用**：`DocumentMapper` 显式覆写了这些方法，Java 直接用 `JsonMapper` 等具体
-  类型即可调用；Kotlin 自定义 `DocumentMapperApi` 实现可以依赖接口默认方法，无需改动。
+  类型即可调用；`DocumentMapperApi` 已按方向/形态拆分为多个接口；Kotlin 自定义实现需实现核心抽象方法，其余便捷方法有默认实现。
 
 ::: tip 什么时候用
 需要「同一种来源 + 同一个目标类型」反复读取时用 `readerFor`；需要固定紧凑/格式化输出

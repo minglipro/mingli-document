@@ -1,6 +1,6 @@
 # TODO
 
-当前分支：`dev`，版本 `2.6.0`。
+当前分支：`dev`，版本 `2.7.0`。
 
 ## 已完成（2.4.0）
 
@@ -14,7 +14,14 @@
 - DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES
 - @DocumentNaming / @DocumentInclude
 - 对象映射便捷 API
-- reified 扩展迁移到 serialization-kotlin
+- reified 扩展迁移到 kotlin-module
+
+## 已完成（2.7.0）
+
+- 新增 contract 模块，annotation 只保留注解
+- DocumentMapperApi 六接口拆分、DocumentMapper 实现拆分
+- serialization-kotlin 改名为 kotlin-module
+- DocumentEnum / 1918 tests 通过
 
 ## 已完成（2.6.0）
 
@@ -24,7 +31,7 @@
 ## 已完成（2.5.1）
 
 - YAML / JSON `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性的文本转换修复
-- 增加 YAML 与 serialization-kotlin 回归测试
+- 增加 YAML 与 kotlin-module 回归测试
 
 ## 已完成（2.5.0）
 
@@ -33,7 +40,7 @@
 - record 映射测试迁移：删除 `:serialization:recordTest`，改在 `:record-support:test`
   （JDK 17 工具链）执行
 - BOM 纳入 `record-support`；GraalVM 初始化参数改指 `JavaRecordSupportLoader`
-- 26 个显式 MR-JAR module-info：补齐 `serialization-kotlin` / `record-support` / `codegen` /
+- 26 个显式 MR-JAR module-info：补齐 `kotlin-module` / `record-support` / `codegen` /
   `codegen-test` / `openapi`；`record-support` 提供 `provides JavaRecordSupport`，
   `codegen` 提供 KSP `provides SymbolProcessorProvider`
 - `format-json` jlink 镜像（`:format-json:jlinkImage`），alias-for 1.0.5 / mingli-exception 1.1.2-Final 显式模块

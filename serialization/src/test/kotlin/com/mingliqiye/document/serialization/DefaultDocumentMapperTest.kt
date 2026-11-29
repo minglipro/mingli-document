@@ -287,7 +287,7 @@ class DefaultDocumentMapperTest {
         var name: String = ""
     }
 
-    private class MarkerOnlySerializer : com.mingliqiye.document.annotation.DocumentBaseSerializer<String>
+    private class MarkerOnlySerializer : com.mingliqiye.document.contract.DocumentBaseSerializer<String>
 
     private class InvalidConverterBean {
         @field:DocumentSerializer(MarkerOnlySerializer::class)

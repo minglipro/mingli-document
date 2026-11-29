@@ -12,6 +12,7 @@ plugins {
 
 rootProject.name = "mingli-document"
 
+include(":contract")
 include(":annotation")
 include(":codegen")
 include(":codegen-test")
@@ -40,6 +41,6 @@ include(":all")
 include(":jdk8-all")
 include(":bom")
 include(":fuzz")
-include(":serialization-kotlin")
+include(":kotlin-module")
 include(":openapi")
 include(":benchmarks")

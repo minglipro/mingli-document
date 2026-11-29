@@ -4,7 +4,7 @@
 `serialization` 与各 `format-*` 模块在运行时读取。通常由依赖传递引入，无需单独声明：
 
 ```kotlin
-implementation("com.mingliqiye.document:annotation:2.6.0")
+implementation("com.mingliqiye.document:annotation:2.7.0")
 ```
 
 ## 总表
@@ -28,17 +28,22 @@ implementation("com.mingliqiye.document:annotation:2.6.0")
 | `@DocumentRootName` | RUNTIME | CLASS | `value: String` | XML 根元素名 |
 | `@DocumentEnumCodec` | **SOURCE** | CLASS | `converterPackage`、`converterName`、`moduleName`（默认 `""`） | KSP 枚举代码生成 |
 
-## 标记接口
+## 公共接口
 
-`annotation` 模块提供三个无方法标记接口，作为注解参数的公共父类型：
+非注解公共接口位于 `contract` 模块，`annotation` 通过 `api` 依赖它：
 
 ```kotlin
 public interface DocumentBaseConverter<T>
 public interface DocumentBaseSerializer<T>
 public interface DocumentBaseDeserializer<T>
+public interface DocumentEnum<T> {
+    public fun getEnumValue(): T
+}
 ```
 
-真正的方法接口在 `serialization` 并继承它们（`DocumentBaseConverter` 同时继承序列化/
+`DocumentEnum<T>` 让枚举使用 `getEnumValue()` 作为文档值，覆盖序列化/反序列化与 Map key。
+
+真正的方法接口在 `serialization` 并继承这些标记（`DocumentBaseConverter` 同时继承序列化/
 反序列化接口）：
 
 ```kotlin

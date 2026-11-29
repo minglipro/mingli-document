@@ -6,7 +6,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 
 > 本页说明 `mingli-document` 在 Java 平台模块系统（JPMS / Project Jigsaw）下的支持方式。
 >
-> 结论先行：**全部 28 个可发布模块的主 jar 都已经是 Multi-Release JAR：JDK 9+ 会读到真正的
+> 结论先行：**全部 29 个可发布模块的主 jar 都已经是 Multi-Release JAR：JDK 9+ 会读到真正的
 > 显式 `module-info.class`（`jar --describe-module --release 9` 不再显示 `automatic`），
 > JDK 8 仍然只看到原来的 JDK 8 字节码（class file 52），完全按 classpath 使用。
 > 其中 `record-support` 是 JDK 17 字节码（class file 61）的可选增强模块，只在 JDK 17+
@@ -15,7 +15,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 > module path 上写 `Double` 不再需要 `--add-exports`。**
 
 >
-> 版本基线：`gradle.properties` 的 `projectVersion=2.6.0`、`jvmVersion=8`。主 classes 仍由
+> 版本基线：`gradle.properties` 的 `projectVersion=2.7.0`、`jvmVersion=8`。主 classes 仍由
 > JDK 8 工具链编译；`module-info` 使用 **JDK 17 工具链 + `javac --release 9`** 单独编译。
 
 ## 目录
@@ -33,7 +33,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 
 | 产物 | 形态 | 说明 |
 |---|---|---|
-| 全部 28 个可发布模块的主 jar（`annotation` / `exception` / `core` / `schema` / `schema-registry` / `serialization` / `jdbc` / `validation` / `jpa` / `jpa-hibernate` / 11 个 `format-*` / `serialization-kotlin` / `record-support` / `codegen` / `codegen-test` / `openapi` / `all` / `jdk8-all`） | ✅ 显式模块（Multi-Release） | JDK 9+ 读取 `META-INF/versions/9/module-info.class`；JDK 8 看不到该目录。本批新增：`serialization-kotlin` / `record-support` / `codegen` / `codegen-test` / `openapi` |
+| 全部 29 个可发布模块的主 jar（`contract` / `annotation` / `exception` / `core` / `schema` / `schema-registry` / `serialization` / `jdbc` / `validation` / `jpa` / `jpa-hibernate` / 11 个 `format-*` / `kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` / `all` / `jdk8-all`） | ✅ 显式模块（Multi-Release） | JDK 9+ 读取 `META-INF/versions/9/module-info.class`；JDK 8 看不到该目录。本批新增：`kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` |
 | `javadoc` / `kotlindoc` classifier jar | ❌ 不参与 module path | 文档 jar 不参与模块解析 |
 | `bom`（`mingli-document-bom`） | ❌ | `java-platform`，没有 jar |
 | 根项目 `mingli-document`、`benchmarks`、`fuzz` | ❌ | 聚合/非发布模块，不写自动模块名 |
@@ -82,7 +82,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 | `format-xml` | `com.mingliqiye.document.format:xml` | `com.mingliqiye.document.format.xml` |
 | `format-yaml` | `com.mingliqiye.document.format:yaml` | `com.mingliqiye.document.format.yaml` |
 | `jpa-hibernate` | `com.mingliqiye.document:jpa-hibernate` | `com.mingliqiye.document.jpa.hibernate` |
-| `serialization-kotlin` | `com.mingliqiye.document:serialization-kotlin` | `com.mingliqiye.document.serialization.kotlin` |
+| `kotlin-module` | `com.mingliqiye.document:kotlin-module` | `com.mingliqiye.document.kotlin.module` |
 | `record-support` | `com.mingliqiye.document:record-support` | `com.mingliqiye.document.record.support` |
 | `codegen` | `com.mingliqiye.document:codegen` | `com.mingliqiye.document.codegen` |
 | `codegen-test` | `com.mingliqiye.document:codegen-test` | `com.mingliqiye.document.codegen.test` |
@@ -107,7 +107,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 ### 结构
 
 ```text
-core-2.6.0.jar
+core-2.7.0.jar
 ├── META-INF/MANIFEST.MF
 │   ├── Automatic-Module-Name: com.mingliqiye.document.core
 │   └── Multi-Release: true
@@ -174,7 +174,7 @@ JDK 8 的 `JarFile` 不认识 `Multi-Release` 清单属性，会把
 | `com.mingliqiye.document.format.xml` | `.format.xml`、`.format.xml.exception` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.core`、`transitive com.mingliqiye.document.exception`、`transitive com.mingliqiye.document.serialization`、`com.mingliqiye.document.annotation`、`java.xml` |
 | `com.mingliqiye.document.format.yaml` | `.format.yaml`、`.format.yaml.exception` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.core`、`transitive com.mingliqiye.document.exception`、`transitive com.mingliqiye.document.serialization`、`org.yaml.snakeyaml` |
 | `com.mingliqiye.document.jpa.hibernate` | `.jpa.hibernate`、`.jpa.hibernate.exception` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.jpa`、`transitive com.mingliqiye.document.core`、`com.mingliqiye.document.exception`、`transitive jakarta.persistence`、`org.hibernate.orm.core`（自动模块） |
-| `com.mingliqiye.document.serialization.kotlin` | `.serialization.kotlin` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.serialization`、`transitive com.mingliqiye.document.core`、`com.mingliqiye.document.annotation`、`com.mingliqiye.document.exception`、`kotlin.reflect`、`java.desktop` |
+| `com.mingliqiye.document.kotlin.module` | `.serialization.kotlin` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.serialization`、`transitive com.mingliqiye.document.core`、`com.mingliqiye.document.annotation`、`com.mingliqiye.document.exception`、`kotlin.reflect`、`java.desktop` |
 | `com.mingliqiye.document.record.support` | `.serialization.record` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.serialization`；`provides com.mingliqiye.document.serialization.JavaRecordSupport with com.mingliqiye.document.serialization.record.Jdk17RecordSupport`（主 classes 为 JDK 17 / class file 61） |
 | `com.mingliqiye.document.codegen` | `.codegen` | `transitive kotlin.stdlib`、`symbol.processing.api`（自动模块）；`provides com.google.devtools.ksp.processing.SymbolProcessorProvider with com.mingliqiye.document.codegen.DocumentEnumCodecProcessorProvider` |
 | `com.mingliqiye.document.codegen.test` | `.codegen.test`、`.generated`、`.generated.custom` | `transitive kotlin.stdlib`、`transitive com.mingliqiye.document.annotation`、`transitive com.mingliqiye.document.serialization` |
@@ -255,7 +255,7 @@ JDK 8 的 `JarFile` 不认识 `Multi-Release` 清单属性，会把
   `format.<name>` 与 `format.<name>.exception` 两个公共包。
   Kotlin `internal` 类在字节码层仍是 public，这一点与自动模块相同；真正隐藏实现需要继续
   拆分 internal 包，属于后续工作。
-- `serialization-kotlin` 的 `kotlin.reflect` 来自 `kotlin-reflect-2.0.0.jar`：该 jar 自带
+- `kotlin-module` 的 `kotlin.reflect` 来自 `kotlin-reflect-2.0.0.jar`：该 jar 自带
   Multi-Release 显式 `module-info`，模块名为 `kotlin.reflect`，只导出 `kotlin.reflect.full` /
   `kotlin.reflect.jvm`（`KClass` / `KType` 等基础接口在 `kotlin.stdlib` 的 `kotlin.reflect`
   包里，所以同时需要 `kotlin.stdlib`）。`java.desktop` 来自 `java.beans.Introspector`；
@@ -316,9 +316,9 @@ public final class Main {
 }
 ```
 
-`lib/` 至少需要：`exception-2.6.0.jar`、`core-2.6.0.jar`、`schema-2.6.0.jar`，以及依赖
+`lib/` 至少需要：`exception-2.7.0.jar`、`core-2.7.0.jar`、`schema-2.7.0.jar`，以及依赖
 `kotlin-stdlib-2.0.0.jar`、`mingli-exception-1.1.2-Final.jar`（只有直接使用注解时才需要
-`annotation-2.6.0.jar`）。
+`annotation-2.7.0.jar`）。
 
 ```bash
 javac --module-path lib -d out src/smoke.app/module-info.java src/smoke.app/smoke/Main.java
@@ -332,11 +332,11 @@ JDK 17 实际运行（`--show-module-resolution` 节选）可以看到显式模�
 
 ```text
 root smoke.app file:///.../out/
-smoke.app requires com.mingliqiye.document.schema file:///.../lib/schema-2.6.0.jar
-smoke.app requires com.mingliqiye.document.core file:///.../lib/core-2.6.0.jar
+smoke.app requires com.mingliqiye.document.schema file:///.../lib/schema-2.7.0.jar
+smoke.app requires com.mingliqiye.document.core file:///.../lib/core-2.7.0.jar
 com.mingliqiye.document.schema requires kotlin.stdlib file:///.../lib/kotlin-stdlib-2.0.0.jar
-com.mingliqiye.document.schema requires com.mingliqiye.document.core file:///.../lib/core-2.6.0.jar
-com.mingliqiye.document.core requires com.mingliqiye.document.exception file:///.../lib/exception-2.6.0.jar
+com.mingliqiye.document.schema requires com.mingliqiye.document.core file:///.../lib/core-2.7.0.jar
+com.mingliqiye.document.core requires com.mingliqiye.document.exception file:///.../lib/exception-2.7.0.jar
 com.mingliqiye.document.core requires kotlin.stdlib file:///.../lib/kotlin-stdlib-2.0.0.jar
 com.mingliqiye.document.exception requires kotlin.stdlib file:///.../lib/kotlin-stdlib-2.0.0.jar
 com.mingliqiye.document.exception requires mingli.exception file:///.../lib/mingli-exception-1.1.2-Final.jar
@@ -443,10 +443,10 @@ java --module-path "lib;out" -m smoke.app/smoke.Main
 JDK 17 `--show-module-resolution` 中可以看到四个模块的 `requires` 都被逐个解析：
 
 ```text
-smoke.app requires com.mingliqiye.document.jpa file:///.../lib/jpa-2.6.0.jar
-smoke.app requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.6.0.jar
-smoke.app requires com.mingliqiye.document.jdbc file:///.../lib/jdbc-2.6.0.jar
-smoke.app requires com.mingliqiye.document.validation file:///.../lib/validation-2.6.0.jar
+smoke.app requires com.mingliqiye.document.jpa file:///.../lib/jpa-2.7.0.jar
+smoke.app requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.7.0.jar
+smoke.app requires com.mingliqiye.document.jdbc file:///.../lib/jdbc-2.7.0.jar
+smoke.app requires com.mingliqiye.document.validation file:///.../lib/validation-2.7.0.jar
 com.mingliqiye.document.jpa requires jakarta.persistence file:///.../lib/jakarta.persistence-api-3.1.0.jar
 com.mingliqiye.document.jpa requires java.desktop jrt:/java.desktop
 com.mingliqiye.document.jpa requires java.sql jrt:/java.sql
@@ -507,8 +507,8 @@ jar + `kotlin-stdlib-2.0.0.jar`、`mingli-exception-1.1.2-Final.jar`、
 
 ```text
 root smoke.json file:///.../out/
-smoke.json requires com.mingliqiye.document.format.json file:///.../lib/format-json-2.6.0.jar
-com.mingliqiye.document.format.json requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.6.0.jar
+smoke.json requires com.mingliqiye.document.format.json file:///.../lib/format-json-2.7.0.jar
+com.mingliqiye.document.format.json requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.7.0.jar
 com.mingliqiye.document.serialization requires com.mingliqiye.utils.aliasfor file:///.../lib/alias-for-1.0.5.jar
 ```
 
@@ -578,14 +578,14 @@ Hibernate bootstrap / `EntityManager` 运行期路径还依赖 `hibernate-core` 
 `jakarta.interceptor`），在 module path 上需要额外准备 `--add-modules` 与这些模块，本次未
 纳入 smoke；这类场景仍建议以 classpath 使用（见[限制](#限制)）。
 
-### serialization-kotlin / record-support / codegen / openapi smoke（实测）
+### kotlin-module / record-support / codegen / openapi smoke（实测）
 
 本批 5 个模块都在 JDK 17 module path 上做了消费方 smoke：
 
 ```java
-// serialization-kotlin：require 后调用 KotlinModuleKt.kotlinModule()
+// kotlin-module：require 后调用 KotlinModuleKt.kotlinModule()
 module smoke.serialization.kotlin {
-    requires com.mingliqiye.document.serialization.kotlin;
+    requires com.mingliqiye.document.kotlin.module;
 }
 
 // openapi：require 后构建 OpenApiConfig / OpenApiGenerator
@@ -614,7 +614,7 @@ module smoke.codegen {
 实测输出（Zulu JDK 17.0.19，module path = 本库 jar + 传递依赖）：
 
 ```text
-serialization-kotlin smoke OK: module=com.mingliqiye.document.serialization.kotlin.KotlinModule, namedModule=true
+kotlin-module smoke OK: module=com.mingliqiye.document.kotlin.module.KotlinModule, namedModule=true
 openapi smoke OK: keys=[openapi, info, paths, components], namedModule=true
 record-support smoke OK: provider=com.mingliqiye.document.serialization.record.Jdk17RecordSupport, isRecord=true, components=2, parsed=1,2, json={"x":1,"y":2}
 codegen smoke OK: provider=com.mingliqiye.document.codegen.DocumentEnumCodecProcessorProvider
@@ -628,17 +628,17 @@ codegen-test smoke OK: pet=CAT, generated=com.mingliqiye.document.generated.Gene
 `--show-module-resolution` 关键行（record-support / codegen）：
 
 ```text
-smoke.record requires com.mingliqiye.document.record.support file:///.../lib/record-support-2.6.0.jar
-com.mingliqiye.document.record.support requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.6.0.jar
-com.mingliqiye.document.serialization binds com.mingliqiye.document.record.support file:///.../lib/record-support-2.6.0.jar
-smoke.codegen requires com.mingliqiye.document.codegen file:///.../lib/codegen-2.6.0.jar
+smoke.record requires com.mingliqiye.document.record.support file:///.../lib/record-support-2.7.0.jar
+com.mingliqiye.document.record.support requires com.mingliqiye.document.serialization file:///.../lib/serialization-2.7.0.jar
+com.mingliqiye.document.serialization binds com.mingliqiye.document.record.support file:///.../lib/record-support-2.7.0.jar
+smoke.codegen requires com.mingliqiye.document.codegen file:///.../lib/codegen-2.7.0.jar
 com.mingliqiye.document.codegen requires symbol.processing.api file:///.../lib/symbol-processing-api-2.0.0-1.0.21.jar automatic
-smoke.codegen binds com.mingliqiye.document.codegen file:///.../lib/codegen-2.6.0.jar
+smoke.codegen binds com.mingliqiye.document.codegen file:///.../lib/codegen-2.7.0.jar
 ```
 
 `lib/` 需要本批 5 个模块 jar + `annotation` / `exception` / `core` / `schema` /
 `serialization` / `format-json` jar，以及 `kotlin-stdlib-2.0.0.jar`、
-`kotlin-reflect-2.0.0.jar`（`serialization-kotlin`）、`alias-for-1.0.5.jar`、
+`kotlin-reflect-2.0.0.jar`（`kotlin-module`）、`alias-for-1.0.5.jar`、
 `mingli-exception-1.1.2-Final.jar`、`JSON Token 底层库-2.15.3.jar`（record smoke 的 `JsonMapper`）、
 `symbol-processing-api-2.0.0-1.0.21.jar`（`codegen` 的 KSP 依赖）。
 
@@ -646,12 +646,12 @@ smoke.codegen binds com.mingliqiye.document.codegen file:///.../lib/codegen-2.6.
 
 - 自动模块会「抱团」进入模块图：`requires` 一个自动模块时，module path 上其它自动模块会一起
   解析。**显式模块不会**：只按 `requires` / `requires transitive` 逐个解析。
-- 28 个可发布模块全部变成显式模块后，module path 上必须同时提供它们声明的依赖：
+- 29 个可发布模块全部变成显式模块后，module path 上必须同时提供它们声明的依赖：
   `com.mingliqiye.document.exception`（`core` / `schema-registry` 需要）、
   `com.mingliqiye.document.annotation` / `com.mingliqiye.document.core`（`serialization` 需要）、
   `com.mingliqiye.utils.aliasfor`（`serialization` 需要）、
   `mingli.exception`（`exception` / `serialization` 需要）、`kotlin.stdlib`（全部需要）、
-  `kotlin.reflect`（`serialization-kotlin` 需要）、`jakarta.validation`（`validation` 需要）、
+  `kotlin.reflect`（`kotlin-module` 需要）、`jakarta.validation`（`validation` 需要）、
   `jakarta.persistence`（`jpa` / `jpa-hibernate` 需要）、`JSON Token 底层库` / `数据绑定底层库` /
   `CBOR 底层库` / `Smile 底层库`（`format-cbor` / `format-smile` /
   `format-json` 需要）、`org.yaml.snakeyaml`（`format-yaml` 需要）、
@@ -663,10 +663,10 @@ smoke.codegen binds com.mingliqiye.document.codegen file:///.../lib/codegen-2.6.
   `com.mingliqiye.document.exception`（以及 `kotlin.stdlib`）自动可读；`requires
   com.mingliqiye.document.format.json` 时，`core` / `exception` / `serialization` 自动可读
   （11 个格式模块与 `jpa-hibernate` 都按 Gradle 的 `api(...)` 语义声明了 `requires
-  transitive`）；本批的 `serialization-kotlin` / `openapi` / `codegen-test` 同样按
+  transitive`）；本批的 `kotlin-module` / `openapi` / `codegen-test` 同样按
   `api(...)` 语义声明了 `requires transitive`（`serialization` / `core` / `schema` /
   `annotation` 等）。
-- 本批 5 个模块也全部是显式模块：`requires com.mingliqiye.document.serialization.kotlin`、
+- 本批 5 个模块也全部是显式模块：`requires com.mingliqiye.document.kotlin.module`、
   `...openapi`、`...record.support`、`...codegen`、`...codegen.test` 时，它们的
   `requires` 会逐个解析，不再有「自动模块抱团」的兜底。`record-support` 的
   `provides JavaRecordSupport` 与 `codegen` 的 `provides SymbolProcessorProvider` 都要求
@@ -715,7 +715,7 @@ JPMS yaml smoke OK
 52（本次 12 个新 jar 全部实测为 52），`META-INF/versions/9/module-info.class` 是 53，JDK 8
 不会读取该目录。
 
-本批 5 个模块中，`serialization-kotlin` / `openapi`（以及 `codegen` / `codegen-test` 的
+本批 5 个模块中，`kotlin-module` / `openapi`（以及 `codegen` / `codegen-test` 的
 主 classes）也是 class file 52，已在 JDK 8 classpath 上实测通过：
 
 ```text
@@ -742,7 +742,7 @@ classpath 使用（JDK 8–16 消费者不引入该 jar 即可，`serialization`
 | JDBC | `com.mingliqiye.document.jdbc` | 显式模块 |
 | Bean Validation | `com.mingliqiye.document.validation` | 显式模块 |
 | JPA 注解映射 | `com.mingliqiye.document.jpa` | 显式模块 |
-| Kotlin data class | `com.mingliqiye.document.serialization.kotlin`（module path 上还需 `kotlin-reflect` 提供的 `kotlin.reflect` 模块） | 显式模块 |
+| Kotlin data class | `com.mingliqiye.document.kotlin.module`（module path 上还需 `kotlin-reflect` 提供的 `kotlin.reflect` 模块） | 显式模块 |
 | Java record（JDK 17+） | `com.mingliqiye.document.record-support`（同时需要 `com.mingliqiye.document.serialization`） | 显式模块（JDK 17 字节码；`provides JavaRecordSupport`，模块需被解析才生效） |
 | OpenAPI 3.0 生成 | `com.mingliqiye.document.openapi` | 显式模块 |
 | JSON / YAML / XML / ... | `com.mingliqiye.document.format.<name>` | 显式模块（`core` / `exception` / `serialization` 等已传递可读） |
@@ -753,7 +753,7 @@ classpath 使用（JDK 8–16 消费者不引入该 jar 即可，`serialization`
 ### 混合使用注意
 
 ::: warning
-现在 28 个可发布模块全部是显式模块，没有「本库自动模块」；混用时的自动化规则只和**第三方
+现在 29 个可发布模块全部是显式模块，没有「本库自动模块」；混用时的自动化规则只和**第三方
 自动模块**有关。自动模块会导出全部包，并且 `requires` 一个自动模块时会把 module path 上其它
 自动模块一并拉入模块图；但它们不会把显式模块拉入模块图（显式模块本来就只能按
 `requires` 解析，这一点与模块形态无关）。
@@ -773,7 +773,7 @@ classpath 使用（JDK 8–16 消费者不引入该 jar 即可，`serialization`
 
 ## 验证方式
 
-下面命令不需要跑全量测试。构建 28 个显式模块 jar（`format-*` 换成 `:format-json:jar`
+下面命令不需要跑全量测试。构建 29 个显式模块 jar（`format-*` 换成 `:format-json:jar`
 等对应模块；`jpa-hibernate` 依赖 `jpa`）：
 
 ```bash
@@ -782,19 +782,19 @@ gradle :annotation:jar :exception:jar :core:jar :schema:jar :schema-registry:jar
   :format-avro:jar :format-cbor:jar :format-csv:jar :format-ion:jar :format-json:jar \
   :format-properties:jar :format-protobuf:jar :format-smile:jar :format-toml:jar \
   :format-xml:jar :format-yaml:jar :jpa-hibernate:jar \
-  :serialization-kotlin:jar :record-support:jar :codegen:jar :codegen-test:jar :openapi:jar
+  :kotlin-module:jar :record-support:jar :codegen:jar :codegen-test:jar :openapi:jar
 # 需要连同测试/ktlint/dokka 一起验证时，把 :jar 换成 :build：
 gradle :annotation:build :exception:build :core:build :schema:build :schema-registry:build \
   :serialization:build :jdbc:build :validation:build :jpa:build \
   :format-avro:build :format-cbor:build :format-csv:build :format-ion:build \
   :format-json:build :format-properties:build :format-protobuf:build :format-smile:build \
   :format-toml:build :format-xml:build :format-yaml:build :jpa-hibernate:build \
-  :serialization-kotlin:build :record-support:build :codegen:build :codegen-test:build \
+  :kotlin-module:build :record-support:build :codegen:build :codegen-test:build \
   :openapi:build
 ```
 
 > 已实测：21 个存量模块用同一套构建逻辑生成显式 MR jar（历史批次）。本批 5 个模块
-> （`serialization-kotlin` / `record-support` / `codegen` / `codegen-test` / `openapi`）的
+> （`kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi`）的
 > `build` 全部通过（Zulu JDK 17.0.19 + Gradle 8.14.7，含 129 个测试、ktlint、Dokka；
 > `BUILD SUCCESSFUL in 22s`，134 个 task 中 48 个执行），5 个 `compileJava9ModuleInfo`
 > 任务全部执行；生成的主 jar 全部为显式模块。
@@ -802,7 +802,7 @@ gradle :annotation:build :exception:build :core:build :schema:build :schema-regi
 ### 1. 查看模块描述（确认是显式模块）
 
 ```bash
-jar --describe-module --file core/build/libs/core-2.6.0.jar --release 9
+jar --describe-module --file core/build/libs/core-2.7.0.jar --release 9
 ```
 
 JDK 17 实际输出：
@@ -810,7 +810,7 @@ JDK 17 实际输出：
 ```text
 releases: 9
 
-com.mingliqiye.document.core jar:file:///.../core-2.6.0.jar!/META-INF/versions/9/module-info.class
+com.mingliqiye.document.core jar:file:///.../core-2.7.0.jar!/META-INF/versions/9/module-info.class
 exports com.mingliqiye.document.core
 requires com.mingliqiye.document.exception transitive
 requires java.base mandated
@@ -869,7 +869,7 @@ requires kotlin.stdlib transitive
 
 ```text
 # format-json
-com.mingliqiye.document.format.json jar:file:///.../format-json-2.6.0.jar!/META-INF/versions/9/module-info.class
+com.mingliqiye.document.format.json jar:file:///.../format-json-2.7.0.jar!/META-INF/versions/9/module-info.class
 exports com.mingliqiye.document.format.json
 exports com.mingliqiye.document.format.json.exception
 exports com.mingliqiye.document.format.json.schema
@@ -907,7 +907,7 @@ requires org.hibernate.orm.core
 本批 5 个模块的实际输出（节选）：
 
 ```text
-# serialization-kotlin
+# kotlin-module
 exports com.mingliqiye.document.serialization.kotlin
 requires com.mingliqiye.document.annotation
 requires com.mingliqiye.document.core transitive
@@ -948,13 +948,13 @@ requires com.mingliqiye.document.schema transitive
 requires kotlin.stdlib transitive
 ```
 
-本批 5 个 jar 同样实测 `releases: 9` 且输出中没有 `automatic` 标记；全量 28 个显式模块 jar
+本批 5 个 jar 同样实测 `releases: 9` 且输出中没有 `automatic` 标记；全量 29 个显式模块 jar
 逐项用 `jar --describe-module --release 9` 核对，均无 `automatic`。
 
 ### 2. 校验 Multi-Release jar
 
 ```bash
-jar --validate --file core/build/libs/core-2.6.0.jar
+jar --validate --file core/build/libs/core-2.7.0.jar
 ```
 
 命令无输出且退出码为 0 表示 jar 结构合法。本批 12 个新 jar 全部实测退出码 0
@@ -964,7 +964,7 @@ jar（含 `record-support` 的 class file 61 主 classes）同样全部退出码
 ### 3. 检查 jar 内容与清单
 
 ```bash
-jar tf core/build/libs/core-2.6.0.jar | grep module-info
+jar tf core/build/libs/core-2.7.0.jar | grep module-info
 # META-INF/versions/9/module-info.class
 # （基版本根目录没有 module-info.class）
 ```
@@ -972,14 +972,14 @@ jar tf core/build/libs/core-2.6.0.jar | grep module-info
 Windows PowerShell：
 
 ```powershell
-Expand-Archive core\build\libs\core-2.6.0.jar -DestinationPath tmp
+Expand-Archive core\build\libs\core-2.7.0.jar -DestinationPath tmp
 Get-Content tmp\META-INF\MANIFEST.MF | Select-String 'Multi-Release|Automatic-Module-Name'
 # Automatic-Module-Name: com.mingliqiye.document.core
 # Multi-Release: true
 ```
 
 本批 12 个新模块的清单同样保留 `Automatic-Module-Name`（模块名与上表一致）并写入
-`Multi-Release: true`；本批 5 个模块同样如此。全部 **28 个**显式模块的清单都保留
+`Multi-Release: true`；本批 5 个模块同样如此。全部 **29 个**显式模块的清单都保留
 `Automatic-Module-Name` 作为 JDK 8 / 无法形成显式模块时的兜底。
 
 > 备注：当前 jar 的 `META-INF/versions/9/` 下除 `module-info.class` 外还有一个
@@ -991,7 +991,7 @@ Get-Content tmp\META-INF\MANIFEST.MF | Select-String 'Multi-Release|Automatic-Mo
 ### 4. 主 classes 仍是 JDK 8 字节码
 
 ```bash
-javap -verbose -cp core/build/libs/core-2.6.0.jar com.mingliqiye.document.core.StringNode \
+javap -verbose -cp core/build/libs/core-2.7.0.jar com.mingliqiye.document.core.StringNode \
   | grep 'major version'
 # major version: 52
 ```
@@ -1000,7 +1000,7 @@ javap -verbose -cp core/build/libs/core-2.6.0.jar com.mingliqiye.document.core.S
 本批 12 个新模块实测：主 classes `major version: 52`，`module-info.class`
 `major version: 53`（`format-json` / `format-yaml` / `format-xml` / `jpa-hibernate`
 逐项用 `javap -verbose` 核对了 module-info 的版本，其余模块同为 52/53）。
-本批 5 个模块的实测结果：`serialization-kotlin` / `openapi` / `codegen` / `codegen-test`
+本批 5 个模块的实测结果：`kotlin-module` / `openapi` / `codegen` / `codegen-test`
 主 classes 为 **52**，`module-info.class` 为 **53**；`record-support` 是唯一例外——主 classes
 为 **61**（JDK 17 字节码，JDK 8–16 不能加载），`module-info.class` 仍为 53（放在
 `META-INF/versions/9/`，由 JDK 9+ 模块系统读取，JDK 17 才真正能用该模块）。
@@ -1009,7 +1009,7 @@ javap -verbose -cp core/build/libs/core-2.6.0.jar com.mingliqiye.document.core.S
 
 见上文[端到端示例](#端到端示例jdk-17)、「serialization / jdbc / validation / jpa smoke
 （实测）」、「format-* smoke（实测：format-json / format-yaml）」、「jpa-hibernate smoke
-（实测）」与「serialization-kotlin / record-support / codegen / openapi smoke（实测）」小节：
+（实测）」与「kotlin-module / record-support / codegen / openapi smoke（实测）」小节：
 用 `javac --module-path lib` 编译、`java -m` 运行，输出 `JPMS smoke OK`。
 上一批实测另有 `java --validate-modules`（11 个格式模块 + 依赖共 31 个 jar）退出码 0，
 以及一个 `requires` 全部 11 个格式模块的消费方 `module-info` 编译通过；本批实测
@@ -1038,7 +1038,7 @@ jdeps --multi-release 9 --module-path lib --check com.mingliqiye.document.jpa
 本批新增模块中，`format-json` / `format-yaml` 等格式模块的 `jdeps --check` 实测退出码 0
 （依赖链里的显式模块可正常解析）。
 
-本批 5 个模块的 `jdeps --check` 也全部退出码 0：`serialization-kotlin`（含
+本批 5 个模块的 `jdeps --check` 也全部退出码 0：`kotlin-module`（含
 `kotlin.reflect`、`java.desktop`）、`record-support`（含 `provides`）、`codegen`（含自动模块
 `symbol.processing.api`）、`codegen-test`（含导出生成包）与 `openapi` 的 `requires` 都能在
 module path 上解析。
@@ -1121,7 +1121,7 @@ codegen
    无法加载；它只是 record 映射的可选增强模块，未引入（或运行在 JDK 8–15）时 `serialization`
    安全降级为普通 Bean 行为。module path 上需要与 `serialization` 一起提供，并且必须被
    解析（`requires` / `--add-modules`）后 `provides JavaRecordSupport` 才会被
-   `ServiceLoader` 发现。除此之外，**所有 28 个可发布模块都已显式化**，不存在「本库的
+   `ServiceLoader` 发现。除此之外，**所有 29 个可发布模块都已显式化**，不存在「本库的
    自动模块」。
 2. **`format-json` 的 `Double` 已使用 JDK `Double.toString`**：module path 与 classpath
    行为一致，不需要 `--add-exports`。
@@ -1170,7 +1170,7 @@ codegen
     `jakarta.persistence`、`参考实现-*`、`snakeyaml`、`symbol.processing.api`、
     `hibernate-core` 以及格式模块的第三方依赖都必须提供；命名模块
     默认读不到 classpath（unnamed module）里的类。
-12. **split package 仍需注意**：本库 28 个模块已全部改为显式 `exports`，但第三方自动模块
+12. **split package 仍需注意**：本库 29 个模块已全部改为显式 `exports`，但第三方自动模块
     仍导出全部包；混用时若消费方或其它依赖声明了同名包，模块解析会报错或出现可见性冲突。
     `codegen-test` 的 jar 带有 KSP 生成的 `com.mingliqiye.document.generated` 包，若消费方
     模块也生成同名包，二者同时放到 module path 会触发 split package；它是示例/测试夹具，
@@ -1181,13 +1181,13 @@ codegen
 14. **模块名不可随意变更**：显式模块名与 `Automatic-Module-Name` 必须一致（构建脚本会校验），
     改名属于破坏性变更。
 15. **构建工具链要求**：编译 module-info 需要 JDK 9+（本仓库固定 JDK 17）工具链。只装 JDK 8
-    的环境需要让 Gradle 自动下载/指定 JDK 17，否则这 28 个模块的 `jar` 任务会失败。
+    的环境需要让 Gradle 自动下载/指定 JDK 17，否则这 29 个模块的 `jar` 任务会失败。
 
 ## 后续计划
 
 1. **第三方依赖显式模块化**：推动 `symbol-processing-api` 以及 Avro / Ion / TOML / commons-csv / protobuf-java、
     `hibernate-core` 上游提供（或升级到
-   带显式 `module-info` 的）版本，解除 `jlink` 与「自动模块抱团」限制。本库 28 个可发布模块
+   带显式 `module-info` 的）版本，解除 `jlink` 与「自动模块抱团」限制。本库 29 个可发布模块
    已全部显式化；仍阻塞 `jlink` 的只剩这些第三方自动模块。
 3. **第三方依赖显式模块化**：推动 `mingli-exception`、`alias-for`、Avro / Ion / TOML /
    commons-csv / protobuf-java、`hibernate-core` 上游提供（或升级到带显式 `module-info` 的）

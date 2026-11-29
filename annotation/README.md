@@ -28,6 +28,19 @@ com.mingliqiye.document.annotation
 | `@DocumentNumberFormat(pattern, locale)` | 数字格式 |
 | `@DocumentRootName("root")` | XML 根元素名 |
 
+## 公共接口
+
+非注解公共接口已拆分到 `contract` 模块：
+
+```text
+DocumentBaseConverter<T>
+DocumentBaseSerializer<T>
+DocumentBaseDeserializer<T>
+DocumentEnum<T>
+```
+
+见 [contract](../contract/README.md)。
+
 ## 命名策略：@DocumentNaming
 
 ```kotlin
@@ -92,7 +105,7 @@ USE_DEFAULTS  回退到下一优先级，最终使用全局 writeNulls
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:annotation:2.6.0")
+implementation("com.mingliqiye.document:annotation:2.7.0")
 ```
 
 ## 示例
@@ -112,9 +125,10 @@ class User {
 
 注解不依赖任何具体格式；由 `serialization` 和各 `format-*` 模块读取。
 
-`annotation` 中的 `DocumentBaseConverter` / `DocumentBaseSerializer` /
-`DocumentBaseDeserializer` 是注解参数使用的标记接口；真正的功能接口位于
-`serialization` 模块并继承这些标记。
+非注解公共接口已拆分到 `contract` 模块：`DocumentBaseConverter` /
+`DocumentBaseSerializer` / `DocumentBaseDeserializer` / `DocumentEnum`。
+注解模块通过 `api(project(":contract"))` 引用它们；真正的功能接口位于 `serialization`
+并继承这些标记。
 
 ## Kotlin 使用位置
 

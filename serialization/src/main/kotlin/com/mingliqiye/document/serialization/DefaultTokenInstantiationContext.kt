@@ -6,7 +6,7 @@ import java.lang.reflect.Type
  * [TokenInstantiationContext] 默认实现。
  */
 internal class DefaultTokenInstantiationContext(
-    private val mapper: DocumentMapper,
+    private val mapper: DocumentMapperCore,
     private val decodePath: DecodePath,
 ) : TokenInstantiationContext {
 

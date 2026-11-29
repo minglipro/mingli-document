@@ -25,9 +25,9 @@
 
 | 项目 | 值 |
 |---|---|
-| 当前版本 | `2.6.0`（根 `gradle.properties` 的 `projectVersion`）；`record-support` 为 2.6.0 新增 |
+| 当前版本 | `2.7.0`（根 `gradle.properties` 的 `projectVersion`）；`record-support` 为 2.7.0 新增 |
 | 目标字节码 | JDK 8（`jvmVersion=8`）；`record-support` 为 JDK 17 |
-| 构建 Kotlin | 2.6.0（根 `build.gradle.kts`） |
+| 构建 Kotlin | 2.7.0（根 `build.gradle.kts`） |
 | KSP | `2.0.0-1.0.21`（仅 `codegen` 与使用方需要） |
 | 构建工具 | Gradle 8.x（仓库自带 wrapper） |
 | 许可证 | Apache License 2.0 |
@@ -41,7 +41,8 @@
 
 | 模块 | Maven 坐标 | 职责 | 公开依赖 |
 |---|---|---|---|
-| [`annotation`](./annotation.md) | `com.mingliqiye.document:annotation` | 格式无关的注解与转换器标记接口 | 无 |
+| [`contract`](./contract.md) | `com.mingliqiye.document:contract` | 格式无关的公共接口（转换器标记、枚举值） | 无 |
+| [`annotation`](./annotation.md) | `com.mingliqiye.document:annotation` | 格式无关注解 | `contract` |
 | [`core`](./core.md) | `com.mingliqiye.document:core` | `Node` 树、`NodeType`、`DocumentTypeReference` | `exception` |
 | [`exception`](./exception.md) | `com.mingliqiye.document:exception` | `DocumentException` / `DocumentTypeException` | `com.mingliqiye.exception:mingli-exception` |
 | [`schema`](./schema.md) | `com.mingliqiye.document:schema` | 格式无关的 `DocumentSchema` / `SchemaField` / `SchemaType` | `core` |
@@ -50,8 +51,8 @@
 
 | 模块 | Maven 坐标 | 职责 | 公开依赖 |
 |---|---|---|---|
-| [`serialization`](./serialization.md) | `com.mingliqiye.document:serialization` | `DocumentMapper`、Bean 映射、Token、配置、合并、`$ref` | `core`、`exception`、`annotation`、`alias-for` |
-| [`serialization-kotlin`](./serialization-kotlin.md) | `com.mingliqiye.document:serialization-kotlin` | Kotlin data class / value class / sealed class 支持 | `serialization`（`kotlin-reflect` 为实现依赖） |
+| [`serialization`](./serialization.md) | `com.mingliqiye.document:serialization` | `DocumentMapper`、Bean 映射、Token、配置、合并、`$ref` | `core`、`exception`、`annotation`、`contract`、`alias-for` |
+| [`kotlin-module`](./kotlin-module.md) | `com.mingliqiye.document:kotlin-module` | Kotlin data class / value class / sealed class 支持 | `serialization`（`kotlin-reflect` 为实现依赖） |
 | [`record-support`](./record-support.md) | `com.mingliqiye.document:record-support` | Java record 反射支持（JDK 17+，`JavaRecordSupport` SPI） | `serialization` |
 
 ### 工具模块
@@ -60,8 +61,8 @@
 |---|---|---|---|
 | [`codegen`](./codegen.md) | `com.mingliqiye.document:codegen` | KSP 编译期代码生成（枚举转换器 + `DocumentModule`） | KSP `symbol-processing-api`（实现依赖） |
 | [`openapi`](./openapi.md) | `com.mingliqiye.document:openapi` | 由 `DocumentSchema` 生成 OpenAPI 3.0 文档 | `schema`、`core`、`exception` |
-| [`all`](./all.md) | `com.mingliqiye.document:mingli-document-all` | 全部可发布模块聚合依赖（JDK 17+） | 全部 25 个模块 |
-| [`jdk8-all`](./jdk8-all.md) | `com.mingliqiye.document:mingli-document-jdk8-all` | JDK 8 可用模块聚合依赖 | 21 个 JDK 8 模块 |
+| [`all`](./all.md) | `com.mingliqiye.document:mingli-document-all` | 全部可发布模块聚合依赖（JDK 17+） | 全部 26 个模块 |
+| [`jdk8-all`](./jdk8-all.md) | `com.mingliqiye.document:mingli-document-jdk8-all` | JDK 8 可用模块聚合依赖 | 22 个 JDK 8 模块 |
 | [`bom`](./bom.md) | `com.mingliqiye.document:mingli-document-bom` | Maven BOM，统一依赖版本 | 无（`java-platform`） |
 
 ### 扩展模块
@@ -117,7 +118,7 @@ exception
  core ◄──────────────┐
    ▲                 │
    │ api             │ api
- schema          serialization ◄── serialization-kotlin (api)
+ schema          serialization ◄── kotlin-module (api)
    ▲                 ▲   ▲
    │ api             │   │ api
  openapi             │   └── annotation (api)
@@ -127,7 +128,7 @@ exception
 
 关键点：
 
-- `annotation` 不依赖任何模块，只有注解与标记接口；`serialization` 通过 `api` 暴露它。
+- `contract` 不依赖任何模块，只有公共接口；`annotation` 依赖 contract，`serialization` 通过 `api` 暴露 annotation 与 contract。
 - `exception` 依赖外部的 `com.mingliqiye.exception:mingli-exception:1.1.2-Final`，
   所有库内异常最终都继承该体系。
 - `serialization` 是唯一包含「实体映射」逻辑的模块，`format-*` 只做格式编解码。
@@ -142,7 +143,7 @@ exception
 | 只手工构造 / 遍历文档树 | `core` |
 | 解析 JSON 到 `Node` 并再用 Bean API | `format-json`（传递引入 `core`、`serialization`、`annotation`、`exception`） |
 | Java Bean 与任意格式互转 | 对应 `format-*` 模块 |
-| Kotlin data class / value class / sealed class | 额外加 `serialization-kotlin` |
+| Kotlin data class / value class / sealed class | 额外加 `kotlin-module` |
 | 编译期生成枚举转换器 | 额外加 `codegen` 并应用 KSP 插件 |
 | 由 Schema 生成 OpenAPI 3.0 | `openapi`（`schema` 传递引入） |
 | 统一管理所有依赖版本 | 导入 `mingli-document-bom` |
@@ -163,8 +164,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.6.0")
-    implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
+    implementation("com.mingliqiye.document.format:json:2.7.0")
+    implementation("com.mingliqiye.document:kotlin-module:2.7.0")
 }
 ```
 
@@ -172,7 +173,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
 
     implementation("com.mingliqiye.document:core")
     implementation("com.mingliqiye.document:serialization")
@@ -214,12 +215,13 @@ gradle generateChecksums generateSbom
 
 ## 相关入口
 
-- [annotation](./annotation.md)：全部注解与标记接口
+- [contract](./contract.md)：公共接口（转换器标记、DocumentEnum）
+- [annotation](./annotation.md)：全部注解
 - [core](./core.md)：`Node` 树与类型引用
 - [exception](./exception.md)：异常基类体系
 - [schema](./schema.md)：格式无关 Schema
 - [serialization](./serialization.md)：Mapper、Bean 映射、Token、配置
-- [serialization-kotlin](./serialization-kotlin.md)：Kotlin 类型支持
+- [kotlin-module](./kotlin-module.md)：Kotlin 类型支持
 - [codegen](./codegen.md)：KSP 编译期代码生成
 - [openapi](./openapi.md)：OpenAPI 3.0 生成
 - [bom](./bom.md)：版本统一管理

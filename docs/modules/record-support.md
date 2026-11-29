@@ -17,7 +17,7 @@ record 映射。
 ## 坐标与依赖
 
 ```kotlin
-implementation("com.mingliqiye.document:record-support:2.6.0") // JDK 17+
+implementation("com.mingliqiye.document:record-support:2.7.0") // JDK 17+
 ```
 
 - group：`com.mingliqiye.document`；artifactId：`record-support`；
@@ -91,7 +91,7 @@ com.mingliqiye.document.serialization.record.Jdk17RecordSupport` 提供服务实
 - 不引入本模块时 record 没有特殊映射，按普通 Bean 处理；
 - SPI 仅做「识别 + 组件元数据读取」，映射规则仍全部由 `serialization` 实现，本模块不
   提供额外配置项；
-- 与 `serialization-kotlin` 的 Kotlin data class 支持互不影响。
+- 与 `kotlin-module` 的 Kotlin data class 支持互不影响。
 
 ## 构建
 

@@ -17,6 +17,7 @@ kotlin {
 
 dependencies {
     api(project(":annotation"))
+    api(project(":contract"))
     api(project(":exception"))
     api(project(":core"))
     api(project(":schema"))
@@ -26,7 +27,7 @@ dependencies {
     api(project(":jpa"))
     api(project(":jpa-hibernate"))
     api(project(":serialization"))
-    api(project(":serialization-kotlin"))
+    api(project(":kotlin-module"))
     api(project(":record-support"))
     api(project(":codegen"))
     api(project(":openapi"))

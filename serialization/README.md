@@ -27,7 +27,7 @@ Java Bean / Kotlin 实体与文档树之间的通用映射模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization:2.6.0")
+implementation("com.mingliqiye.document:serialization:2.7.0")
 ```
 
 ## 主要 API
@@ -65,6 +65,36 @@ mapper.writerWithDefaultPrettyPrinter()        // DocumentObjectWriter：格式�
 ```
 
 ## 对象映射 API
+
+`DocumentMapperApi` 已按方向与形态拆分为六个父接口：
+
+```text
+DocumentMapperSerializeApi
+DocumentMapperDeserializeApi
+DocumentMapperTextApi
+DocumentMapperStreamApi
+  -> DocumentMapperParseApi
+  -> DocumentMapperFormatApi
+```
+
+`DocumentMapper` 通过 `DocumentMapperApi` 继承全部拆分 API。
+
+实现侧不引入多余的抽象层：
+
+```text
+DocumentMapper : DocumentMapperCore(components), DocumentMapperApi
+```
+
+- `DocumentMapper` 直接继承 `DocumentMapperCore` 并实现 `DocumentMapperApi`，公开 API 的实现集中
+  在 `DocumentMapper.kt`；
+- `DocumentMapperCore` 持有构造参数、缓存、protected hooks、根校验与跨层桥接入口；
+- 节点/Bean 编解码引擎按职责拆分到同包 internal 文件（`DocumentMapperBeanMetadata.kt`、
+  `DocumentMapperSerializationEngine.kt`、`DocumentMapperDeserializationEngine.kt`、
+  `DocumentMapperValueReader.kt`、`DocumentMapperTokenReader.kt`、`DocumentMapperStreamWriter.kt`、
+  `DocumentMapperMergeEngine.kt`、`DocumentMapperConversionSupport.kt`），均为
+  `internal fun DocumentMapperCore.xxx(...)` 顶层扩展，不对外暴露额外 API。
+
+公共 API 持有 `DocumentMapper` / `DocumentMapperApi` 时行为不变。
 
 `DocumentMapperApi` 在既有 `parse` / `format` / `toNode` / `fromNode` / `convert` /
 `merge` 之上提供了一组便捷命名。它们不引入新的格式绑定，也不改变原有语义，只是为了
@@ -137,7 +167,7 @@ val fromText = reader.readValue("""{"name":"a"}""")
 val addresses = mapper.readerFor(DocumentTypeReference.of<List<Address>>()).readValue(text)
 ```
 
-Kotlin reified 版本位于 `serialization-kotlin`：
+Kotlin reified 版本位于 `kotlin-module`：
 
 ```kotlin
 import com.mingliqiye.document.serialization.kotlin.readerFor
@@ -182,7 +212,9 @@ writer.writeValue(user, stringWriter)   // 只 flush，不关闭 Writer
   `writeValueAsString`、`writerWithDefaultPrettyPrinter()` 在二进制格式上抛
   `DocumentSerializationException`；
 - `readTree`/`readValue` 走与 `parse` 相同的 Token/Node 路径，因此不额外改变配置语义；
-- 接口默认方法保证 Kotlin 自定义 `DocumentMapperApi` 实现无需改动；`DocumentMapper`
+- 便捷方法（readTree/readValue/writeValue/convertValue 等）有接口默认实现；核心
+  `toNode` / `fromNode` / `parse` / `format` 是拆分接口的抽象方法，自定义实现需要覆盖；
+  `DocumentMapper` 集中实现全部公开 API。
   显式覆写全部新方法，Java 直接通过 `JsonMapper` 等具体类型即可调用，无需类型转换。
 
 ## 配置示例
@@ -466,7 +498,7 @@ context.addDeserializer(deserializer) // 只影响反序列化
 ```kotlin
 val mapper = JsonMapper.builder()
     .addConverter(MoneyConverter())
-    .propertyMetadataResolver(resolver) // 2.6.0 新增：Builder 直接注册属性元数据解析器
+    .propertyMetadataResolver(resolver) // 2.7.0 新增：Builder 直接注册属性元数据解析器
     .build()
 ```
 
@@ -588,7 +620,7 @@ public record User(
 
 ```kotlin
 // 依赖：serialization（或任一格式模块）+ record-support，运行在 JDK 17+
-implementation("com.mingliqiye.document:record-support:2.6.0") // JDK 17+
+implementation("com.mingliqiye.document:record-support:2.7.0") // JDK 17+
 
 val node = mapper.toNode(User("小于", 18, Address("杭州", 310000)))
 // {"display_name":"小于","age":18,"address":{"city":"杭州","zipCode":310000}}

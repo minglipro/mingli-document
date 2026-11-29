@@ -1,4 +1,4 @@
-# serialization-kotlin
+# kotlin-module
 
 Kotlin 类型支持模块：
 
@@ -9,7 +9,7 @@ Kotlin 类型支持模块：
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
+implementation("com.mingliqiye.document:kotlin-module:2.7.0")
 ```
 
 ## 快速开始
@@ -164,7 +164,7 @@ val reader: DocumentObjectReader<User> = mapper.readerFor<User>()
 这些 API 需要添加：
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization-kotlin")
+implementation("com.mingliqiye.document:kotlin-module")
 ```
 
 纯 Java 的 `serialization` 模块不包含 reified 扩展；非 reified 的
@@ -207,7 +207,7 @@ implementation("com.mingliqiye.document:serialization-kotlin")
 ## 构建
 
 ```bash
-gradle :serialization-kotlin:test
+gradle :kotlin-module:test
 ```
 
 文档：[根 README](../README.md) · [贡献指南](../CONTRIBUTING.md)

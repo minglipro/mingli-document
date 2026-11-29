@@ -5,14 +5,14 @@ JDK 8 可用的模块聚合依赖。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-jdk8-all:2.6.0")
+implementation("com.mingliqiye.document:mingli-document-jdk8-all:2.7.0")
 ```
 
 ## 聚合内容
 
 ```text
 annotation / exception / core / schema / schema-registry
-jdbc / serialization / serialization-kotlin
+jdbc / serialization / kotlin-module
 codegen / openapi
 11 个 format-* 模块
 ```

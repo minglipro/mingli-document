@@ -12,6 +12,7 @@ version = providers.gradleProperty("projectVersion").get()
 dependencies {
     constraints {
         api(project(":annotation"))
+        api(project(":contract"))
         api(project(":exception"))
         api(project(":core"))
         api(project(":schema"))
@@ -22,7 +23,7 @@ dependencies {
         api(project(":jpa-hibernate"))
         api(project(":serialization"))
         api(project(":record-support"))
-        api(project(":serialization-kotlin"))
+        api(project(":kotlin-module"))
         api(project(":codegen"))
         api(project(":openapi"))
         api("com.mingliqiye.document:mingli-document-all:$version")

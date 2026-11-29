@@ -5,6 +5,8 @@
  * `validation` / `record-support` 这些依赖 Java 11+/17+ 的模块。
  */
 module com.mingliqiye.document.jdk8.all {
+    requires transitive com.mingliqiye.document.contract;
+
     exports com.mingliqiye.document.jdk8.all;
 
     requires transitive com.mingliqiye.document.annotation;
@@ -14,7 +16,7 @@ module com.mingliqiye.document.jdk8.all {
     requires transitive com.mingliqiye.document.schema.registry;
     requires transitive com.mingliqiye.document.jdbc;
     requires transitive com.mingliqiye.document.serialization;
-    requires transitive com.mingliqiye.document.serialization.kotlin;
+    requires transitive com.mingliqiye.document.kotlin.module;
     requires transitive com.mingliqiye.document.codegen;
     requires transitive com.mingliqiye.document.openapi;
 

@@ -1,13 +1,14 @@
 # 变更记录
 
 本页是 `CHANGELOG.md` 的站点版，记录 `mingli-document` 各版本的公开能力变化。
-当前文档对应 `2.6.0`；最新条目之后的 `dev` 分支提交见文末
+当前文档对应 `2.7.0`；最新条目之后的 `dev` 分支提交见文末
 [后续 dev 变更](#后续-dev-变更)。
 
 ## 版本速览
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
+| `2.7.0` | 公共契约拆分与枚举值接口 | 新增 `contract` 模块；`annotation` 仅保留注解；`DocumentMapperApi` / `DocumentMapper` 拆分；`serialization-kotlin` 改为 `kotlin-module`；`DocumentEnum<T>` |
 | `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
 | `2.5.1` | 标量映射修复 | YAML / JSON 的 `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性时按文本转换 |
 | `2.5.0` | record 支持独立模块、JPA 剩余映射细节 | `record-support` 模块、`JavaRecordSupport` SPI、record 测试迁移、JPA `@Convert(attributeName)`/关系转换/实体 Map 键、Hibernate 复合主键引用解析 |
@@ -21,9 +22,19 @@
 | `1.3.0` | 类型保真 | Ion `preserveTypes`、CBOR `preserveTags`、CSV Token、`maxStringLength`、YAML alias 限制 |
 | `1.2.0` | 深度限制与远程引用 | 各格式 `maxDepth`、远程 `$ref`（`RemoteReferenceResolver`） |
 | `1.1.0` | 高级数据绑定 | 文件/流 API、命名策略、多态、构造器注入、Builder、`$ref`、JSON Schema、安全限制 |
-| `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/serialization-kotlin + 11 格式 + BOM |
+| `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM |
 
-发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`。
+发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`。
+
+## 2.7.0
+
+### 新增
+
+- 新增 `contract` 模块，`annotation` 中的公共接口迁入
+- `DocumentMapperApi` 按方向与形态拆分为六个 API 接口
+- `DocumentMapper` 实现拆分：`DocumentMapper` 继承 `DocumentMapperCore`，节点/Bean 引擎拆到多个 internal 文件
+- `serialization-kotlin` 改名为 `kotlin-module`（artifactId / module name 变化，包名不变）
+- `DocumentEnum<T>`：枚举按 `getEnumValue()` 序列化/反序列化，Map key 同样生效
 
 ## 2.6.0
 
@@ -53,7 +64,7 @@
   `ServiceLoader` 接入
 - `serialization` 新增公共 SPI：`JavaRecordSupport` / `JavaRecordComponentInfo`
 - JPMS：26 个可发布模块全部为显式 MR-JAR module-info
-  （serialization-kotlin / record-support / codegen / codegen-test / openapi 补齐）
+  （kotlin-module / record-support / codegen / codegen-test / openapi 补齐）
   内部 `JavaRecordSupportLoader` 在 JDK 8-15 或找不到 provider 时安全降级
   （`ServiceConfigurationError` / `LinkageError`）
 - BOM 纳入 `record-support`
@@ -302,7 +313,7 @@
 ## 1.0.0
 
 - 初始发布
-- core / annotation / exception / schema / serialization / serialization-kotlin
+- core / annotation / exception / schema / serialization / kotlin-module
 - JSON / YAML / XML / Properties / TOML / CSV / Ion / CBOR / Smile / Avro / Protobuf
 - Maven BOM
 - GPG 签名发布

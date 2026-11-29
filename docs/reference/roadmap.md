@@ -14,7 +14,7 @@
 
 版本发布时统一从根 `gradle.properties` 的 `projectVersion` 取版本号，发布模块包括
 `annotation` / `exception` / `core` / `schema` / `serialization` /
-`serialization-kotlin` / `record-support` / `codegen` / `openapi` / `format-*` / `bom`；
+`kotlin-module` / `record-support` / `codegen` / `openapi` / `format-*` / `bom`；
 `benchmarks`、`fuzz`、`codegen-test` 不发布。
 
 ## 阶段 0：发布基线
@@ -40,7 +40,7 @@
 
 > 对应 1.1.0 与 2.0.0 的能力；详见
 > [serialization](../modules/serialization.md) 与
-> [serialization-kotlin](../modules/serialization-kotlin.md)。
+> [kotlin-module](../modules/kotlin-module.md)。
 
 ## 阶段 2：格式协议完整性
 
@@ -120,7 +120,7 @@
 - [x] SHA-256 校验和
 - [x] CycloneDX JSON SBOM
 - [x] JPMS 自动模块名（`Automatic-Module-Name`）
-- [x] JPMS `module-info`（Multi-Release jar：全部 28 个可发布模块；`record-support` 为
+- [x] JPMS `module-info`（Multi-Release jar：全部 29 个可发布模块；`record-support` 为
   JDK 17 字节码并提供 `provides JavaRecordSupport`，`codegen` 通过 `provides` 声明 KSP
   处理器，见 [JPMS 指南](../guide/jpms.md)）
 - [x] GraalVM Native Image（GraalVM JDK 21 + VS BuildTools + Windows SDK 实测）
@@ -142,7 +142,8 @@
 | 第六批 | 2.4.0 | 对象映射 API、反序列化/命名/包含注解、JPMS 全量 | 完成 |
 | 第七批 | 2.5.0 | record-support、jlink、Hibernate 细节、native-image CI | 完成 |
 | 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
-| 后续 | 2.7.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
+| 第九批 | 2.7.0 | contract 模块、Mapper API/实现拆分、kotlin-module 改名、DocumentEnum | 完成 |
+| 后续 | 2.8.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
 
 > 原 1.x 的「第二批～第五批」已经通过后续版本完成，不再按原表单独收口；
 > 上表按实际发布版本重新组织。
@@ -272,7 +273,7 @@
 | Gitea CI、Maven Central | ❌ 已放弃 |
 | Avro logical type / maxDepth / jpa-hibernate 高级映射 | ✅ 2.4.0 已发布 |
 | DeserializationFeature / @DocumentNaming / @DocumentInclude | ✅ 2.4.0 已发布 |
-| 对象映射便捷 API / reified 迁移到 serialization-kotlin | ✅ 2.4.0 已发布 |
+| 对象映射便捷 API / reified 迁移到 kotlin-module | ✅ 2.4.0 已发布 |
 
 ### 待办清单（2.4.0 之后）
 
@@ -285,7 +286,14 @@
 > 仓库根的 `TODO.md` 记录了更细粒度的待办项，本表只列路线图级目标。
 
 
-## 当前状态（2.6.0）
+## 当前状态（2.7.0）
+
+- 新增 contract 模块，annotation 只保留注解
+- DocumentMapperApi 六接口拆分、DocumentMapper 实现拆分
+- serialization-kotlin 改名为 kotlin-module
+- DocumentEnum / JPMS 29 个显式模块
+- 全量构建 1918 tests 通过
+- master / v2.7.0 发布
 
 - 11 个格式模块配置项与行为补全：Read/Write Feature、Config/Builder、公共配置便捷方法
 - 新增 `mingli-document-all` 聚合模块（25 个模块，JDK 17+）

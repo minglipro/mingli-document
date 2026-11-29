@@ -28,7 +28,7 @@ core                    Node 树、类型引用
 schema                  格式无关 Schema
 bom                     Maven BOM（统一版本）
 serialization           DocumentMapper、Bean 映射、Token
-serialization-kotlin    Kotlin data class 支持
+kotlin-module    Kotlin data class 支持
 format-json             JSON / JSONC
 format-yaml             YAML
 format-xml              XML
@@ -48,7 +48,7 @@ fuzz                    模糊测试与边界语料，不发布
 
 ```text
 format-* -> serialization -> core -> exception
-serialization-kotlin -> serialization
+kotlin-module -> serialization
 format-avro / format-protobuf -> schema
 ```
 
@@ -63,7 +63,7 @@ gradle clean ktlintCheck build
 # 指定模块
 gradle :format-json:test
 gradle :serialization:test
-gradle :serialization-kotlin:test
+gradle :kotlin-module:test
 
 # 自动格式化
 gradle ktlintFormat

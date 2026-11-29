@@ -1,5 +1,6 @@
 package com.mingliqiye.document.annotation
 
+import com.mingliqiye.document.contract.DocumentBaseSerializer
 import kotlin.reflect.KClass
 
 /**

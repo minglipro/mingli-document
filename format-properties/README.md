@@ -10,7 +10,7 @@ Java Properties 格式模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:properties:2.6.0")
+implementation("com.mingliqiye.document.format:properties:2.7.0")
 ```
 
 ## 主要 API

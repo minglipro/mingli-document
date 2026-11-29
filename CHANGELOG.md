@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.7.0
+
+### 新增
+
+- 新增 `contract` 模块：承载 `DocumentBaseConverter/Serializer/Deserializer`、`DocumentEnum`
+  等格式无关公共接口；`annotation` 只保留注解并通过 `api` 依赖 contract
+- `DocumentMapperApi` 拆分为 `DocumentMapperSerializeApi` / `DocumentMapperDeserializeApi` /
+  `DocumentMapperTextApi` / `DocumentMapperStreamApi` / `DocumentMapperParseApi` /
+  `DocumentMapperFormatApi`，`DocumentMapper` 通过 `DocumentMapperApi` 继承全部拆分 API
+- `DocumentMapper` 实现拆分为 `DocumentMapperCore` + `DocumentMapper`，节点/Bean 引擎按职责拆到
+  多个 internal 文件；不再保留无意义的 Support 抽象层
+- `DocumentEnum<T>`：枚举实现后使用 `getEnumValue()` 作为文档值，覆盖序列化、反序列化与 Map key
+- `serialization-kotlin` 模块改名为 `kotlin-module`（artifactId / JPMS 模块名变更，Kotlin 包名
+  `com.mingliqiye.document.serialization.kotlin` 保持不变）
+
 ## 2.6.0
 
 ### 新增
@@ -57,7 +72,7 @@
 - `format-json` 不再依赖 JSON Token 底层库 内部包：`Double` 写出改用 JDK
   `Double.toString`，module path 上不再需要 `--add-exports`
 - JPMS：26 个可发布模块全部为显式 MR-JAR module-info（补齐
-  serialization-kotlin / record-support / codegen / codegen-test / openapi）
+  kotlin-module / record-support / codegen / codegen-test / openapi）
 - `jpa`：`@Convert(attributeName = "...")` 支持 `@Embedded`/`@EmbeddedId` 内部基本
   属性的点分路径覆盖（类级/属性级标注、`disableConversion` 覆盖、外层路径优先于
   嵌入类自身转换器与 autoApply；失效路径/类型不匹配抛 `JpaConfigException`）
@@ -127,7 +142,7 @@
   `writeValueAsString` / `writeValueAsBytes`、`updateValue`、`convertValue`
 - Reader / Writer：`readerFor`、`writer()`、`writerWithDefaultPrettyPrinter()`，
   返回 `DocumentObjectReader` / `DocumentObjectWriter`
-- Kotlin reified 扩展迁移到 `serialization-kotlin`：
+- Kotlin reified 扩展迁移到 `kotlin-module`：
   `parse<T>` / `fromNode<T>` / `convert<T>` / `readerFor<T>`
   - `serialization` 保持纯 Java 可用，不包含 reified API
 
@@ -309,7 +324,7 @@
 ## 1.0.0
 
 - 初始发布
-- core / annotation / exception / schema / serialization / serialization-kotlin
+- core / annotation / exception / schema / serialization / kotlin-module
 - JSON / YAML / XML / Properties / TOML / CSV / Ion / CBOR / Smile / Avro / Protobuf
 - Maven BOM
 - GPG 签名发布

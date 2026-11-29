@@ -109,9 +109,9 @@ JsonDeserializer   -> DocumentBaseDeserializer
 
 ### 4. 注解模块依赖
 
-`serialization` 现在通过 `api` 暴露 `annotation`（注解中的标记接口是
-`DocumentBaseSerializer` 等的父类型）。正常使用 Gradle/Maven 传递依赖即可，
-**不要**把 `annotation` 声明为 `compileOnly`。
+`annotation` 现在只保留注解，并通过 `api` 依赖 `contract`；`serialization` 通过 `api` 暴露
+`annotation` 与 `contract`（`DocumentBaseSerializer` 等公共接口的父类型在 `contract`）。
+正常使用 Gradle/Maven 传递依赖即可，**不要**把 `annotation` / `contract` 声明为 `compileOnly`。
 
 ### 5. 检查新增能力是否影响你
 
@@ -134,7 +134,7 @@ JsonDeserializer   -> DocumentBaseDeserializer
 2.0.0 的 BOM 覆盖：
 
 ```text
-annotation exception core schema serialization serialization-kotlin codegen openapi
+annotation exception core schema serialization kotlin-module codegen openapi
 format:{json,yaml,xml,properties,toml,csv,ion,cbor,smile,avro,protobuf}
 ```
 

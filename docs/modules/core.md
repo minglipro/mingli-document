@@ -5,7 +5,7 @@
 这棵树，`serialization` 在这棵树与实体之间双向映射。
 
 - 坐标：`com.mingliqiye.document:core`
-- 当前版本：`2.6.0`
+- 当前版本：`2.7.0`
 - 包名：`com.mingliqiye.document.core`
 - 目标字节码：JDK 8
 - 公开依赖：`com.mingliqiye.document:exception`（`api`）
@@ -31,7 +31,7 @@ exception  ◄── api ──  core  ◄── api ──  schema
                  serialization
                         ▲
                         │ api
-             serialization-kotlin / openapi / format-*
+             kotlin-module / openapi / format-*
 ```
 
 - `core` 只依赖 `exception`，用于 `Node.asObject()` 等类型不匹配时抛
@@ -307,10 +307,10 @@ for (user in users) {
 
 ```kotlin
 // Gradle
-implementation("com.mingliqiye.document:core:2.6.0")
+implementation("com.mingliqiye.document:core:2.7.0")
 
 // 或使用 BOM
-implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
+implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
 implementation("com.mingliqiye.document:core")
 ```
 

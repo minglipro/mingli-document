@@ -1,4 +1,14 @@
-# 从 1.x 迁移到 2.6.0
+# 从 1.x 迁移到 2.7.0
+
+## 2.7.0
+
+2.7.0 变更：
+
+```text
+新增 contract 模块，annotation 只保留注解
+DocumentMapperApi / DocumentMapper 按方向与职责拆分
+serialization-kotlin 改名为 kotlin-module（Kotlin 包名不变）
+```
 
 ## 2.6.0
 
@@ -50,7 +60,7 @@ XML/Properties/TOML/CSV maxDepth
 21 个显式 MR-JAR module-info
 DeserializationFeature / @DocumentNaming / @DocumentInclude
 对象映射便捷 API
-reified 扩展迁移到 serialization-kotlin
+reified 扩展迁移到 kotlin-module
 ```
 
 API 向后兼容；Gitea CI 与 Maven Central 发布已放弃。
@@ -228,7 +238,7 @@ class MoneyConverter : DocumentBaseConverter<Money> {
 `serialization` 现在通过 `api` 暴露 `annotation`：
 
 ```text
-annotation 标记接口是 DocumentBaseSerializer/Deserializer 的父类型
+contract 模块是 DocumentBaseSerializer/Deserializer 的父类型
 ```
 
 使用 Gradle/Maven 正常传递依赖即可，不需要额外声明。

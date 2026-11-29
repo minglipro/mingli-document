@@ -48,8 +48,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.6.0")
-    implementation("com.mingliqiye.document.format:yaml:2.6.0")
+    implementation("com.mingliqiye.document.format:json:2.7.0")
+    implementation("com.mingliqiye.document.format:yaml:2.7.0")
 }
 ```
 
@@ -59,7 +59,7 @@ Maven：
 <dependency>
     <groupId>com.mingliqiye.document.format</groupId>
     <artifactId>json</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ Maven：
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
     implementation("com.mingliqiye.document.format:json")
     implementation("com.mingliqiye.document.format:cbor")
 }
@@ -78,7 +78,7 @@ dependencies {
 环境要求：
 
 - 目标字节码 JDK 8（`jvmToolchain(8)`）
-- Kotlin 2.0（仅使用 `serialization-kotlin` 的 Kotlin data class 支持时必要）
+- Kotlin 2.0（仅使用 `kotlin-module` 的 Kotlin data class 支持时必要）
 
 ## 两种性质不同的 Mapper
 

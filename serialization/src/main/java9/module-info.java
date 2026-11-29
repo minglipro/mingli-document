@@ -17,6 +17,7 @@ module com.mingliqiye.document.serialization {
     // 对应 Gradle 的 api(project(":annotation"))：消费方给自己的 Bean 标注
     // @DocumentName / @DocumentCreator 等注解时需要可读。
     requires transitive com.mingliqiye.document.annotation;
+    requires transitive com.mingliqiye.document.contract;
 
     // alias-for 1.0.4 提供 Automatic-Module-Name=com.mingliqiye.utils.aliasfor（自动模块）。
     // 只在模块内部用于读取注解，消费方一般不需要直接读取它，因此用普通 requires。

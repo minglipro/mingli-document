@@ -5,7 +5,7 @@
 转换器的 `DocumentModule`。
 
 - 坐标：`com.mingliqiye.document:codegen`
-- 当前版本：`2.6.0`
+- 当前版本：`2.7.0`
 - 包名：`com.mingliqiye.document.codegen`
 - 目标字节码：JDK 8
 - 实现依赖：`com.google.devtools.ksp:symbol-processing-api:2.0.0-1.0.21`
@@ -91,9 +91,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.mingliqiye.document:annotation:2.6.0")
-    implementation("com.mingliqiye.document:serialization:2.6.0")
-    ksp("com.mingliqiye.document:codegen:2.6.0")
+    implementation("com.mingliqiye.document:annotation:2.7.0")
+    implementation("com.mingliqiye.document:serialization:2.7.0")
+    ksp("com.mingliqiye.document:codegen:2.7.0")
 }
 ```
 
@@ -334,7 +334,7 @@ com.example.generated.GeneratedDocumentModule
 - 生成代码由 KSP 加入编译；若工程开启 ktlint `max_line_length`，需要把
   `build/generated` 排除在 lint 之外（本仓库默认未限制行宽）；
 - 生成的模块只注册枚举转换器，不处理 data class / value class / sealed（这些由
-  `serialization-kotlin` 负责）；
+  `kotlin-module` 负责）；
 - 枚举转换器固定按 `name` 读写，不支持 `@SerializedName` 之类自定义枚举值映射；
   需要自定义映射时请手写 `DocumentBaseConverter`；
 - KSP 版本必须与 Kotlin 版本匹配，否则编译失败。
@@ -363,11 +363,11 @@ gradle :codegen-test:test
 
 ```kotlin
 // 作为 KSP 处理器
-ksp("com.mingliqiye.document:codegen:2.6.0")
+ksp("com.mingliqiye.document:codegen:2.7.0")
 
 // 使用 BOM 统一版本
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
     ksp("com.mingliqiye.document:codegen")
     api("com.mingliqiye.document:annotation")
     api("com.mingliqiye.document:serialization")

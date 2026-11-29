@@ -4,9 +4,9 @@
 变更与路线图。与「模块」章节的区别是：模块章节按模块讲职责与用法，参考章节按**主题**
 做全库索引，方便查签名、查行为、查异常。
 
-- 文档对应版本：`2.6.0`（全格式配置完善、新增 `all` / `jdk8-all` 聚合模块）
+- 文档对应版本：`2.7.0`（contract 模块、Mapper API/实现拆分、kotlin-module 改名）
 - 源码基线：`dev` 分支（文档编写时的仓库状态；`gradle.properties` 中
-  `projectVersion=2.6.0`）
+  `projectVersion=2.7.0`）
 - 目标平台：JDK 8+（Java record 支持需要 JDK 17+ 运行时 + `record-support` 模块）
 - 语言：Kotlin 2.0.0、Java 8+
 
@@ -69,7 +69,7 @@ mapper.format(users, java.io.File("users.json"))
 | 用 `readTree` / `readValue` / `readerFor` / `writer` 等对象映射风格 API | [io.md · 对象映射 API](../guide/io.md#对象映射-api) + [api.md](./api.md#documentmapperapi) |
 | 映射 Java record（JDK 17+） | [record-support 模块](../modules/record-support.md) |
 | 处理多态类型 | [注解参考](./annotations.md) + [serialization 模块](../modules/serialization.md) |
-| 处理 Kotlin data class | [serialization-kotlin](../modules/serialization-kotlin.md) |
+| 处理 Kotlin data class | [kotlin-module](../modules/kotlin-module.md) |
 | 配置缺失字段 / 未知字段 / null 写出 / 命名策略 | [api.md · 配置](./api.md#documentmapperconfig) |
 | 从二进制格式直接映射 Bean | [token.md](./token.md) |
 | 限制文档深度/大小/字符串长度 | [api.md · 安全限制](./api.md#安全限制) |
@@ -128,7 +128,7 @@ mapper.format(users, java.io.File("users.json"))
 | [`core`](../modules/core.md) | `Node` / `NodeType` / `DocumentTypeReference` |
 | [`exception`](../modules/exception.md) | 异常基类与格式异常层级 |
 | [`serialization`](../modules/serialization.md) | Mapper、配置、Token、转换器 |
-| [`serialization-kotlin`](../modules/serialization-kotlin.md) | Kotlin 类型支持 |
+| [`kotlin-module`](../modules/kotlin-module.md) | Kotlin 类型支持 |
 | [`schema`](../modules/schema.md) | `DocumentSchema` / `SchemaType` |
 | [`codegen`](../modules/codegen.md) | KSP 枚举转换器生成 |
 | [`openapi`](../modules/openapi.md) | OpenAPI 3.0 生成 |
@@ -148,12 +148,12 @@ mapper.format(users, java.io.File("users.json"))
 
 | 版本 | 说明 |
 |---|---|
-| `1.0.0` | 初始发布（core/annotation/exception/schema/serialization/serialization-kotlin + 11 格式 + BOM） |
+| `1.0.0` | 初始发布（core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM） |
 | `1.1.0` | 文件/流 API、命名策略、多态、构造器注入、Builder、`$ref`、JSON Schema、安全限制 |
 | `1.2.0` | 各格式解析深度限制、远程 `$ref` |
 | `1.3.0` | Ion/CBOR 类型保真、CSV Token、`maxStringLength`、YAML alias 限制 |
 | `1.4.0` | YAML/XML/Properties/TOML 原生 Token Reader、Schubfach Double、`fuzzContinuous` |
 | `1.5.0` | Jazzer fuzz 目标与 `fuzzJazzer` |
-| `2.6.0` | 代码生成（KSP/运行期）、Java record、只读属性、merge、CBOR sequence、Smile 多消息、Kotlin value class/sealed、CSV 嵌套、Protobuf 高级语义、安全基线、OpenAPI |
+| `2.7.0` | 代码生成（KSP/运行期）、Java record、只读属性、merge、CBOR sequence、Smile 多消息、Kotlin value class/sealed、CSV 嵌套、Protobuf 高级语义、安全基线、OpenAPI |
 
 详细变更见 [变更记录](./changelog.md)，未来计划见 [路线图](./roadmap.md)。

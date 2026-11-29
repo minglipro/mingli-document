@@ -1,11 +1,11 @@
-# serialization-kotlin 模块
+# kotlin-module 模块
 
 Kotlin 类型支持模块，向 `serialization` 的 Mapper 注入 Kotlin 实例化策略、属性元数据
 解析器和 value class 转换器，使 **data class、value class、sealed class / sealed
 interface** 能像 Java Bean 一样参与映射。
 
-- 坐标：`com.mingliqiye.document:serialization-kotlin`
-- 当前版本：`2.6.0`
+- 坐标：`com.mingliqiye.document:kotlin-module`
+- 当前版本：`2.7.0`
 - 包名：`com.mingliqiye.document.serialization.kotlin`
 - 目标字节码：JDK 8
 - 公开依赖：`com.mingliqiye.document:serialization`（`api`）
@@ -40,7 +40,7 @@ public fun DocumentMapperConfigBuilder.kotlinSealedSubtypes(
 ## 依赖关系
 
 ```text
-serialization ◄── api ── serialization-kotlin ── implementation ── kotlin-reflect
+serialization ◄── api ── kotlin-module ── implementation ── kotlin-reflect
       ▲                                                └────────── annotation
       │ api
 format-json / 其他 format-*
@@ -372,16 +372,16 @@ val reader = mapper.readerFor<User>()
 ## 坐标与构建
 
 ```kotlin
-implementation("com.mingliqiye.document:serialization-kotlin:2.6.0")
+implementation("com.mingliqiye.document:kotlin-module:2.7.0")
 
 // 使用 BOM
-implementation(platform("com.mingliqiye.document:mingli-document-bom:2.6.0"))
-implementation("com.mingliqiye.document:serialization-kotlin")
+implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
+implementation("com.mingliqiye.document:kotlin-module")
 ```
 
 ```bash
-gradle :serialization-kotlin:test
-gradle :serialization-kotlin:ktlintCheck
+gradle :kotlin-module:test
+gradle :kotlin-module:ktlintCheck
 ```
 
 相关文档：

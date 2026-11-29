@@ -1,5 +1,5 @@
 /**
- * {@code mingli-document} Kotlin 序列化扩展模块（serialization-kotlin）的 JPMS 模块描述。
+ * {@code mingli-document} Kotlin 序列化扩展模块（kotlin-module）的 JPMS 模块描述。
  *
  * <p>本文件位于 {@code src/main/java9}，不参与 JDK 8 的主源码编译：构建时由 JDK 17 工具链的
  * {@code javac --release 9} 单独编译，并打入 Multi-Release jar 的
@@ -7,7 +7,7 @@
  *
  * <p>模块名必须与主 jar 清单中的 {@code Automatic-Module-Name} 保持一致。</p>
  */
-module com.mingliqiye.document.serialization.kotlin {
+module com.mingliqiye.document.kotlin.module {
     requires transitive kotlin.stdlib;
 
     // 对应 Gradle 的 api(project(":serialization"))：公开 API（KotlinModule、

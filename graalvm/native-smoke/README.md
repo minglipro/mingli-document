@@ -131,6 +131,6 @@ native 可执行文件约 21 MB；构建耗时约 26 秒。
 ## 限制
 
 - 本示例只验证库的核心映射路径，不覆盖多态子类型、`@DocumentCreator`/Builder、自定义 converter、
-  `serialization-kotlin`、Jakarta 校验等；这些场景的注册规则见上级 README 第 4 节。
+  `kotlin-module`、Jakarta 校验等；这些场景的注册规则见上级 README 第 4 节。
 - 示例用 JDK 17 的 record 特性；若运行在 JDK 16 以下，`NativeSmoke$Point` 相关断言不适用
   （示例按 JDK 17+ 编写）。

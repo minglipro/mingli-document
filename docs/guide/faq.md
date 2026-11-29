@@ -32,7 +32,7 @@ title: 常见问题
 
 - 运行：JDK 8+；
 - Java record 映射：JDK 17+ 运行时，并引入 `record-support` 模块；
-- Kotlin data class：Kotlin 2.0（`serialization-kotlin` 用 Kotlin 2.0.0 编译）；
+- Kotlin data class：Kotlin 2.0（`kotlin-module` 用 Kotlin 2.0.0 编译）；
 - 构建源码：Gradle 8.x；
 - KSP：`2.0.0-1.0.21`。
 

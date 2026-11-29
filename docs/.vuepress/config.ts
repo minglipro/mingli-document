@@ -94,6 +94,7 @@ export default defineUserConfig({
         {
           text: '基础模块',
           children: [
+            '/modules/contract.md',
             '/modules/annotation.md',
             '/modules/core.md',
             '/modules/exception.md',
@@ -109,7 +110,7 @@ export default defineUserConfig({
           text: '映射模块',
           children: [
             '/modules/serialization.md',
-            '/modules/serialization-kotlin.md',
+            '/modules/kotlin-module.md',
             '/modules/record-support.md',
           ],
         },

@@ -66,7 +66,7 @@ Java Bean / Kotlin data class
 | 统一文档树 | `ObjectNode`、`ArrayNode`、`StringNode`、`NumberNode`、`BooleanNode`、`BinaryNode`、`NullNode` | [/modules/core.html](../modules/core.md) |
 | 11 种格式 | JSON/JSONC、YAML、XML、Properties、TOML、CSV、Ion、CBOR、Smile、Avro、Protobuf | [/formats/](../formats/) |
 | Bean 映射 | JavaBean、构造器注入、Builder、record、只读属性、merge | [Bean 序列化](./serialization.md) |
-| Kotlin 支持 | data class、value class、sealed class/interface 多态 | [/modules/serialization-kotlin.html](../modules/serialization-kotlin.md) |
+| Kotlin 支持 | data class、value class、sealed class/interface 多态 | [/modules/kotlin-module.html](../modules/kotlin-module.md) |
 | 文本 + 二进制 API | `parse(String)`、`format`、`parse(ByteArray)`、`formatBytes` | [文件与流](./io.md) |
 | Token 流 | `DocumentTokenReader` / `DocumentTokenWriter`，二进制格式直读 Bean | [Token 流式 API](./token-stream.md) |
 | 注解 | 字段名、忽略、日期、数字、转换器、多态、XML 根元素 | [/modules/annotation.html](../modules/annotation.md) |
@@ -106,8 +106,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.6.0")
-    implementation("com.mingliqiye.document.format:yaml:2.6.0")
+    implementation("com.mingliqiye.document.format:json:2.7.0")
+    implementation("com.mingliqiye.document.format:yaml:2.7.0")
 }
 ```
 
@@ -117,7 +117,7 @@ Maven：
 <dependency>
     <groupId>com.mingliqiye.document.format</groupId>
     <artifactId>json</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0</version>
 </dependency>
 ```
 
@@ -325,7 +325,7 @@ com.mingliqiye.document:exception
 com.mingliqiye.document:core
 com.mingliqiye.document:schema
 com.mingliqiye.document:serialization
-com.mingliqiye.document:serialization-kotlin
+com.mingliqiye.document:kotlin-module
 com.mingliqiye.document:codegen
 com.mingliqiye.document:openapi
 com.mingliqiye.document:mingli-document-bom
@@ -343,7 +343,7 @@ com.mingliqiye.document.format:avro
 com.mingliqiye.document.format:protobuf
 ```
 
-当前版本 `2.6.0`。不想给每个模块写版本时用 BOM，详见
+当前版本 `2.7.0`。不想给每个模块写版本时用 BOM，详见
 [安装与依赖](./installation.md)。
 
 ## 项目目录结构
@@ -354,17 +354,20 @@ mingli-document/
 ├── gradle.properties           # projectVersion / projectGroup / formatProjectGroup / jvmVersion
 ├── settings.gradle.kts         # 全部子模块
 ├── README.md                   # 项目总览
-├── MIGRATION.md                # 1.x -> 2.6.0 迁移
+├── MIGRATION.md                # 1.x -> 2.7.0 迁移
 ├── SECURITY.md                 # 安全基线
 ├── benchmarks/                 # JMH 基准（不发布）
 ├── fuzz/                       # Jazzer / JQF / 持续 fuzz（不发布）
 ├── docs/                       # 本 VuePress 文档站
-├── annotation/                 # 格式无关注解 + 标记接口
+├── contract/                   # 格式无关公共接口（转换器标记、DocumentEnum）
+├── annotation/                 # 格式无关注解
 ├── exception/                  # DocumentException / DocumentTypeException
+├── all/                        # 全部模块聚合
+├── jdk8-all/                   # JDK 8 模块聚合
 ├── core/                       # Node 树、DocumentTypeReference
 ├── schema/                     # DocumentSchema / SchemaField / SchemaType
 ├── serialization/              # DocumentMapper、Bean 映射、Token、配置、运行期代码生成
-├── serialization-kotlin/       # data class / value class / sealed 支持
+├── kotlin-module/       # data class / value class / sealed 支持
 ├── codegen/                    # KSP 处理器（编译期）
 ├── codegen-test/               # KSP 集成测试（不发布）
 ├── openapi/                    # OpenAPI 3.0 文档生成
@@ -379,7 +382,7 @@ com.mingliqiye.document.annotation         注解
 com.mingliqiye.document.exception          异常基类
 com.mingliqiye.document.schema             Schema
 com.mingliqiye.document.serialization      Mapper / 配置 / Token / Bean 映射
-com.mingliqiye.document.serialization.kotlin   Kotlin 类型支持
+com.mingliqiye.document.kotlin.module           Kotlin 类型支持
 com.mingliqiye.document.serialization.codegen  运行期代码生成
 com.mingliqiye.document.format.<format>    各格式实现
 com.mingliqiye.document.openapi           OpenAPI 生成
@@ -402,7 +405,7 @@ com.mingliqiye.document.openapi           OpenAPI 生成
 9. 具体格式查 [/formats/](../formats/)，具体模块查 [/modules/](../modules/)。
 
 想要一个真实可运行的完整示例集合，可以看仓库里的测试：`format-json/src/test`、
-`serialization/src/test`、`serialization-kotlin/src/test` 覆盖了每种能力的最小复现。
+`serialization/src/test`、`kotlin-module/src/test` 覆盖了每种能力的最小复现。
 
 ## 下一步
 

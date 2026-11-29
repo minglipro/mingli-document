@@ -13,85 +13,42 @@
 
 ## DocumentMapperApi
 
-`serialization` 模块的格式无关映射接口，所有 Mapper 都实现它。
+`serialization` 模块的格式无关映射接口，所有 Mapper 都实现 `DocumentMapperApi`。
 
-```kotlin
-public interface DocumentMapperApi {
-    fun toNode(value: Any?): Node
-    fun <T> fromNode(node: Node, targetType: Class<T>): T
-    fun <T> fromNode(node: Node, targetType: DocumentTypeReference<T>): T
-
-    fun <T> parse(source: String, targetType: Class<T>): T
-    fun <T> parse(source: String, targetType: DocumentTypeReference<T>): T
-    fun format(value: Any?): String
-    fun formatPretty(value: Any?): String
-
-    fun <T> parse(source: ByteArray, targetType: Class<T>): T
-    fun <T> parse(source: ByteArray, targetType: DocumentTypeReference<T>): T
-    fun formatBytes(value: Any?): ByteArray
-
-    fun <T> parse(file: File, targetType: Class<T>): T
-    fun <T> parse(file: File, targetType: DocumentTypeReference<T>): T
-    fun <T> parse(path: Path, targetType: Class<T>): T
-    fun <T> parse(path: Path, targetType: DocumentTypeReference<T>): T
-    fun <T> parse(input: InputStream, targetType: Class<T>): T
-    fun <T> parse(input: InputStream, targetType: DocumentTypeReference<T>): T
-    fun <T> parse(reader: Reader, targetType: Class<T>): T
-    fun <T> parse(reader: Reader, targetType: DocumentTypeReference<T>): T
-    fun format(value: Any?, file: File)
-    fun format(value: Any?, path: Path)
-    fun format(value: Any?, output: OutputStream)
-    fun format(value: Any?, writer: Writer)
-    fun formatPretty(value: Any?, file: File)
-    fun formatPretty(value: Any?, path: Path)
-    fun formatPretty(value: Any?, output: OutputStream)
-    fun formatPretty(value: Any?, writer: Writer)
-
-    fun <D> convert(source: Any?, destinationClass: Class<D>): D
-    fun <D> convert(source: Any?, destinationType: DocumentTypeReference<D>): D
-    fun <T> merge(node: Node, target: T): T
-    fun <T> merge(node: Node, target: T, policy: MergePolicy): T
-
-    // 对象映射便捷 API（format-agnostic，语义等价于上面的入口）
-    fun readTree(source: String): Node
-    fun readTree(source: ByteArray): Node
-    fun readTree(file: File): Node
-    fun readTree(path: Path): Node
-    fun readTree(input: InputStream): Node
-    fun readTree(reader: Reader): Node
-    fun writeTree(node: Node): String
-    fun writeTreeAsBytes(node: Node): ByteArray
-    fun valueToTree(value: Any?): Node
-    fun <T> treeToValue(node: Node, targetType: Class<T>): T
-    fun <T> treeToValue(node: Node, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(source: String, targetType: Class<T>): T
-    fun <T> readValue(source: String, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(source: ByteArray, targetType: Class<T>): T
-    fun <T> readValue(source: ByteArray, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(file: File, targetType: Class<T>): T
-    fun <T> readValue(file: File, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(path: Path, targetType: Class<T>): T
-    fun <T> readValue(path: Path, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(input: InputStream, targetType: Class<T>): T
-    fun <T> readValue(input: InputStream, targetType: DocumentTypeReference<T>): T
-    fun <T> readValue(reader: Reader, targetType: Class<T>): T
-    fun <T> readValue(reader: Reader, targetType: DocumentTypeReference<T>): T
-    fun writeValueAsString(value: Any?): String
-    fun writeValueAsBytes(value: Any?): ByteArray
-    fun <T> updateValue(target: T, overrides: Any?): T
-    fun <D> convertValue(source: Any?, destinationClass: Class<D>): D
-    fun <D> convertValue(source: Any?, destinationType: DocumentTypeReference<D>): D
-    fun <T> readerFor(targetType: Class<T>): DocumentObjectReader<T>
-    fun <T> readerFor(targetType: DocumentTypeReference<T>): DocumentObjectReader<T>
-    fun writer(): DocumentObjectWriter
-    fun writerWithDefaultPrettyPrinter(): DocumentObjectWriter
-}
+```text
+DocumentMapperApi
+├── DocumentMapperSerializeApi
+│     └── DocumentMapperFormatApi
+├── DocumentMapperDeserializeApi
+│     └── DocumentMapperParseApi
+├── DocumentMapperTextApi
+│     └── DocumentMapperParseApi / DocumentMapperFormatApi
+└── DocumentMapperStreamApi
+      └── DocumentMapperParseApi / DocumentMapperFormatApi
 ```
 
-### reified 扩展（`serialization-kotlin`）
+| 接口 | 职责 |
+|---|---|
+| `DocumentMapperParseApi` | parse 全部来源重载 |
+| `DocumentMapperFormatApi` | format / formatBytes / formatPretty 全部目标重载 |
+| `DocumentMapperSerializeApi` | toNode / valueToTree |
+| `DocumentMapperDeserializeApi` | fromNode / treeToValue / convert / merge / updateValue / convertValue |
+| `DocumentMapperTextApi` | String / Reader / Writer 树与值便捷方法 |
+| `DocumentMapperStreamApi` | ByteArray / InputStream / OutputStream / File / Path 树与值便捷方法 |
+| `DocumentMapperApi` | 聚合以上接口，并提供 readerFor / writer |
+
+实现侧：
+
+```kotlin
+public abstract class DocumentMapper : DocumentMapperCore, DocumentMapperApi
+```
+
+`DocumentMapper` 直接继承 `DocumentMapperCore`，公开 API 集中实现；节点/Bean 引擎按职责拆到同包 internal 文件。
+
+### reified 扩展（`kotlin-module`）
 
 `parse<T>(String/ByteArray/File/Path/InputStream/Reader)`、`fromNode<T>(node)`、
-`convert<T>(source)`、`readerFor<T>()` 位于 `serialization-kotlin` 模块的
+`convert<T>(source)`、`readerFor<T>()` 位于 `kotlin-module` 模块的
 `com.mingliqiye.document.serialization.kotlin` 包，等价于对应方法传入
 `DocumentTypeReference.of<T>()`。纯 Java 的 `serialization` 模块不包含这些 reified API。
 
@@ -116,8 +73,7 @@ public interface DocumentMapperApi {
 - `readTree` 的六种来源覆盖 String / ByteArray / File / Path / InputStream / Reader；
   `readValue` 同；`DocumentObjectWriter.writeValue` 覆盖 File / Path / OutputStream / Writer；
 - 文本专用的重载在二进制格式上抛 `DocumentSerializationException`；
-- `DocumentMapper` 显式覆写全部便捷方法，保证 Java 通过具体 Mapper 类型可直接调用
-  （接口默认方法在 JVM 上编译为 `DefaultImpls`，Java 按类成员查找看不到）。
+- `DocumentMapper` 集中实现全部拆分 API 的公开方法，Java 通过具体 Mapper 类型可直接调用。
 
 ## DocumentObjectReader
 
