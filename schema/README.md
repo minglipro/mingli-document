@@ -30,7 +30,7 @@ NULL
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:schema:2.7.0")
+implementation("com.mingliqiye.document:schema:2.7.1")
 ```
 
 ## 示例

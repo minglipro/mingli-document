@@ -54,7 +54,7 @@ title: 核心概念
 `Node` 是密封接口（`sealed interface`），实现只有七种：
 
 | 接口 | `NodeType` | 内容 | 创建方式 |
-|   |   |   |   |
+|---|---|---|---|
 | `ObjectNode` | `OBJECT` | 有序字段集合 `Map<String, Node>` | `ObjectNode.of(...)` / `ObjectNode.from(map)` |
 | `ArrayNode` | `ARRAY` | 有序元素列表 | `ArrayNode.of(...)` / `ArrayNode.from(iterable)` |
 | `StringNode` | `STRING` | 字符串 | `StringNode.of("x")` |
@@ -72,7 +72,7 @@ OBJECT, ARRAY, NUMBER, STRING, BOOLEAN, BINARY, NULL
 不同格式映射到 Node 的方式：
 
 | 格式概念 | Node 表示 |
-|   |   |
+|---|---|
 | JSON/YAML/TOML 对象、XML 元素、Protobuf message、Avro record | `ObjectNode` |
 | JSON/YAML 数组、CSV 行集合、Avro array、Protobuf repeated | `ArrayNode` |
 | 字符串、日期时间（TOML/Ion timestamp） | `StringNode` |
@@ -288,7 +288,7 @@ Node 树本身允许构造环（例如同一个 `ObjectNode` 放进自己的字�
 ## Node 与 Bean 如何选择
 
 | 场景 | 建议 |
-|   |   |
+|---|---|
 | 结构固定、有明确业务类型 | Bean / Kotlin data class |
 | 结构未知、动态字段、插件式数据 | `Node` / `Map` / `List` |
 | 多格式转换、中间处理 | `Node` |
@@ -314,7 +314,7 @@ val other: Order = mapper.convert(user, Order::class.java) // Bean  > Bean
 格式 Mapper 都继承它。可以把它理解为「面向 Node 树的 ObjectMapper」：
 
 | 方法 | 作用 |
-|   |   |
+|---|---|
 | `toNode(value)` | 实体 / 集合 / Map / 数组 / 已有 Node  > `Node` |
 | `fromNode(node, Class)` | `Node`  > 实体 |
 | `fromNode(node, DocumentTypeReference)` | `Node`  > 泛型实体 |
@@ -362,7 +362,7 @@ DocumentMapper（抽象类，实体 ↔ Node，文本/二进制钩子）
 ## 文本格式与二进制格式
 
 | | 文本格式 | 二进制格式 |
-|   |   |   |
+|---|---|---|
 | 代表 | JSON、YAML、XML、Properties、TOML、CSV、Ion 文本 | CBOR、Smile、Ion 二进制、Avro、Protobuf |
 | `parse(String)` / `format()` | ✅ | ❌ 抛 `DocumentSerializationException` |
 | `parse(ByteArray)` / `formatBytes()` | ✅（按字符集解码/编码） | ✅ |
@@ -497,7 +497,7 @@ DocumentSerializationException    com.mingliqiye.document.serialization.exceptio
 典型归属：
 
 | 场景 | 异常 |
-|   |   |
+|---|---|
 | `node.asString()` 但节点是数字 | `DocumentTypeException` |
 | JSON 语法错误 | `JsonParseException`（继承 `JsonException`  > `DocumentException`） |
 | 缺字段且 `MissingFieldPolicy.FAIL` | `DocumentSerializationException` |

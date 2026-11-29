@@ -143,6 +143,7 @@
 | 第七批 | 2.5.0 | record-support、jlink、Hibernate 细节、native-image CI | 完成 |
 | 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
 | 第九批 | 2.7.0 | contract 模块、Mapper API/实现拆分、kotlin-module 改名、DocumentEnum | 完成 |
+| 第十批 | 2.7.1 | Jackson 2.23.0 依赖升级、文档修复 | 完成 |
 | 后续 | 2.8.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
 
 > 原 1.x 的「第二批～第五批」已经通过后续版本完成，不再按原表单独收口；
@@ -286,7 +287,12 @@
 > 仓库根的 `TODO.md` 记录了更细粒度的待办项，本表只列路线图级目标。
 
 
-## 当前状态（2.7.0）
+## 当前状态（2.7.1）
+
+- Jackson 2.23.0 依赖升级
+- core-concepts 表格修复
+- 全量构建 1918 tests 通过
+- master / v2.7.1 发布
 
 - 新增 contract 模块，annotation 只保留注解
 - DocumentMapperApi 六接口拆分、DocumentMapper 实现拆分

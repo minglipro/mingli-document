@@ -5,7 +5,7 @@ Kotlin 类型支持模块，向 `serialization` 的 Mapper 注入 Kotlin 实例�
 interface** 能像 Java Bean 一样参与映射。
 
 - 坐标：`com.mingliqiye.document:kotlin-module`
-- 当前版本：`2.7.0`
+- 当前版本：`2.7.1`
 - 包名：`com.mingliqiye.document.serialization.kotlin`
 - 目标字节码：JDK 8
 - 公开依赖：`com.mingliqiye.document:serialization`（`api`）
@@ -372,10 +372,10 @@ val reader = mapper.readerFor<User>()
 ## 坐标与构建
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.7.0")
+implementation("com.mingliqiye.document:kotlin-module:2.7.1")
 
 // 使用 BOM
-implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
+implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.1"))
 implementation("com.mingliqiye.document:kotlin-module")
 ```
 

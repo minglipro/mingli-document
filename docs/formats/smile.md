@@ -12,16 +12,16 @@ Smile 是纯二进制格式，Mapper 只实现字节 API：`parse(String)` / `fo
 ## Maven 坐标与依赖
 
 ```kotlin
-implementation("com.mingliqiye.document.format:smile:2.7.0")
+implementation("com.mingliqiye.document.format:smile:2.7.1")
 ```
 
 | 项 | 值 |
 |---|---|
 | groupId | `com.mingliqiye.document.format` |
 | artifactId | `smile` |
-| 版本 | `2.7.0` |
+| 版本 | `2.7.1` |
 | 传递依赖 | `core`、`exception`、`serialization` |
-| 第三方依赖 | `第三方底层库坐标.dataformat:Smile 底层库:2.15.3` |
+| 第三方依赖 | `第三方底层库坐标.dataformat:Smile 底层库:2.23.0` |
 | 字节码 | JDK 8 |
 | 包名 | `com.mingliqiye.document.format.smile` |
 

@@ -5,7 +5,7 @@ CBOR 二进制格式模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:cbor:2.7.0")
+implementation("com.mingliqiye.document.format:cbor:2.7.1")
 ```
 
 ## 主要 API
@@ -80,7 +80,7 @@ val mapper = CborMapper(
   整数/十进制分数策略，因此关闭该特性时输出十进制分数而不是 参考实现 默认的 8 字节 double；
 - `WRITE_TYPE_HEADER` / `STRINGREF` 基于 tag 扩展，与 `preserveTags=true` 同时使用会让读取端
   把命名空间 tag 当作普通 tag 包装，通常不应同时开启；
-- 依赖版本为 `CBOR 底层库:2.20.0`（2.20 起才有上述读取特性与规范负数 bignum 特性）。
+- 依赖版本为 `CBOR 底层库:2.23.0`（2.20 起才有上述读取特性与规范负数 bignum 特性）。
 
 ## 示例
 

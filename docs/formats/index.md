@@ -30,8 +30,8 @@ Java Bean / Kotlin data class
 | TOML | `com.mingliqiye.document.format:toml` | ✅ | — | 无（用通用配置） | ✅ 读取 | — | tomlj `1.0.0` |
 | CSV | `com.mingliqiye.document.format:csv` | ✅ | — | `CsvConfig` | ✅ 读取 | 多行表格 | commons-csv `1.10.0` |
 | Ion | `com.mingliqiye.document.format:ion` | ✅ | ✅ | `IonConfig` | ✅ 读取、直写 | — | ion-java `1.11.9` |
-| CBOR | `com.mingliqiye.document.format:cbor` | — | ✅ | `CborConfig` | ✅ 读取、直写 | CBOR sequence | CBOR 底层库 `2.15.3` |
-| Smile | `com.mingliqiye.document.format:smile` | — | ✅ | 无（用通用配置） | ✅ 读取、直写 | 多消息流 | Smile 底层库 `2.15.3` |
+| CBOR | `com.mingliqiye.document.format:cbor` | — | ✅ | `CborConfig` | ✅ 读取、直写 | CBOR sequence | CBOR 底层库 `2.23.0` |
+| Smile | `com.mingliqiye.document.format:smile` | — | ✅ | 无（用通用配置） | ✅ 读取、直写 | 多消息流 | Smile 底层库 `2.23.0` |
 | Avro | `com.mingliqiye.document.format:avro` | — | ✅ | 无（用通用配置） | —（Schema 驱动） | OCF 容器 | Apache Avro `1.11.3`、snappy-java |
 | Protobuf | `com.mingliqiye.document.format:protobuf` | — | ✅ | 无（构造参数） | —（Descriptor 驱动） | MessageSet | protobuf-java `3.25.5` |
 
@@ -48,8 +48,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.7.0")
-    implementation("com.mingliqiye.document.format:yaml:2.7.0")
+    implementation("com.mingliqiye.document.format:json:2.7.1")
+    implementation("com.mingliqiye.document.format:yaml:2.7.1")
 }
 ```
 
@@ -59,7 +59,7 @@ Maven：
 <dependency>
     <groupId>com.mingliqiye.document.format</groupId>
     <artifactId>json</artifactId>
-    <version>2.7.0</version>
+    <version>2.7.1</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ Maven：
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.0"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.1"))
     implementation("com.mingliqiye.document.format:json")
     implementation("com.mingliqiye.document.format:cbor")
 }

@@ -5,7 +5,7 @@
 ## Maven 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:contract:2.7.0")
+implementation("com.mingliqiye.document:contract:2.7.1")
 ```
 
 ## 内容

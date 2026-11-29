@@ -3,7 +3,7 @@
 ## 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:jpa:2.7.0")
+implementation("com.mingliqiye.document:jpa:2.7.1")
 ```
 
 ## 能力

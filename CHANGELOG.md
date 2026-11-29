@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.7.1
+
+### 变更
+
+- CBOR / Smile / benchmarks 的 Jackson 依赖统一到 `2.23.0`
+
+### 文档
+
+- 修正 `core-concepts` 表格分隔行导致的列错位
+
 ## 2.7.0
 
 ### 新增

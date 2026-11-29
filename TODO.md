@@ -1,6 +1,6 @@
 # TODO
 
-当前分支：`dev`，版本 `2.7.0`。
+当前分支：`dev`，版本 `2.7.1`。
 
 ## 已完成（2.4.0）
 
@@ -15,6 +15,11 @@
 - @DocumentNaming / @DocumentInclude
 - 对象映射便捷 API
 - reified 扩展迁移到 kotlin-module
+
+## 已完成（2.7.1）
+
+- Jackson 2.23.0 依赖升级
+- core-concepts 表格修复
 
 ## 已完成（2.7.0）
 

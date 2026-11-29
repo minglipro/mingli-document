@@ -8,7 +8,7 @@ Apache Avro 格式模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:avro:2.7.0")
+implementation("com.mingliqiye.document.format:avro:2.7.1")
 ```
 
 ## 主要 API

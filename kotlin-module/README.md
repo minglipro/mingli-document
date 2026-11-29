@@ -9,7 +9,7 @@ Kotlin 类型支持模块：
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.7.0")
+implementation("com.mingliqiye.document:kotlin-module:2.7.1")
 ```
 
 ## 快速开始

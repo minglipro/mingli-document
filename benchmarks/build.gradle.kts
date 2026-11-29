@@ -12,7 +12,7 @@ dependencies {
     implementation(project(":kotlin-module"))
     implementation("org.openjdk.jmh:jmh-core:1.37")
     annotationProcessor("org.openjdk.jmh:jmh-generator-annprocess:1.37")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.3")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.0")
 }
 
 tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
