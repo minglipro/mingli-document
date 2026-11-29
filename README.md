@@ -652,6 +652,9 @@ Apache License, Version 2.0。
 
 欢迎提交 Issue 和 Pull Request。
 
+- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - 开发规范：[CONTRIBUTING.md](CONTRIBUTING.md)
+- Issue 模板：[.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE)
+- Pull Request 模板：[.github/pull_request_template.md](.github/pull_request_template.md)
 - 待办与路线图：[TODO.md](TODO.md)
 - 性能数据：[benchmarks/README.md](benchmarks/README.md)

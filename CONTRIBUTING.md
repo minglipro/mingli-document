@@ -4,6 +4,12 @@
 
 本文说明开发环境、代码规范、测试要求和提交流程。面向使用者的文档见 [README.md](README.md)。
 
+## 0. 社区规范
+
+- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Issue 模板：[.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE)
+- Pull Request 模板：[.github/pull_request_template.md](.github/pull_request_template.md)
+
 ## 1. 开始之前
 
 需要：
@@ -22,13 +28,14 @@ gradle clean ktlintCheck build
 ## 2. 项目结构
 
 ```text
+contract                格式无关公共接口: 转换器标记、DocumentEnum
 annotation              格式无关注解
 exception               异常基类
 core                    Node 树、类型引用
 schema                  格式无关 Schema
 bom                     Maven BOM（统一版本）
 serialization           DocumentMapper、Bean 映射、Token
-kotlin-module    Kotlin data class 支持
+kotlin-module           Kotlin data class / value class / sealed 支持
 format-json             JSON / JSONC
 format-yaml             YAML
 format-xml              XML
@@ -40,6 +47,8 @@ format-cbor             CBOR
 format-smile            Smile
 format-avro             Avro Schema + wire
 format-protobuf         Protobuf Schema + wire
+all                     全部模块聚合（JDK 17+）
+jdk8-all                JDK 8 模块聚合
 benchmarks              JMH 基准，不发布
 fuzz                    模糊测试与边界语料，不发布
 ```

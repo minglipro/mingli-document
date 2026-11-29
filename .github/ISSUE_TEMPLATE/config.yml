@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 文档
+    url: https://minglipro.github.io/mingli-document/
+    about: 使用方式、模块 API、格式配置与迁移说明
+  - name: 安全问题
+    url: https://github.com/minglipro/mingli-document/blob/master/SECURITY.md
+    about: 安全边界、解析限制与漏洞报告前请先阅读
+  - name: 贡献指南
+    url: https://github.com/minglipro/mingli-document/blob/master/CONTRIBUTING.md
+    about: 开发环境、测试命令、代码规范与发布流程

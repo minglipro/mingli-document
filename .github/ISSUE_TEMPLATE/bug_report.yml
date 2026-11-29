@@ -1,0 +1,105 @@
+name: Bug 报告
+description: 报告解析、序列化、JPMS、构建或文档问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量提供最小复现，避免粘贴密钥、真实业务数据或完整日志。
+        安全问题请先阅读 SECURITY.md，不要公开可被利用的细节。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 使用的 mingli-document 版本
+      placeholder: "例如 2.7.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: 相关模块
+      multiple: true
+      options:
+        - contract
+        - annotation
+        - core
+        - serialization
+        - kotlin-module
+        - codegen
+        - openapi
+        - schema / schema-registry
+        - jdbc
+        - validation
+        - jpa / jpa-hibernate
+        - format-json
+        - format-yaml
+        - format-xml
+        - format-properties
+        - format-toml
+        - format-csv
+        - format-ion
+        - format-cbor
+        - format-smile
+        - format-avro
+        - format-protobuf
+        - record-support
+        - all / jdk8-all / bom
+        - 文档
+        - 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境
+      description: JDK、Kotlin、Gradle、操作系统；module path 场景请注明
+      placeholder: |
+        JDK: 17
+        Kotlin: 2.0.0
+        Gradle: 8.14.7
+        OS: Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现
+      description: 代码、输入、期望行为与实际行为；可附小型仓库或文件
+      render: kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 异常或日志
+      description: 请删除密钥、令牌、个人数据和业务敏感内容
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 检查项
+      options:
+        - label: 已搜索现有 Issue，确认不是重复问题
+          required: true
+        - label: 已尝试最新版本
+          required: false
+        - label: 已阅读相关文档
+          required: false
