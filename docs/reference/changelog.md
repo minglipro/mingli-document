@@ -8,7 +8,7 @@
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
-| `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
+| `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
 | `2.5.1` | 标量映射修复 | YAML / JSON 的 `NUMBER` / `BOOLEAN` 标量映射到 `String` 属性时按文本转换 |
 | `2.5.0` | record 支持独立模块、JPA 剩余映射细节 | `record-support` 模块、`JavaRecordSupport` SPI、record 测试迁移、JPA `@Convert(attributeName)`/关系转换/实体 Map 键、Hibernate 复合主键引用解析 |
 | `2.4.0` | ORM、Avro、深度限制 | `jpa-hibernate`、Avro logical type、XML/Properties/TOML/CSV `maxDepth`、更多显式 module-info、对象映射便捷 API |

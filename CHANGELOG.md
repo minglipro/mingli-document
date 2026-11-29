@@ -12,7 +12,7 @@
   - 公共 `DocumentMapperConfig` 便捷方法：命名、字符集、文件写入、限制、引用、Validator、反序列化特性
 - CBOR 读取/写出特性与底层库升级
 - YAML/CSV/TOML/Properties/Ion/Smile/Avro/Protobuf 专属配置矩阵与行为
-- 全量测试 1924
+- 全量测试 1909
 
 ### 变更
 
