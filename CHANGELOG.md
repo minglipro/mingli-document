@@ -5,6 +5,7 @@
 ### 新增
 
 - 新增 `com.mingliqiye.document:mingli-document-all` 聚合模块，聚合全部 25 个可发布模块（JDK 17+）
+- 新增 `com.mingliqiye.document:mingli-document-jdk8-all` 聚合模块，聚合 21 个 JDK 8 可用模块
 - 11 个格式模块（JSON/YAML/XML/CSV/TOML/Properties/Ion/CBOR/Smile/Avro/Protobuf）配置项补齐：
   - 格式专属 Read/Write Feature 枚举、默认值、`enable/disable/configure`
   - 各格式 Config/ConfigBuilder 与 Mapper 配置接入

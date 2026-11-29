@@ -19,7 +19,7 @@
 ## 已完成（2.6.0）
 
 - 11 个格式配置项与行为补全、公开配置矩阵、1924 tests 通过
-- 新增 `mingli-document-all` 聚合模块
+- 新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块
 
 ## 已完成（2.5.1）
 

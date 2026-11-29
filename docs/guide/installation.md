@@ -208,6 +208,7 @@ com.mingliqiye.document:serialization-kotlin
 com.mingliqiye.document:codegen
 com.mingliqiye.document:openapi
 com.mingliqiye.document:mingli-document-all
+com.mingliqiye.document:mingli-document-jdk8-all
 com.mingliqiye.document.format:{json,yaml,xml,properties,toml,csv,ion,cbor,smile,avro,protobuf}
 ```
 
@@ -240,6 +241,7 @@ com.mingliqiye.document.format:{json,yaml,xml,properties,toml,csv,ion,cbor,smile
 | avro | `com.mingliqiye.document.format` | `avro` | Apache Avro |
 | protobuf | `com.mingliqiye.document.format` | `protobuf` | Protocol Buffers |
 | all | `com.mingliqiye.document` | `mingli-document-all` | 全部模块聚合（JDK 17+） |
+| jdk8-all | `com.mingliqiye.document` | `mingli-document-jdk8-all` | JDK 8 模块聚合 |
 | bom | `com.mingliqiye.document` | `mingli-document-bom` | Maven BOM |
 
 规则：源码模块名以 `format-` 开头时，发布 group 取 `formatProjectGroup`，artifactId

@@ -116,6 +116,7 @@ allprojects {
                     from(components["java"])
                     artifactId = when {
                         project.name == "all" -> "mingli-document-all"
+                        project.name == "jdk8-all" -> "mingli-document-jdk8-all"
                         project.name.startsWith("format-") -> project.name.removePrefix("format-")
                         else -> project.name
                     }
@@ -380,6 +381,7 @@ tasks.register("generateSbom") {
             val artifactId = when {
                 project.name == "bom" -> "mingli-document-bom"
                 project.name == "all" -> "mingli-document-all"
+                project.name == "jdk8-all" -> "mingli-document-jdk8-all"
                 project.name.startsWith("format-") -> project.name.removePrefix("format-")
                 else -> project.name
             }

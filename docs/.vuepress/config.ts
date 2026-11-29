@@ -119,6 +119,7 @@ export default defineUserConfig({
             '/modules/codegen.md',
             '/modules/openapi.md',
             '/modules/all.md',
+            '/modules/jdk8-all.md',
             '/modules/bom.md',
           ],
         },

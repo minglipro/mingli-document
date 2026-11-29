@@ -309,7 +309,7 @@
 
 ## 2.6.0 交付状态
 
-- 新增 `mingli-document-all` 聚合模块
+- 新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块
 - 11 个格式模块配置项与行为补全
 - 全量构建 1924 tests 通过
 - master / v2.6.0 发布

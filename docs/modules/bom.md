@@ -39,6 +39,7 @@ BOM **不引入依赖**：导入它不会把任何 jar 加到你的 classpath，
         ├── codegen
         ├── openapi
         ├── all
+        ├── jdk8-all
         └── format-* × 11
 ```
 
@@ -60,6 +61,7 @@ serialization-kotlin
 codegen
 openapi
 all（mingli-document-all，JDK 17+ 聚合）
+jdk8-all（mingli-document-jdk8-all，JDK 8 聚合）
 ```
 
 ### 格式模块（`com.mingliqiye.document.format`）
