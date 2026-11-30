@@ -87,6 +87,29 @@ class DocumentMapperConfiguration {
 
 多个 `DocumentBuilder` 会按 Spring `Ordered` 顺序执行。
 
+## 依赖选择
+
+`spring-boot4` 只以 `compileOnly` 引用：
+
+```text
+format-json
+format-xml
+```
+
+使用 JSON 时添加：
+
+```kotlin
+implementation("com.mingliqiye.document.format:json:2.8.0-SNAPSHOT")
+```
+
+使用 XML 时添加：
+
+```kotlin
+implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
+```
+
+只引入一个格式时，对应 `@ConditionalOnClass` 只会注册该格式的转换器。
+
 ## 请求示例
 
 ```kotlin
@@ -119,10 +142,10 @@ Content-Type: application/xml
 ## 依赖关系
 
 ```text
-format-json
-format-xml
-serialization
-    ▲
+compileOnly:
+  format-json
+  format-xml
+
 spring-boot4
 ```
 

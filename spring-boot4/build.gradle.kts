@@ -27,12 +27,14 @@ dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
 
     api(project(":serialization"))
-    api(project(":format-json"))
-    api(project(":format-xml"))
+    compileOnly(project(":format-json"))
+    compileOnly(project(":format-xml"))
     api("org.springframework:spring-web")
     implementation("org.springframework:spring-webmvc")
     implementation("org.springframework.boot:spring-boot-autoconfigure")
 
+    testImplementation(project(":format-json"))
+    testImplementation(project(":format-xml"))
     testImplementation("org.springframework:spring-test")
     testImplementation("org.springframework.boot:spring-boot-test")
     testImplementation("org.assertj:assertj-core")

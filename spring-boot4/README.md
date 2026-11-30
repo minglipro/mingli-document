@@ -11,6 +11,14 @@ Spring Boot 4 / Spring Framework 7 适配器，提供基于 `JsonMapper` / `XmlM
 implementation("com.mingliqiye.document:spring-boot4:2.8.0-SNAPSHOT")
 ```
 
+`format-json` / `format-xml` 是**编译时可选依赖**，不会由本模块自动带入。
+按需添加：
+
+```kotlin
+implementation("com.mingliqiye.document.format:json:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
+```
+
 同时需要 Spring Boot 4 Web：
 
 ```kotlin
@@ -95,10 +103,12 @@ class WebConfig : WebMvcConfigurer {
 ## 依赖
 
 ```text
-spring-web
-spring-webmvc
-spring-boot-autoconfigure
+compileOnly: format-json / format-xml
+runtime:     spring-web / spring-webmvc / spring-boot-autoconfigure
 ```
+
+JSON/XML 自动配置通过 `@ConditionalOnClass` 判断对应 `JsonMapper` / `XmlMapper`
+是否存在；未引入的格式不会注册转换器。
 
 Spring Boot 4 基线为 JDK 17；本模块不进入 `jdk8-all`。
 
