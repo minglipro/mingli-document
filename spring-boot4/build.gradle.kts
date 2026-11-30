@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm")
+    kotlin("kapt")
     id("org.jlleitschuh.gradle.ktlint")
 }
 
@@ -35,6 +36,7 @@ dependencies {
     compileOnly("org.springframework:spring-web")
     compileOnly("org.springframework:spring-webmvc")
     compileOnly("org.springframework.boot:spring-boot-autoconfigure")
+    kapt("org.springframework.boot:spring-boot-configuration-processor:4.2.0")
 
     api(project(":serialization"))
 
@@ -53,6 +55,16 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-test")
     testImplementation("org.assertj:assertj-core")
     testImplementation(kotlin("test"))
+}
+
+kapt {
+    arguments {
+        // 让配置处理器合并 META-INF/additional-spring-configuration-metadata.json
+        arg(
+            "org.springframework.boot.configurationprocessor.additionalMetadataLocations",
+            layout.projectDirectory.dir("src/main/resources").asFile.absolutePath,
+        )
+    }
 }
 
 tasks.test {

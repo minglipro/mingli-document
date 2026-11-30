@@ -282,6 +282,28 @@ Spring Framework 7.1
 
 本模块不加入 `jdk8-all`。
 
+## 配置元数据
+
+模块内包含：
+
+```text
+META-INF/additional-spring-configuration-metadata.json
+META-INF/spring-configuration-metadata.json
+```
+
+`additional-spring-configuration-metadata.json` 由本项目手写，构建时由
+`spring-boot-configuration-processor` 合并到最终 `spring-configuration-metadata.json`。
+
+它不参与运行时配置绑定，只用于：
+
+```text
+IDE 的 application.yml / application.properties 自动补全
+配置项类型提示
+默认值提示
+枚举可选值提示
+document.config.<format>.autoconfigure 开关提示
+```
+
 ## 已知限制
 
 - WebFlux 未适配，只支持 Spring MVC 服务端。

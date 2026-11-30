@@ -1,0 +1,600 @@
+{
+  "groups": [
+    {
+      "name": "document.config",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentConfigProperties",
+      "description": "所有文本格式 Mapper 共用的文档映射配置。"
+    },
+    {
+      "name": "document.config.json",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentJsonConfigProperties",
+      "description": "JSON Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.xml",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentXmlConfigProperties",
+      "description": "XML Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.yaml",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentYamlConfigProperties",
+      "description": "YAML Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.toml",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentTomlConfigProperties",
+      "description": "TOML Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.csv",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentCsvConfigProperties",
+      "description": "CSV Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.properties",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentPropertiesConfigProperties",
+      "description": "Java Properties Mapper 专属配置。"
+    },
+    {
+      "name": "document.config.kotlin",
+      "type": "com.mingliqiye.document.spring.boot4.autoconfigure.DocumentKotlinAutoConfiguration",
+      "description": "可选 Kotlin 类型支持自动配置。"
+    }
+  ],
+  "properties": [
+    {
+      "name": "document.config.missing-field-policy",
+      "type": "com.mingliqiye.document.serialization.MissingFieldPolicy",
+      "defaultValue": "KEEP_DEFAULT",
+      "description": "文档缺少 Bean 字段时的处理策略。"
+    },
+    {
+      "name": "document.config.fail-on-unknown-fields",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "遇到未知字段时是否抛出异常。"
+    },
+    {
+      "name": "document.config.write-nulls",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "Bean 字段为 null 时是否写出。"
+    },
+    {
+      "name": "document.config.naming-strategy",
+      "type": "com.mingliqiye.document.serialization.PropertyNamingStrategy",
+      "defaultValue": "AS_IS",
+      "description": "未标注 @DocumentName 的字段使用的命名策略。"
+    },
+    {
+      "name": "document.config.file-charset",
+      "type": "java.nio.charset.Charset",
+      "defaultValue": "UTF-8",
+      "description": "文本文件/流读写使用的字符集。"
+    },
+    {
+      "name": "document.config.atomic-file-write",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "写文件时是否使用临时文件加原子替换。"
+    },
+    {
+      "name": "document.config.create-parent-directories",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "写文件时是否自动创建父目录。"
+    },
+    {
+      "name": "document.config.max-input-size",
+      "type": "java.lang.Long",
+      "defaultValue": 0,
+      "description": "单次输入最大字节数；0 表示不限制。"
+    },
+    {
+      "name": "document.config.max-string-length",
+      "type": "java.lang.Integer",
+      "defaultValue": 0,
+      "description": "Node 树中单个字符串最大长度；0 表示不限制。"
+    },
+    {
+      "name": "document.config.max-node-depth",
+      "type": "java.lang.Integer",
+      "defaultValue": 0,
+      "description": "Node 树最大深度；0 表示不限制。"
+    },
+    {
+      "name": "document.config.max-node-count",
+      "type": "java.lang.Long",
+      "defaultValue": 0,
+      "description": "Node 树最大节点数；0 表示不限制。"
+    },
+    {
+      "name": "document.config.resolve-references",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "反序列化前是否解析本地 $ref。"
+    },
+    {
+      "name": "document.config.write-references",
+      "type": "java.lang.Boolean",
+      "defaultValue": false,
+      "description": "序列化时是否按对象身份写出本地 $ref。"
+    },
+    {
+      "name": "document.config.deserialization-features",
+      "type": "java.util.Set<com.mingliqiye.document.serialization.DeserializationFeature>",
+      "description": "显式开启的反序列化特性。"
+    },
+
+    {
+      "name": "document.config.json.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 JSON Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.json.pretty",
+      "type": "java.lang.Boolean",
+      "description": "format() 是否输出格式化 JSON。"
+    },
+    {
+      "name": "document.config.json.allow-comments",
+      "type": "java.lang.Boolean",
+      "description": "是否允许 JSONC 注释。"
+    },
+    {
+      "name": "document.config.json.duplicate-key-policy",
+      "type": "com.mingliqiye.document.format.json.DuplicateKeyPolicy",
+      "description": "对象内重复 key 的处理策略。"
+    },
+    {
+      "name": "document.config.json.max-depth",
+      "type": "java.lang.Integer",
+      "description": "JSON 对象/数组最大嵌套深度。"
+    },
+    {
+      "name": "document.config.json.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.json.JsonReadFeature>",
+      "description": "显式开启的 JSON 读取特性。"
+    },
+    {
+      "name": "document.config.json.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.json.JsonWriteFeature>",
+      "description": "显式开启的 JSON 写出特性。"
+    },
+
+    {
+      "name": "document.config.xml.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 XML Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.xml.root-name",
+      "type": "java.lang.String",
+      "description": "XML 写出时的根元素名。"
+    },
+    {
+      "name": "document.config.xml.attribute-prefix",
+      "type": "java.lang.String",
+      "description": "属性字段前缀；设置后启用属性映射。"
+    },
+    {
+      "name": "document.config.xml.attribute-mode",
+      "type": "java.lang.Boolean",
+      "description": "是否启用属性模式。"
+    },
+    {
+      "name": "document.config.xml.namespace-aware",
+      "type": "java.lang.Boolean",
+      "description": "是否启用 XML 命名空间感知读写。"
+    },
+    {
+      "name": "document.config.xml.namespace-mode",
+      "type": "com.mingliqiye.document.format.xml.XmlNamespaceMode",
+      "description": "命名空间名称的 Node 表示模式。"
+    },
+    {
+      "name": "document.config.xml.text-key",
+      "type": "java.lang.String",
+      "description": "带属性元素中文本字段的字段名。"
+    },
+    {
+      "name": "document.config.xml.items-key",
+      "type": "java.lang.String",
+      "description": "带属性数组元素中数组字段的字段名。"
+    },
+    {
+      "name": "document.config.xml.content-key",
+      "type": "java.lang.String",
+      "description": "混合内容有序数组的字段名。"
+    },
+    {
+      "name": "document.config.xml.mixed-content-policy",
+      "type": "com.mingliqiye.document.format.xml.XmlMixedContentPolicy",
+      "description": "XML 混合内容处理策略。"
+    },
+    {
+      "name": "document.config.xml.max-depth",
+      "type": "java.lang.Integer",
+      "description": "XML 最大嵌套深度。"
+    },
+    {
+      "name": "document.config.xml.type-attributes",
+      "type": "java.lang.Boolean",
+      "description": "多态写出时是否使用 XML type 属性。"
+    },
+    {
+      "name": "document.config.xml.default-use-wrapper",
+      "type": "java.lang.Boolean",
+      "description": "数组/集合是否默认使用 wrapper 元素。"
+    },
+    {
+      "name": "document.config.xml.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.xml.XmlReadFeature>",
+      "description": "显式开启的 XML 读取特性。"
+    },
+    {
+      "name": "document.config.xml.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.xml.XmlWriteFeature>",
+      "description": "显式开启的 XML 写出特性。"
+    },
+
+    {
+      "name": "document.config.yaml.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 YAML Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.yaml.pretty",
+      "type": "java.lang.Boolean",
+      "description": "是否使用 YAML 块格式输出。"
+    },
+    {
+      "name": "document.config.yaml.max-aliases",
+      "type": "java.lang.Integer",
+      "description": "单文档允许的非标量 alias 最大数量；0 表示使用 SnakeYAML 默认值。"
+    },
+    {
+      "name": "document.config.yaml.allow-custom-tags",
+      "type": "java.lang.Boolean",
+      "description": "是否允许未知自定义 YAML tag。"
+    },
+    {
+      "name": "document.config.yaml.allow-duplicate-keys",
+      "type": "java.lang.Boolean",
+      "description": "是否允许 YAML 重复 key。"
+    },
+    {
+      "name": "document.config.yaml.code-point-limit",
+      "type": "java.lang.Integer",
+      "description": "单文档 code point 上限；0 表示不限制。"
+    },
+    {
+      "name": "document.config.yaml.indent",
+      "type": "java.lang.Integer",
+      "description": "YAML 输出缩进。"
+    },
+    {
+      "name": "document.config.yaml.line-width",
+      "type": "java.lang.Integer",
+      "description": "YAML 输出行宽；0 表示默认。"
+    },
+    {
+      "name": "document.config.yaml.allow-unicode",
+      "type": "java.lang.Boolean",
+      "description": "是否允许输出非 ASCII 字符。"
+    },
+    {
+      "name": "document.config.yaml.explicit-end",
+      "type": "java.lang.Boolean",
+      "description": "是否显式输出 YAML 文档结束标记。"
+    },
+    {
+      "name": "document.config.yaml.default-flow-style",
+      "type": "com.mingliqiye.document.format.yaml.YamlFlowStyle",
+      "description": "YAML 默认 flow style。"
+    },
+    {
+      "name": "document.config.yaml.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.yaml.YamlReadFeature>",
+      "description": "显式开启的 YAML 读取特性。"
+    },
+    {
+      "name": "document.config.yaml.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.yaml.YamlWriteFeature>",
+      "description": "显式开启的 YAML 写出特性。"
+    },
+
+    {
+      "name": "document.config.toml.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 TOML Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.toml.max-depth",
+      "type": "java.lang.Integer",
+      "description": "TOML 解析最大嵌套深度。"
+    },
+    {
+      "name": "document.config.toml.orphan-comment-policy",
+      "type": "com.mingliqiye.document.format.toml.TomlOrphanCommentPolicy",
+      "description": "游离注释和已删除键/表关联注释的保留策略。"
+    },
+    {
+      "name": "document.config.toml.preserve-blank-lines",
+      "type": "java.lang.Boolean",
+      "description": "是否保留 TOML 空行。"
+    },
+    {
+      "name": "document.config.toml.trailing-newline",
+      "type": "java.lang.Boolean",
+      "description": "TOML 输出是否以换行符结尾。"
+    },
+    {
+      "name": "document.config.toml.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.toml.TomlReadFeature>",
+      "description": "显式开启的 TOML 读取特性。"
+    },
+    {
+      "name": "document.config.toml.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.toml.TomlWriteFeature>",
+      "description": "显式开启的 TOML 写出特性。"
+    },
+
+    {
+      "name": "document.config.csv.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 CSV Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.csv.delimiter",
+      "type": "java.lang.Character",
+      "description": "CSV 字段分隔符。"
+    },
+    {
+      "name": "document.config.csv.header",
+      "type": "java.lang.Boolean",
+      "description": "是否使用 CSV 表头。"
+    },
+    {
+      "name": "document.config.csv.nested-mode",
+      "type": "com.mingliqiye.document.format.csv.CsvNestedMode",
+      "description": "CSV 嵌套对象/数组的读写方式。"
+    },
+    {
+      "name": "document.config.csv.max-depth",
+      "type": "java.lang.Integer",
+      "description": "CSV 解析最大嵌套深度。"
+    },
+    {
+      "name": "document.config.csv.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.csv.CsvReadFeature>",
+      "description": "显式开启的 CSV 读取特性。"
+    },
+    {
+      "name": "document.config.csv.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.csv.CsvWriteFeature>",
+      "description": "显式开启的 CSV 写出特性。"
+    },
+
+    {
+      "name": "document.config.properties.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "是否启用 Java Properties Mapper 与 MVC 转换器自动配置。"
+    },
+    {
+      "name": "document.config.properties.path-separator",
+      "type": "java.lang.String",
+      "description": "Properties 逻辑路径分隔符。"
+    },
+    {
+      "name": "document.config.properties.path-separator-escape-char",
+      "type": "java.lang.Character",
+      "description": "Properties 路径分隔符转义字符。"
+    },
+    {
+      "name": "document.config.properties.first-array-offset",
+      "type": "java.lang.Integer",
+      "description": "Properties 数组起始下标。"
+    },
+    {
+      "name": "document.config.properties.key-value-separator",
+      "type": "java.lang.String",
+      "description": "Properties key/value 分隔符。"
+    },
+    {
+      "name": "document.config.properties.line-ending",
+      "type": "java.lang.String",
+      "description": "Properties 输出行结束符。"
+    },
+    {
+      "name": "document.config.properties.line-indentation",
+      "type": "java.lang.String",
+      "description": "Properties 输出行缩进。"
+    },
+    {
+      "name": "document.config.properties.header",
+      "type": "java.lang.String",
+      "description": "Properties 输出头部注释。"
+    },
+    {
+      "name": "document.config.properties.prefix",
+      "type": "java.lang.String",
+      "description": "Properties key 前缀。"
+    },
+    {
+      "name": "document.config.properties.max-depth",
+      "type": "java.lang.Integer",
+      "description": "Properties 解析最大嵌套深度。"
+    },
+    {
+      "name": "document.config.properties.read-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.properties.PropertiesReadFeature>",
+      "description": "显式开启的 Properties 读取特性。"
+    },
+    {
+      "name": "document.config.properties.write-features",
+      "type": "java.util.Set<com.mingliqiye.document.format.properties.PropertiesWriteFeature>",
+      "description": "显式开启的 Properties 写出特性。"
+    },
+
+    {
+      "name": "document.config.kotlin.autoconfigure",
+      "type": "java.lang.Boolean",
+      "defaultValue": true,
+      "description": "classpath 存在 kotlin-module 时是否自动注册 Kotlin 类型支持。"
+    }
+  ],
+  "hints": [
+    {
+      "name": "document.config.missing-field-policy",
+      "values": [
+        {
+          "value": "KEEP_DEFAULT",
+          "description": "保留对象构造后的默认值。"
+        },
+        {
+          "value": "SET_NULL",
+          "description": "引用类型字段设为 null，基本类型保留默认值。"
+        },
+        {
+          "value": "SET_EMPTY",
+          "description": "字符串设空串，集合/Map/数组设空集合。"
+        },
+        {
+          "value": "FAIL",
+          "description": "缺少可写字段时抛出异常。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.naming-strategy",
+      "values": [
+        {
+          "value": "AS_IS",
+          "description": "保持属性名原样。"
+        },
+        {
+          "value": "SNAKE_CASE",
+          "description": "转换为 snake_case。"
+        },
+        {
+          "value": "KEBAB_CASE",
+          "description": "转换为 kebab-case。"
+        },
+        {
+          "value": "UPPER_CAMEL",
+          "description": "转换为 UpperCamel/PascalCase。"
+        },
+        {
+          "value": "LOWER_CAMEL",
+          "description": "转换为 lowerCamelCase。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.deserialization-features",
+      "values": [
+        {
+          "value": "FAIL_ON_NULL_FOR_PRIMITIVES",
+          "description": "文档中的 null 赋给基本类型时抛出异常。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.json.duplicate-key-policy",
+      "values": [
+        {
+          "value": "LAST_WINS",
+          "description": "后出现的值覆盖先出现的值。"
+        },
+        {
+          "value": "FIRST_WINS",
+          "description": "保留先出现的值。"
+        },
+        {
+          "value": "FAIL",
+          "description": "遇到重复 key 立即抛出异常。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.xml.namespace-mode",
+      "values": [
+        {
+          "value": "PREFIX",
+          "description": "使用 prefix:local 前缀限定名。"
+        },
+        {
+          "value": "CLARK",
+          "description": "使用 {uri}local Clark 名称。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.xml.mixed-content-policy",
+      "values": [
+        {
+          "value": "PRESERVE",
+          "description": "保留直接文本，不保留与子元素的相对顺序。"
+        },
+        {
+          "value": "PRESERVE_ORDERED",
+          "description": "使用有序数组保留文本与子元素的相对顺序。"
+        },
+        {
+          "value": "REJECT",
+          "description": "拒绝混合内容。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.yaml.default-flow-style",
+      "values": [
+        {
+          "value": "FLOW",
+          "description": "流式布局。"
+        },
+        {
+          "value": "BLOCK",
+          "description": "块式布局。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.toml.orphan-comment-policy",
+      "values": [
+        {
+          "value": "PRESERVE_AT_END_OF_TABLE",
+          "description": "保留并放到关联表末尾。"
+        },
+        {
+          "value": "PRESERVE_AT_END_OF_FILE",
+          "description": "保留并放到文件末尾。"
+        },
+        {
+          "value": "DROP",
+          "description": "丢弃游离注释。"
+        }
+      ]
+    },
+    {
+      "name": "document.config.csv.nested-mode",
+      "values": [
+        {
+          "value": "JSON",
+          "description": "嵌套对象/数组编码为 JSON 文本单元格。"
+        },
+        {
+          "value": "COLUMNS",
+          "description": "嵌套对象展开为点分列名。"
+        }
+      ]
+    }
+  ]
+}
