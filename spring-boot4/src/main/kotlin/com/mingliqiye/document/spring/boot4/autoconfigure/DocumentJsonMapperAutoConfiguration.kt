@@ -1,12 +1,13 @@
 package com.mingliqiye.document.spring.boot4.autoconfigure
 
+import com.mingliqiye.document.format.json.JsonConfig
 import com.mingliqiye.document.format.json.JsonMapper
-import com.mingliqiye.document.serialization.DocumentMapperBuilder
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 
@@ -16,11 +17,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  * 创建名为 `documentJsonMapper` 的 [JsonMapper] Bean，并注册
  * [JsonWebMvcConfigurer] 把 JSON 转换器加入 Spring MVC。
  *
- * 可通过 [DocumentBuilder] Bean 定制 Mapper Builder。
+ * 通用配置来自 `document.config.*`，JSON 专属配置来自 `document.config.json.*`。
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.json.JsonMapper"])
 @ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@EnableConfigurationProperties(DocumentJsonConfigProperties::class)
 public open class DocumentJsonMapperAutoConfiguration {
 
     /**
@@ -29,6 +31,8 @@ public open class DocumentJsonMapperAutoConfiguration {
      * 如果应用中已存在 [JsonMapper] Bean，则跳过自动创建。
      *
      * @param builders 业务声明的 Builder 扩展
+     * @param configProperties 通用配置
+     * @param jsonProperties JSON 专属配置
      * @return JSON Mapper
      */
     @Bean("documentJsonMapper")
@@ -36,18 +40,17 @@ public open class DocumentJsonMapperAutoConfiguration {
     public open fun documentJsonMapper(
         builders: ObjectProvider<DocumentBuilder>,
         configProperties: DocumentConfigProperties,
+        jsonProperties: DocumentJsonConfigProperties,
     ): JsonMapper {
-        val builderList = builders.orderedStream().toList()
-        val mapperConfig = configProperties.toMapperConfig()
-        val mapperBuilder: DocumentMapperBuilder<*> = JsonMapper.builder().config(mapperConfig)
-        for (builder in builderList) {
-            builder.customize(mapperBuilder, mapperConfig)
+        val mapperConfig = JsonConfig.builder()
+            .baseConfig(configProperties.toMapperConfig())
+            .also(jsonProperties::applyTo)
+            .build()
+        val mapperBuilder = JsonMapper.builder().config(mapperConfig)
+        for (customizer in builders.orderedStream().toList()) {
+            customizer.customize(mapperBuilder, mapperConfig)
         }
-        return try {
-            mapperBuilder.build() as JsonMapper
-        } catch (e: ClassCastException) {
-            throw ClassCastException("DocumentMapperBuilder is Not JsonMapperBuilder: ${e.message}")
-        }
+        return mapperBuilder.build()
     }
 
     /**

@@ -105,6 +105,72 @@ DocumentConfigProperties
 字段级转换器、多态子类型、远程引用解析器等无法通过 YAML 表达的配置，通过
 `DocumentBuilder` 扩展。
 
+## 各格式专属配置
+
+公共配置：
+
+```text
+document.config.*
+```
+
+各格式在公共配置之外还有自己的配置段：
+
+```yaml
+document:
+  config:
+    json:
+      pretty: true
+      allow-comments: true
+      duplicate-key-policy: last-wins
+      max-depth: 512
+    xml:
+      root-name: root
+      attribute-prefix: "@"
+      namespace-aware: true
+      max-depth: 512
+    yaml:
+      pretty: true
+      indent: 2
+      max-aliases: 50
+      allow-custom-tags: false
+      allow-duplicate-keys: false
+    toml:
+      max-depth: 512
+      preserve-blank-lines: true
+      trailing-newline: true
+    csv:
+      delimiter: ","
+      header: true
+      nested-mode: json
+      max-depth: 512
+    properties:
+      path-separator: "."
+      key-value-separator: "="
+      max-depth: 512
+```
+
+对应配置类：
+
+| 格式 | 配置类 | 配置前缀 |
+|---|---|---|
+| JSON | `DocumentJsonConfigProperties` | `document.config.json` |
+| XML | `DocumentXmlConfigProperties` | `document.config.xml` |
+| YAML | `DocumentYamlConfigProperties` | `document.config.yaml` |
+| TOML | `DocumentTomlConfigProperties` | `document.config.toml` |
+| CSV | `DocumentCsvConfigProperties` | `document.config.csv` |
+| Properties | `DocumentPropertiesConfigProperties` | `document.config.properties` |
+
+配置优先级：
+
+```text
+document.config.*
+  -> document.config.<format>.*
+  -> DocumentBuilder
+  -> 自定义 Mapper Bean
+```
+
+CSV 的复杂 `CsvSchema` 不通过 YAML 绑定，仍通过自定义 `CsvMapper` Bean 配置。
+
 ## 自定义 Mapper
 
 ```kotlin

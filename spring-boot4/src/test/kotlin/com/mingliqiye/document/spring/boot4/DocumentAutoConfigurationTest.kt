@@ -9,12 +9,18 @@ import com.mingliqiye.document.format.yaml.YamlMapper
 import com.mingliqiye.document.serialization.PropertyNamingStrategy
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentConfigAutoConfiguration
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentConfigProperties
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentCsvConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentCsvMapperAutoConfiguration
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentJsonConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentJsonMapperAutoConfiguration
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentKotlinAutoConfiguration
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentPropertiesConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentPropertiesMapperAutoConfiguration
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentTomlConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentTomlMapperAutoConfiguration
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentXmlConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentXmlMapperAutoConfiguration
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentYamlConfigProperties
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentYamlMapperAutoConfiguration
 import org.springframework.boot.autoconfigure.AutoConfigurations
 import org.springframework.boot.test.context.runner.ApplicationContextRunner
@@ -77,6 +83,35 @@ class DocumentAutoConfigurationTest {
                 val mapper = context.getBean(JsonMapper::class.java)
                 val json = mapper.format(NamingSample().apply { firstName = "小于" })
                 assertTrue(json.contains("\"first_name\""))
+            }
+    }
+
+    @Test
+    fun formatSpecificConfigPropertiesAreBound() {
+        contextRunner
+            .withPropertyValues(
+                "document.config.json.pretty=true",
+                "document.config.xml.root-name=root",
+                "document.config.yaml.indent=4",
+                "document.config.toml.max-depth=64",
+                "document.config.csv.delimiter=;",
+                "document.config.properties.path-separator=/",
+            )
+            .run { context ->
+                assertEquals(true, context.getBean(DocumentJsonConfigProperties::class.java).pretty)
+                assertEquals("root", context.getBean(DocumentXmlConfigProperties::class.java).rootName)
+                assertEquals(4, context.getBean(DocumentYamlConfigProperties::class.java).indent)
+                assertEquals(64, context.getBean(DocumentTomlConfigProperties::class.java).maxDepth)
+                assertEquals(';', context.getBean(DocumentCsvConfigProperties::class.java).delimiter)
+                assertEquals("/", context.getBean(DocumentPropertiesConfigProperties::class.java).pathSeparator)
+
+                val json = context.getBean(JsonMapper::class.java)
+                    .format(NamingSample().apply { firstName = "小于" })
+                assertTrue(json.contains("\n"))
+
+                val xml = context.getBean(XmlMapper::class.java)
+                    .format(NamingSample().apply { firstName = "小于" })
+                assertTrue(xml.contains("<root>"))
             }
     }
 

@@ -1,14 +1,13 @@
 package com.mingliqiye.document.spring.boot4.autoconfigure
 
+import com.mingliqiye.document.format.csv.CsvConfig
 import com.mingliqiye.document.format.csv.CsvMapper
-import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentBuilder
-import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentConfigProperties
-import com.mingliqiye.document.spring.boot4.autoconfigure.customizeAndBuild
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 
@@ -23,21 +22,42 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.csv.CsvMapper"])
-@ConditionalOnProperty(
-    prefix = "mingli.document.http",
-    name = ["enabled"],
-    havingValue = "true",
-    matchIfMissing = true,
-)
+@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@EnableConfigurationProperties(DocumentCsvConfigProperties::class)
 public open class DocumentCsvMapperAutoConfiguration {
 
+    /**
+     * 创建 CSV Mapper。
+     *
+     * @param builders 业务声明的 Builder 扩展
+     * @param configProperties 通用配置
+     * @param csvProperties CSV 专属配置
+     * @return CSV Mapper
+     */
     @Bean("documentCsvMapper")
     @ConditionalOnMissingBean(CsvMapper::class)
     public open fun documentCsvMapper(
         builders: ObjectProvider<DocumentBuilder>,
         configProperties: DocumentConfigProperties,
-    ): CsvMapper = CsvMapper.builder().customizeAndBuild(configProperties, builders)
+        csvProperties: DocumentCsvConfigProperties,
+    ): CsvMapper {
+        val mapperConfig = CsvConfig.builder()
+            .baseConfig(configProperties.toMapperConfig())
+            .also(csvProperties::applyTo)
+            .build()
+        val mapperBuilder = CsvMapper.builder().config(mapperConfig)
+        for (customizer in builders.orderedStream().toList()) {
+            customizer.customize(mapperBuilder, mapperConfig)
+        }
+        return mapperBuilder.build()
+    }
 
+    /**
+     * 注册 CSV Web MVC 配置器。
+     *
+     * @param csvMapper CSV Mapper
+     * @return MVC 配置器
+     */
     @Bean
     public open fun csvWebMvcConfigurer(csvMapper: CsvMapper): WebMvcConfigurer = CsvWebMvcConfigurer(csvMapper)
 }

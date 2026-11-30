@@ -135,6 +135,72 @@ document:
 
 配置来自 `DocumentConfigProperties#toMapperConfig()`。
 
+## 各格式专属配置
+
+各格式在公共配置之外支持自己的配置段，未设置项保持该格式默认值：
+
+```yaml
+document:
+  config:
+    json:
+      pretty: true
+      allow-comments: true
+      duplicate-key-policy: last-wins
+      max-depth: 512
+      read-features:
+        - ALLOW_JAVA_COMMENTS
+      write-features:
+        - WRITE_ENUMS_USING_TO_STRING
+
+    xml:
+      root-name: root
+      attribute-prefix: "@"
+      namespace-aware: true
+      namespace-mode: default
+      max-depth: 512
+
+    yaml:
+      pretty: true
+      indent: 2
+      max-aliases: 50
+      allow-custom-tags: false
+      allow-duplicate-keys: false
+      code-point-limit: 0
+      line-width: 0
+
+    toml:
+      max-depth: 512
+      orphan-comment-policy: preserve-at-end-of-table
+      preserve-blank-lines: true
+      trailing-newline: true
+
+    csv:
+      delimiter: ","
+      header: true
+      nested-mode: json
+      max-depth: 512
+
+    properties:
+      path-separator: "."
+      key-value-separator: "="
+      line-ending: "\n"
+      prefix: null
+      max-depth: 512
+```
+
+对应配置类：
+
+```text
+DocumentJsonConfigProperties
+DocumentXmlConfigProperties
+DocumentYamlConfigProperties
+DocumentTomlConfigProperties
+DocumentCsvConfigProperties
+DocumentPropertiesConfigProperties
+```
+
+格式专属配置会先合并公共 `document.config.*`，再执行 `DocumentBuilder` 扩展。
+
 ## 自定义 Mapper
 
 通过 `DocumentBuilder` 扩展：
@@ -221,3 +287,4 @@ Spring Framework 7.1
 - 适配模块使用 `-Xskip-metadata-version-check` 兼容仓库 Kotlin 2.0 与 Spring 7
   的 Kotlin 元数据；实际 Spring Boot 4 项目建议使用 Kotlin 2.2+。
 - 模块名以 `boot4` 结尾，javac 会提示模块名末端数字警告，不影响构建。
+

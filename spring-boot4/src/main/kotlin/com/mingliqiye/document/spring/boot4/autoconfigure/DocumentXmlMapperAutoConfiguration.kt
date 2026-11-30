@@ -1,12 +1,13 @@
 package com.mingliqiye.document.spring.boot4.autoconfigure
 
+import com.mingliqiye.document.format.xml.XmlConfig
 import com.mingliqiye.document.format.xml.XmlMapper
-import com.mingliqiye.document.serialization.DocumentMapperBuilder
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 
@@ -16,11 +17,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  * 创建名为 `documentXmlMapper` 的 [XmlMapper] Bean，并注册
  * [XmlWebMvcConfigurer] 把 XML 转换器加入 Spring MVC。
  *
- * 可通过 [DocumentBuilder] Bean 定制 Mapper Builder。
+ * 通用配置来自 `document.config.*`，XML 专属配置来自 `document.config.xml.*`。
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.xml.XmlMapper"])
 @ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@EnableConfigurationProperties(DocumentXmlConfigProperties::class)
 public open class DocumentXmlMapperAutoConfiguration {
 
     /**
@@ -29,6 +31,8 @@ public open class DocumentXmlMapperAutoConfiguration {
      * 如果应用中已存在 [XmlMapper] Bean，则跳过自动创建。
      *
      * @param builders 业务声明的 Builder 扩展
+     * @param configProperties 通用配置
+     * @param xmlProperties XML 专属配置
      * @return XML Mapper
      */
     @Bean("documentXmlMapper")
@@ -36,18 +40,17 @@ public open class DocumentXmlMapperAutoConfiguration {
     public open fun documentXmlMapper(
         builders: ObjectProvider<DocumentBuilder>,
         configProperties: DocumentConfigProperties,
+        xmlProperties: DocumentXmlConfigProperties,
     ): XmlMapper {
-        val builderList = builders.orderedStream().toList()
-        val mapperConfig = configProperties.toMapperConfig()
-        val mapperBuilder: DocumentMapperBuilder<*> = XmlMapper.builder().config(mapperConfig)
-        for (builder in builderList) {
-            builder.customize(mapperBuilder, mapperConfig)
+        val mapperConfig = XmlConfig.builder()
+            .baseConfig(configProperties.toMapperConfig())
+            .also(xmlProperties::applyTo)
+            .build()
+        val mapperBuilder = XmlMapper.builder().config(mapperConfig)
+        for (customizer in builders.orderedStream().toList()) {
+            customizer.customize(mapperBuilder, mapperConfig)
         }
-        return try {
-            mapperBuilder.build() as XmlMapper
-        } catch (e: ClassCastException) {
-            throw ClassCastException("DocumentMapperBuilder is Not XmlMapperBuilder: ${e.message}")
-        }
+        return mapperBuilder.build()
     }
 
     /**

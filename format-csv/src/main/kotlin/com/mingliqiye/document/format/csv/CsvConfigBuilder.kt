@@ -365,6 +365,36 @@ public class CsvConfigBuilder {
     /**
      * 构建配置。
      */
+    /**
+     * 以通用 Mapper 配置作为基础。
+     *
+     * 用于按“通用配置 + 格式专属配置”的顺序构建最终配置。
+     *
+     * @param config 通用 Mapper 配置
+     * @return 当前构建器
+     */
+    public fun baseConfig(config: DocumentMapperConfig): CsvConfigBuilder {
+        missingFieldPolicy(config.missingFieldPolicy)
+        failOnUnknownFields(config.failOnUnknownFields)
+        writeNulls(config.writeNulls)
+        namingStrategy(config.namingStrategy)
+        fileCharset(config.fileCharset)
+        atomicFileWrite(config.atomicFileWrite)
+        createParentDirectories(config.createParentDirectories)
+        maxInputSize(config.maxInputSize)
+        maxStringLength(config.maxStringLength)
+        maxNodeDepth(config.maxNodeDepth)
+        maxNodeCount(config.maxNodeCount)
+        resolveReferences(config.resolveReferences)
+        writeReferences(config.writeReferences)
+        remoteReferenceResolver(config.remoteReferenceResolver)
+        beanValidator(config.beanValidator)
+        for (feature in config.deserializationFeatures) {
+            enable(feature)
+        }
+        return this
+    }
+
     public fun build(): CsvConfig = CsvConfig(
         base.build(),
         delimiter,

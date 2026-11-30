@@ -37,7 +37,7 @@
 - 生成 `GeneratedBeanDocumentModule`
 - 新增 `spring-boot4`：Spring Boot 4 文本格式 `HttpMessageConverter` 自动配置（JSON / XML / YAML / TOML / CSV / Properties）
 - 可选 `DocumentKotlinAutoConfiguration`
-- 新增 `document.config.*` 通用 Mapper 配置项
+- 新增 `document.config.*` 通用与格式专属 Mapper 配置项
 
 ## 2.7.1
 

@@ -9,7 +9,7 @@
 - 生成 `GeneratedBeanDocumentModule` 注册全部 Bean 转换器
 - 新增 `spring-boot4` 模块：Spring Boot 4 / Spring Framework 7 文本格式 `HttpMessageConverter`
 - 自动配置 JSON / XML / YAML / TOML / CSV / Properties Mapper 与 `WebMvcConfigurer`
-- 新增 `document.config.*` 通用 Mapper 配置项
+- 新增 `document.config.*` 通用 Mapper 配置项与 `document.config.<format>.*` 格式专属配置项
 - 支持 `DocumentBuilder` 扩展点
 - 可选 `DocumentKotlinAutoConfiguration`：classpath 存在 `kotlin-module` 时自动注册 Kotlin 类型支持
 - Spring / 格式依赖均为 `compileOnly`，由业务项目提供
