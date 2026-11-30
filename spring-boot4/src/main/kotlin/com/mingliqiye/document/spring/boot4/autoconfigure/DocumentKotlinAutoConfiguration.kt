@@ -3,6 +3,7 @@ package com.mingliqiye.document.spring.boot4.autoconfigure
 import com.mingliqiye.document.serialization.kotlin.addKotlinModule
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.context.annotation.Bean
 
 /**
@@ -16,6 +17,7 @@ import org.springframework.context.annotation.Bean
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.serialization.kotlin.SpringBootKotlinModule"])
+@ConditionalOnProperty(prefix = "document.config.kotlin", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 public open class DocumentKotlinAutoConfiguration {
 
     /**

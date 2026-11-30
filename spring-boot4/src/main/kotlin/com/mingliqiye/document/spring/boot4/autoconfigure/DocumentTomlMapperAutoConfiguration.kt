@@ -19,7 +19,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.toml.TomlMapper"])
-@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "document.config.toml", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(DocumentTomlConfigProperties::class)
 public open class DocumentTomlMapperAutoConfiguration {
 

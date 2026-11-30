@@ -21,7 +21,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.xml.XmlMapper"])
-@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "document.config.xml", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(DocumentXmlConfigProperties::class)
 public open class DocumentXmlMapperAutoConfiguration {
 

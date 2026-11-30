@@ -22,7 +22,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.csv.CsvMapper"])
-@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "document.config.csv", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(DocumentCsvConfigProperties::class)
 public open class DocumentCsvMapperAutoConfiguration {
 

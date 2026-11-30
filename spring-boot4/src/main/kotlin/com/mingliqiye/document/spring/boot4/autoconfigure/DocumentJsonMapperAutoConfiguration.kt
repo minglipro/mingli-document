@@ -21,7 +21,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.json.JsonMapper"])
-@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "document.config.json", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(DocumentJsonConfigProperties::class)
 public open class DocumentJsonMapperAutoConfiguration {
 

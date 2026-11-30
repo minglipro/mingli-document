@@ -19,7 +19,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
  */
 @AutoConfiguration
 @ConditionalOnClass(name = ["com.mingliqiye.document.format.properties.PropertiesMapper"])
-@ConditionalOnProperty(prefix = "mingli.document.http", name = ["enabled"], havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "document.config.properties", name = ["autoconfigure"], havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(DocumentPropertiesConfigProperties::class)
 public open class DocumentPropertiesMapperAutoConfiguration {
 

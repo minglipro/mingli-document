@@ -63,13 +63,17 @@ documentPropertiesMapper
 
 只有 classpath 上存在对应格式模块时才会注册。
 
-关闭 MVC 自动配置：
+每个格式通过 `document.config.<format>.autoconfigure` 独立控制，默认 `true`：
 
 ```yaml
-mingli:
-  document:
-    http:
-      enabled: false
+document:
+  config:
+    json:
+      autoconfigure: false
+    yaml:
+      autoconfigure: false
+    kotlin:
+      autoconfigure: false
 ```
 
 ## 通用 Mapper 配置

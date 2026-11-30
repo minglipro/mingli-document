@@ -70,13 +70,17 @@ documentPropertiesMapper
 
 并通过对应的 `WebMvcConfigurer` 注册 `DocumentHttpMessageConverter`。
 
-关闭 MVC 自动配置：
+每个格式通过 `document.config.<format>.autoconfigure` 独立控制，默认 `true`：
 
 ```yaml
-mingli:
-  document:
-    http:
-      enabled: false
+document:
+  config:
+    json:
+      autoconfigure: false
+    yaml:
+      autoconfigure: false
+    kotlin:
+      autoconfigure: false
 ```
 
 只有 classpath 上存在的格式模块才会创建 Bean 和转换器。

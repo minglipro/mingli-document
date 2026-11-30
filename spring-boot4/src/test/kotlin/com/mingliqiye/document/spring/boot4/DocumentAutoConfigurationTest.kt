@@ -129,4 +129,13 @@ class DocumentAutoConfigurationTest {
     }
 
     private data class KotlinUser(val name: String)
+
+    @Test
+    fun formatAutoconfigureCanBeDisabled() {
+        contextRunner
+            .withPropertyValues("document.config.json.autoconfigure=false")
+            .run { context ->
+                assertTrue(context.getBeanNamesForType(JsonMapper::class.java).isEmpty())
+            }
+    }
 }
