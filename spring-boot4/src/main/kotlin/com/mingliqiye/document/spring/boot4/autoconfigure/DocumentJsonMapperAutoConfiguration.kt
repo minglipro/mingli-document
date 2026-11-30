@@ -2,8 +2,6 @@ package com.mingliqiye.document.spring.boot4.autoconfigure
 
 import com.mingliqiye.document.format.json.JsonMapper
 import com.mingliqiye.document.serialization.DocumentMapperBuilder
-import com.mingliqiye.document.serialization.DocumentMapperConfig
-import com.mingliqiye.document.spring.boot4.autoconfigure.json.JsonWebMvcConfigurer
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
@@ -35,9 +33,12 @@ public open class DocumentJsonMapperAutoConfiguration {
      */
     @Bean("documentJsonMapper")
     @ConditionalOnMissingBean(JsonMapper::class)
-    public open fun documentJsonMapper(builders: ObjectProvider<DocumentBuilder>): JsonMapper {
+    public open fun documentJsonMapper(
+        builders: ObjectProvider<DocumentBuilder>,
+        configProperties: DocumentConfigProperties,
+    ): JsonMapper {
         val builderList = builders.orderedStream().toList()
-        val mapperConfig = DocumentMapperConfig.empty()
+        val mapperConfig = configProperties.toMapperConfig()
         val mapperBuilder: DocumentMapperBuilder<*> = JsonMapper.builder().config(mapperConfig)
         for (builder in builderList) {
             builder.customize(mapperBuilder, mapperConfig)

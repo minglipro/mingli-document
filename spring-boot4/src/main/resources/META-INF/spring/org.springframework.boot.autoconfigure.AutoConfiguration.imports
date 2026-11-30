@@ -1,3 +1,8 @@
+com.mingliqiye.document.spring.boot4.autoconfigure.DocumentConfigAutoConfiguration
 com.mingliqiye.document.spring.boot4.autoconfigure.DocumentJsonMapperAutoConfiguration
 com.mingliqiye.document.spring.boot4.autoconfigure.DocumentXmlMapperAutoConfiguration
 com.mingliqiye.document.spring.boot4.autoconfigure.DocumentKotlinAutoConfiguration
+com.mingliqiye.document.spring.boot4.autoconfigure.DocumentYamlMapperAutoConfiguration
+com.mingliqiye.document.spring.boot4.autoconfigure.DocumentTomlMapperAutoConfiguration
+com.mingliqiye.document.spring.boot4.autoconfigure.DocumentCsvMapperAutoConfiguration
+com.mingliqiye.document.spring.boot4.autoconfigure.DocumentPropertiesMapperAutoConfiguration

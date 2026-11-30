@@ -6,16 +6,18 @@ module com.mingliqiye.document.spring.boot4 {
     requires transitive com.mingliqiye.document.serialization;
     requires static com.mingliqiye.document.format.json;
     requires static com.mingliqiye.document.format.xml;
+    requires static com.mingliqiye.document.format.yaml;
+    requires static com.mingliqiye.document.format.toml;
+    requires static com.mingliqiye.document.format.csv;
+    requires static com.mingliqiye.document.format.properties;
     requires static com.mingliqiye.document.kotlin.module;
 
     requires spring.beans;
+    requires spring.boot;
     requires spring.context;
     requires spring.web;
     requires spring.webmvc;
     requires spring.boot.autoconfigure;
 
     exports com.mingliqiye.document.spring.boot4.autoconfigure;
-    exports com.mingliqiye.document.spring.boot4.autoconfigure.json;
-    exports com.mingliqiye.document.spring.boot4.autoconfigure.xml;
-    exports com.mingliqiye.document.spring.boot4.converter;
 }

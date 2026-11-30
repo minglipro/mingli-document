@@ -2,8 +2,6 @@ package com.mingliqiye.document.spring.boot4.autoconfigure
 
 import com.mingliqiye.document.format.xml.XmlMapper
 import com.mingliqiye.document.serialization.DocumentMapperBuilder
-import com.mingliqiye.document.serialization.DocumentMapperConfig
-import com.mingliqiye.document.spring.boot4.autoconfigure.xml.XmlWebMvcConfigurer
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
@@ -35,9 +33,12 @@ public open class DocumentXmlMapperAutoConfiguration {
      */
     @Bean("documentXmlMapper")
     @ConditionalOnMissingBean(XmlMapper::class)
-    public open fun documentXmlMapper(builders: ObjectProvider<DocumentBuilder>): XmlMapper {
+    public open fun documentXmlMapper(
+        builders: ObjectProvider<DocumentBuilder>,
+        configProperties: DocumentConfigProperties,
+    ): XmlMapper {
         val builderList = builders.orderedStream().toList()
-        val mapperConfig = DocumentMapperConfig.empty()
+        val mapperConfig = configProperties.toMapperConfig()
         val mapperBuilder: DocumentMapperBuilder<*> = XmlMapper.builder().config(mapperConfig)
         for (builder in builderList) {
             builder.customize(mapperBuilder, mapperConfig)

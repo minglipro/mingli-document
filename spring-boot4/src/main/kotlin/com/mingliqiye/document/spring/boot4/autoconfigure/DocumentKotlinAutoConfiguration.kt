@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Bean
 /**
  * Kotlin 类型支持自动配置。
  *
- * 当 classpath 上存在 `kotlin-module` 时，向所有 JSON/XML Mapper 注册
+ * 当 classpath 上存在 `kotlin-module` 时，向所有文本格式 Mapper 注册
  * [com.mingliqiye.document.serialization.kotlin.kotlinModule]，
  * 使 data class、value class、Kotlin object 等类型无需手动配置。
  *

@@ -61,7 +61,7 @@
 |---|---|---|---|
 | [`codegen`](./codegen.md) | `com.mingliqiye.document:codegen` | KSP 编译期代码生成（枚举转换器 + `DocumentModule`） | KSP `symbol-processing-api`（实现依赖） |
 | [`openapi`](./openapi.md) | `com.mingliqiye.document:openapi` | 由 `DocumentSchema` 生成 OpenAPI 3.0 文档 | `schema`、`core`、`exception` |
-| [`spring-boot4`](./spring-boot4.md) | `com.mingliqiye.document:spring-boot4` | Spring Boot 4 JSON/XML `HttpMessageConverter` | `format-json`、`format-xml`、`serialization` |
+| [`spring-boot4`](./spring-boot4.md) | `com.mingliqiye.document:spring-boot4` | Spring Boot 4 文本格式 `HttpMessageConverter` | `serialization`、`format-json` / `xml` / `yaml` / `toml` / `csv` / `properties`（可选） |
 | [`all`](./all.md) | `com.mingliqiye.document:mingli-document-all` | 全部可发布模块聚合依赖（JDK 17+） | 全部 26 个模块 |
 | [`jdk8-all`](./jdk8-all.md) | `com.mingliqiye.document:mingli-document-jdk8-all` | JDK 8 可用模块聚合依赖 | 22 个 JDK 8 模块 |
 | [`bom`](./bom.md) | `com.mingliqiye.document:mingli-document-bom` | Maven BOM，统一依赖版本 | 无（`java-platform`） |

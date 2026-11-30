@@ -8,7 +8,7 @@
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
-| `2.8.0`（未发布） | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` JSON/XML 自动配置与可选 Kotlin 支持 |
+| `2.8.0`（未发布） | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` 文本格式自动配置（JSON / XML / YAML / TOML / CSV / Properties）与可选 Kotlin 支持 |
 | `2.7.1` | Jackson 依赖升级 | CBOR / Smile / benchmarks 统一 `2.23.0`；文档表格修复 |
 | `2.7.0` | 公共契约拆分与枚举值接口 | 新增 `contract` 模块；`annotation` 仅保留注解；`DocumentMapperApi` / `DocumentMapper` 拆分；`serialization-kotlin` 改为 `kotlin-module`；`DocumentEnum<T>` |
 | `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
@@ -35,8 +35,9 @@
 - 新增 `@DocumentBeanCodec`：为 Kotlin Bean 生成纯 Node serializer/deserializer
 - 支持嵌套 Bean、集合、Map（含非 String key）、枚举、命名/Include、自定义 converter、泛型嵌套、sealed 多态、自引用/相互递归与循环检测
 - 生成 `GeneratedBeanDocumentModule`
-- 新增 `spring-boot4`：Spring Boot 4 JSON/XML `HttpMessageConverter` 自动配置
+- 新增 `spring-boot4`：Spring Boot 4 文本格式 `HttpMessageConverter` 自动配置（JSON / XML / YAML / TOML / CSV / Properties）
 - 可选 `DocumentKotlinAutoConfiguration`
+- 新增 `document.config.*` 通用 Mapper 配置项
 
 ## 2.7.1
 

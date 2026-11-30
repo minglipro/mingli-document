@@ -26,6 +26,10 @@ configurations.configureEach {
 dependencies {
     compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     compileOnly(project(":format-json"))
+    compileOnly(project(":format-yaml"))
+    compileOnly(project(":format-toml"))
+    compileOnly(project(":format-csv"))
+    compileOnly(project(":format-properties"))
     compileOnly(project(":format-xml"))
     compileOnly(project(":kotlin-module"))
     compileOnly("org.springframework:spring-web")
@@ -36,6 +40,10 @@ dependencies {
 
     testImplementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     testImplementation(project(":format-json"))
+    testImplementation(project(":format-yaml"))
+    testImplementation(project(":format-toml"))
+    testImplementation(project(":format-csv"))
+    testImplementation(project(":format-properties"))
     testImplementation(project(":format-xml"))
     testImplementation(project(":kotlin-module"))
     testImplementation("org.springframework:spring-web")

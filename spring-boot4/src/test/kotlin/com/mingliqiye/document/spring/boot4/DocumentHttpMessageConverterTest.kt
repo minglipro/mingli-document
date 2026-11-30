@@ -2,7 +2,7 @@ package com.mingliqiye.document.spring.boot4
 
 import com.mingliqiye.document.format.json.JsonMapper
 import com.mingliqiye.document.format.xml.XmlMapper
-import com.mingliqiye.document.spring.boot4.converter.DocumentHttpMessageConverter
+import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentHttpMessageConverter
 import org.springframework.http.MediaType
 import org.springframework.mock.http.MockHttpInputMessage
 import org.springframework.mock.http.MockHttpOutputMessage

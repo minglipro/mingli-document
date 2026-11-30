@@ -536,7 +536,7 @@ gradle :benchmarks:jmh
 | `record-support` | Java record 支持（JDK 17+，`JavaRecordSupport` SPI 实现） |
 | `codegen` | KSP 编译期代码生成（不参与常规依赖） |
 | `openapi` | OpenAPI 3.0 文档生成 |
-| `spring-boot4` | Spring Boot 4 JSON/XML `HttpMessageConverter` 适配（JDK 17+） |
+| `spring-boot4` | Spring Boot 4 文本格式 `HttpMessageConverter` 适配（JDK 17+） |
 | `schema` | 格式无关 Schema |
 | `schema-registry` | Schema Registry 适配 |
 | `validation` | Jakarta Bean Validation 集成 |

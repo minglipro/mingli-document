@@ -1,63 +1,69 @@
 # spring-boot4
 
-Spring Boot 4 / Spring Framework 7 的 JSON + XML `HttpMessageConverter` 适配器。
+Spring Boot 4 / Spring Framework 7 的文本格式 `HttpMessageConverter` 适配器。
 
 - 坐标：`com.mingliqiye.document:spring-boot4`
 - 测试版本：`2.8.0-SNAPSHOT`
-- 包名：`com.mingliqiye.document.spring.boot4`
+- 包名：`com.mingliqiye.document.spring.boot4.autoconfigure`
 - 目标字节码：JDK 17
 - JPMS 模块：`com.mingliqiye.document.spring.boot4`
 - 自动配置：`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`
 
-## 组件
+## 支持的格式
 
-| 组件 | 作用 |
-|---|---|
-| `DocumentJsonMapperAutoConfiguration` | 创建 `documentJsonMapper` Bean，注册 JSON MVC 配置器 |
-| `DocumentXmlMapperAutoConfiguration` | 创建 `documentXmlMapper` Bean，注册 XML MVC 配置器 |
-| `DocumentHttpMessageConverter` | 通用 Spring `HttpMessageConverter` |
-| `JsonWebMvcConfigurer` | 把 JSON converter 加入 Spring MVC |
-| `XmlWebMvcConfigurer` | 把 XML converter 加入 Spring MVC |
-| `DocumentBuilder` | 业务自定义 Mapper Builder 的扩展点 |
+| 格式 | Mapper | 自动配置 |
+|---|---|---|
+| JSON | `JsonMapper` | `DocumentJsonMapperAutoConfiguration` |
+| XML | `XmlMapper` | `DocumentXmlMapperAutoConfiguration` |
+| YAML | `YamlMapper` | `DocumentYamlMapperAutoConfiguration` |
+| TOML | `TomlMapper` | `DocumentTomlMapperAutoConfiguration` |
+| CSV | `CsvMapper` | `DocumentCsvMapperAutoConfiguration` |
+| Properties | `PropertiesMapper` | `DocumentPropertiesMapperAutoConfiguration` |
+
+二进制格式（CBOR / Smile / Avro / Protobuf / Ion Binary）不在此模块自动配置。
 
 ## 媒体类型
 
-JSON：
+| 格式 | MediaType |
+|---|---|
+| JSON | `application/json`、`application/*+json` |
+| XML | `application/xml`、`text/xml`、`application/*+xml` |
+| YAML | `application/yaml`、`text/yaml`、`application/x-yaml`、`text/x-yaml` |
+| TOML | `application/toml`、`text/toml`、`application/x-toml` |
+| CSV | `text/csv`、`application/csv` |
+| Properties | `application/x-java-properties`、`text/x-java-properties` |
 
-```text
-application/json
-application/*+json
-```
-
-XML：
-
-```text
-application/xml
-text/xml
-application/*+xml
-```
-
-JSON 使用 `JsonMapper`，XML 使用 `XmlMapper`，都实现 `GenericHttpMessageConverter`，支持泛型目标类型。
+所有转换器都实现 `GenericHttpMessageConverter`，支持泛型目标类型。
 
 ## 自动配置
 
-Spring Boot 4 启动时自动读取：
-
 ```text
-META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+DocumentConfigAutoConfiguration
+DocumentJsonMapperAutoConfiguration
+DocumentXmlMapperAutoConfiguration
+DocumentYamlMapperAutoConfiguration
+DocumentTomlMapperAutoConfiguration
+DocumentCsvMapperAutoConfiguration
+DocumentPropertiesMapperAutoConfiguration
+DocumentKotlinAutoConfiguration
 ```
 
-创建：
+每个格式自动配置创建对应 Mapper Bean：
 
 ```text
-documentJsonMapper -> JsonMapper
-documentXmlMapper  -> XmlMapper
+documentJsonMapper
+documentXmlMapper
+documentYamlMapper
+documentTomlMapper
+documentCsvMapper
+documentPropertiesMapper
 ```
 
-并注册两个 `WebMvcConfigurer`，通过 Boot 4 的
-`HttpMessageConverters.ServerBuilder` 加入转换器。
+并通过 `WebMvcConfigurer` 注册 `DocumentHttpMessageConverter`。
 
-关闭：
+只有 classpath 上存在对应格式模块时才会注册。
+
+关闭 MVC 自动配置：
 
 ```yaml
 mingli:
@@ -66,12 +72,40 @@ mingli:
       enabled: false
 ```
 
-> 当前实现通过自动配置类上的条件控制；如果应用中已经定义 `JsonMapper` /
-> `XmlMapper` Bean，自动配置不会覆盖。
+## 通用 Mapper 配置
+
+所有文本格式共用 `document.config.*`：
+
+```yaml
+document:
+  config:
+    missing-field-policy: keep-default
+    fail-on-unknown-fields: false
+    write-nulls: true
+    naming-strategy: snake_case
+    file-charset: UTF-8
+    atomic-file-write: false
+    create-parent-directories: false
+    max-input-size: 0
+    max-string-length: 0
+    max-node-depth: 0
+    max-node-count: 0
+    resolve-references: false
+    write-references: false
+    deserialization-features:
+      - FAIL_ON_NULL_FOR_PRIMITIVES
+```
+
+配置类：
+
+```text
+DocumentConfigProperties
+```
+
+字段级转换器、多态子类型、远程引用解析器等无法通过 YAML 表达的配置，通过
+`DocumentBuilder` 扩展。
 
 ## 自定义 Mapper
-
-声明 `DocumentBuilder` Bean：
 
 ```kotlin
 @Configuration
@@ -79,61 +113,47 @@ class DocumentMapperConfiguration {
 
     @Bean
     fun documentBuilder(): DocumentBuilder = DocumentBuilder { builder, config ->
-        // JSON/XML 自动配置各自调用；builder 实际类型为 JsonMapperBuilder / XmlMapperBuilder
         builder.addModule(MyDocumentModule())
     }
 }
 ```
 
-多个 `DocumentBuilder` 会按 Spring `Ordered` 顺序执行。
+多个 `DocumentBuilder` 按 Spring `Ordered` 顺序执行。
 
-## 依赖选择
+## 依赖
 
-`spring-boot4` 只以 `compileOnly` 引用：
-
-```text
-format-json
-format-xml
-```
-
-使用 JSON 时添加：
-
-```kotlin
-implementation("com.mingliqiye.document.format:json:2.8.0-SNAPSHOT")
-```
-
-使用 XML 时添加：
-
-```kotlin
-implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
-```
-
-只引入一个格式时，对应 `@ConditionalOnClass` 只会注册该格式的转换器。
-
-## 依赖说明
-
-以下依赖在 `spring-boot4` 中都是 `compileOnly`，不会由适配模块传递：
+以下依赖在 `spring-boot4` 中都是 `compileOnly`：
 
 ```text
 format-json
 format-xml
+format-yaml
+format-toml
+format-csv
+format-properties
 kotlin-module（可选）
 spring-web
 spring-webmvc
 spring-boot-autoconfigure
 ```
 
-业务项目通过 Spring Boot 4 starter 和所需格式模块提供。
+业务项目按需添加：
 
-需要 Kotlin data class / value class / Kotlin object 支持时额外添加：
+```kotlin
+implementation("com.mingliqiye.document.format:yaml:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document.format:toml:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document.format:csv:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document.format:properties:2.8.0-SNAPSHOT")
+```
+
+需要 Kotlin data class / value class / Kotlin object 支持时添加：
 
 ```kotlin
 implementation("com.mingliqiye.document:kotlin-module:2.8.0-SNAPSHOT")
 ```
 
 存在 `kotlin-module` 时，`DocumentKotlinAutoConfiguration` 会自动注册
-`kotlinModule()` 到 JSON/XML Mapper。只引入
-`format-json` 时只注册 JSON 转换器，只引入 `format-xml` 时只注册 XML 转换器。
+`kotlinModule()` 到所有文本格式 Mapper。
 
 ## 请求示例
 
@@ -146,48 +166,18 @@ class UserController {
 }
 ```
 
-JSON：
-
 ```http
 POST /users
-Content-Type: application/json
+Content-Type: application/yaml
 
-{"name":"小于"}
+name: 小于
+age: 18
 ```
-
-XML：
-
-```http
-POST /users
-Content-Type: application/xml
-
-<user><name>小于</name></user>
-```
-
-## 依赖关系
-
-```text
-compileOnly:
-  format-json
-  format-xml
-
-spring-boot4
-```
-
-Spring Boot 4 基线：
-
-```text
-JDK 17+
-Spring Boot 4.2
-Spring Framework 7.1
-```
-
-本模块不加入 `jdk8-all`。
 
 ## 已知限制
 
-- 适配模块使用 `-Xskip-metadata-version-check` 兼容仓库 Kotlin 2.0 与
-  Spring Boot 4 / Spring 7 的 Kotlin 元数据；实际 Spring Boot 4 项目建议使用 Kotlin 2.2+。
+- WebFlux 未适配，只支持 Spring MVC 服务端。
+- `ByteArray` 请求/响应体不经过该转换器。
+- CSV 默认 Mapper 不支持任意 Bean 的固定 Schema；需要固定列顺序时自行声明
+  `CsvMapper`。
 - 模块名以 `boot4` 结尾，javac 会提示模块名末端数字警告，不影响构建。
-- 默认 `supports` 不接受 `ByteArray` 请求/响应体。
-- 自动配置只注册 MVC 服务端转换器；WebFlux 需要单独适配。

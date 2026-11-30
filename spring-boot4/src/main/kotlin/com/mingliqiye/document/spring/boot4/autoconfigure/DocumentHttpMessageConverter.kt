@@ -1,4 +1,4 @@
-package com.mingliqiye.document.spring.boot4.converter
+package com.mingliqiye.document.spring.boot4.autoconfigure
 
 import com.mingliqiye.document.core.DocumentTypeReference
 import com.mingliqiye.document.serialization.DocumentMapperApi
@@ -11,7 +11,7 @@ import org.springframework.http.converter.HttpMessageNotWritableException
 import java.lang.reflect.Type
 
 /**
- * 基于 [DocumentMapperApi] 的通用 Spring `HttpMessageConverter`。
+ * 基于 [com.mingliqiye.document.serialization.DocumentMapperApi] 的通用 Spring `HttpMessageConverter`。
  *
  * JSON/XML 各自通过构造器传入对应 Mapper 与媒体类型；实现
  * `AbstractGenericHttpMessageConverter`，支持泛型目标类型。
