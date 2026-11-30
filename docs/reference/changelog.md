@@ -8,6 +8,7 @@
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
+| `2.8.0`（未发布） | Bean 纯代码生成 | 新增 `@DocumentBeanCodec` 与 KSP Bean serializer/deserializer 生成 |
 | `2.7.1` | Jackson 依赖升级 | CBOR / Smile / benchmarks 统一 `2.23.0`；文档表格修复 |
 | `2.7.0` | 公共契约拆分与枚举值接口 | 新增 `contract` 模块；`annotation` 仅保留注解；`DocumentMapperApi` / `DocumentMapper` 拆分；`serialization-kotlin` 改为 `kotlin-module`；`DocumentEnum<T>` |
 | `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
@@ -26,6 +27,14 @@
 | `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM |
 
 发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`。
+
+## 2.8.0（未发布）
+
+### 新增
+
+- 新增 `@DocumentBeanCodec`：为 Kotlin Bean 生成纯 Node serializer/deserializer
+- 支持嵌套 Bean、集合、Map（含非 String key）、枚举、命名/Include、自定义 converter、泛型嵌套、sealed 多态、自引用/相互递归与循环检测
+- 生成 `GeneratedBeanDocumentModule`
 
 ## 2.7.1
 

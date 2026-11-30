@@ -73,7 +73,7 @@ https://github.com/amzn/ion-java
 https://www.apache.org/licenses/LICENSE-2.0
 
 Jackson (jackson-core, jackson-databind, jackson-annotations,
-jackson-dataformat-cbor, jackson-dataformat-smile) 2.15.3
+jackson-dataformat-cbor, jackson-dataformat-smile) 2.23.0
 --------------------------------------------------------------------------------
 Copyright 2009-2024 FasterXML, LLC and contributors.
 License: Apache License, Version 2.0
@@ -141,7 +141,14 @@ https://github.com/apiguardian-team/apiguardian
 https://www.apache.org/licenses/LICENSE-2.0
 
 Jackson (jackson-core, jackson-databind, jackson-annotations,
-jackson-module-kotlin) 2.15.3
+jackson-module-kotlin) 2.23.0
+
+Jackson 3 (tools.jackson.core:jackson-databind, jackson-core) 3.3.0
+--------------------------------------------------------------------------------
+Copyright 2009-2026 FasterXML, LLC and contributors.
+License: Apache License, Version 2.0
+https://github.com/FasterXML/jackson
+https://www.apache.org/licenses/LICENSE-2.0
 --------------------------------------------------------------------------------
 Copyright 2009-2024 FasterXML, LLC and contributors.
 License: Apache License, Version 2.0

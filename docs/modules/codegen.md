@@ -4,6 +4,8 @@
 `@DocumentEnumCodec` 标注的枚举，生成对应的枚举转换器，并在处理结束时生成一个注册全部
 转换器的 `DocumentModule`。
 
+`@DocumentBeanCodec` 还可为 Kotlin Bean 生成直接读写 Node 的纯代码转换器，覆盖嵌套 Bean、集合、Map、枚举、命名/Include、自定义 converter、泛型嵌套和多态；详见 [codegen README](../../codegen/README.md)。
+
 - 坐标：`com.mingliqiye.document:codegen`
 - 当前版本：`2.7.1`
 - 包名：`com.mingliqiye.document.codegen`

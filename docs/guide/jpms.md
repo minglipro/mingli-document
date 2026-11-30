@@ -6,7 +6,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 
 > 本页说明 `mingli-document` 在 Java 平台模块系统（JPMS / Project Jigsaw）下的支持方式。
 >
-> 结论先行：**全部 29 个可发布模块的主 jar 都已经是 Multi-Release JAR：JDK 9+ 会读到真正的
+> 结论先行：**全部 30 个可发布模块的主 jar 都已经是 Multi-Release JAR：JDK 9+ 会读到真正的
 > 显式 `module-info.class`（`jar --describe-module --release 9` 不再显示 `automatic`），
 > JDK 8 仍然只看到原来的 JDK 8 字节码（class file 52），完全按 classpath 使用。
 > 其中 `record-support` 是 JDK 17 字节码（class file 61）的可选增强模块，只在 JDK 17+
@@ -33,7 +33,7 @@ title: JPMS、显式 module-info 与 Multi-Release JAR
 
 | 产物 | 形态 | 说明 |
 |---|---|---|
-| 全部 29 个可发布模块的主 jar（`contract` / `annotation` / `exception` / `core` / `schema` / `schema-registry` / `serialization` / `jdbc` / `validation` / `jpa` / `jpa-hibernate` / 11 个 `format-*` / `kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` / `all` / `jdk8-all`） | ✅ 显式模块（Multi-Release） | JDK 9+ 读取 `META-INF/versions/9/module-info.class`；JDK 8 看不到该目录。本批新增：`kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` |
+| 全部 29 个可发布模块的主 jar（`contract` / `annotation` / `exception` / `core` / `schema` / `schema-registry` / `serialization` / `jdbc` / `validation` / `jpa` / `jpa-hibernate` / 11 个 `format-*` / `kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` / `spring-boot4` / `all` / `jdk8-all`） | ✅ 显式模块（Multi-Release） | JDK 9+ 读取 `META-INF/versions/9/module-info.class`；JDK 8 看不到该目录。本批新增：`kotlin-module` / `record-support` / `codegen` / `codegen-test` / `openapi` |
 | `javadoc` / `kotlindoc` classifier jar | ❌ 不参与 module path | 文档 jar 不参与模块解析 |
 | `bom`（`mingli-document-bom`） | ❌ | `java-platform`，没有 jar |
 | 根项目 `mingli-document`、`benchmarks`、`fuzz` | ❌ | 聚合/非发布模块，不写自动模块名 |
@@ -646,7 +646,7 @@ smoke.codegen binds com.mingliqiye.document.codegen file:///.../lib/codegen-2.7.
 
 - 自动模块会「抱团」进入模块图：`requires` 一个自动模块时，module path 上其它自动模块会一起
   解析。**显式模块不会**：只按 `requires` / `requires transitive` 逐个解析。
-- 29 个可发布模块全部变成显式模块后，module path 上必须同时提供它们声明的依赖：
+- 30 个可发布模块全部变成显式模块后，module path 上必须同时提供它们声明的依赖：
   `com.mingliqiye.document.exception`（`core` / `schema-registry` 需要）、
   `com.mingliqiye.document.annotation` / `com.mingliqiye.document.core`（`serialization` 需要）、
   `com.mingliqiye.utils.aliasfor`（`serialization` 需要）、
@@ -753,7 +753,7 @@ classpath 使用（JDK 8–16 消费者不引入该 jar 即可，`serialization`
 ### 混合使用注意
 
 ::: warning
-现在 29 个可发布模块全部是显式模块，没有「本库自动模块」；混用时的自动化规则只和**第三方
+现在 30 个可发布模块全部是显式模块，没有「本库自动模块」；混用时的自动化规则只和**第三方
 自动模块**有关。自动模块会导出全部包，并且 `requires` 一个自动模块时会把 module path 上其它
 自动模块一并拉入模块图；但它们不会把显式模块拉入模块图（显式模块本来就只能按
 `requires` 解析，这一点与模块形态无关）。
@@ -773,7 +773,7 @@ classpath 使用（JDK 8–16 消费者不引入该 jar 即可，`serialization`
 
 ## 验证方式
 
-下面命令不需要跑全量测试。构建 29 个显式模块 jar（`format-*` 换成 `:format-json:jar`
+下面命令不需要跑全量测试。构建 30 个显式模块 jar（`format-*` 换成 `:format-json:jar`
 等对应模块；`jpa-hibernate` 依赖 `jpa`）：
 
 ```bash

@@ -140,37 +140,55 @@ internal fun DocumentMapperCore.propertyConverter(property: DocumentProperty?): 
 }
 
 internal fun DocumentMapperCore.propertySerializer(property: DocumentProperty?): DocumentBaseSerializer<*>? {
-    if (property != null) {
-        val annotation = property.getAnnotation(DocumentSerializer::class.java)
-        if (annotation != null) {
-            val instance = annotationConverter(property, annotation.value.java)
-            return instance as? DocumentBaseSerializer<*>
-                ?: throw DocumentSerializationException(
-                    "Serializer ${annotation.value.java.name} for " +
-                        "${property.declaringClass.name}.${property.name} " +
-                        "must implement DocumentBaseSerializer",
-                )
-        }
+    if (property == null) {
+        return null
     }
-    val converter = propertyConverter(property) ?: return null
-    return converter as? DocumentBaseSerializer<*>
+    val cached = propertySerializerCache[property]
+    if (cached != null) {
+        return if (cached === noConverter) null else cached as DocumentBaseSerializer<*>
+    }
+    val annotation = property.getAnnotation(DocumentSerializer::class.java)
+    if (annotation != null) {
+        val instance = annotationConverter(property, annotation.value.java)
+        val serializer = instance as? DocumentBaseSerializer<*>
+            ?: throw DocumentSerializationException(
+                "Serializer ${annotation.value.java.name} for " +
+                    "${property.declaringClass.name}.${property.name} " +
+                    "must implement DocumentBaseSerializer",
+            )
+        propertySerializerCache[property] = serializer
+        return serializer
+    }
+    val converter = propertyConverter(property)
+    val serializer = converter as? DocumentBaseSerializer<*>
+    propertySerializerCache[property] = serializer ?: noConverter
+    return serializer
 }
 
 internal fun DocumentMapperCore.propertyDeserializer(property: DocumentProperty?): DocumentBaseDeserializer<*>? {
-    if (property != null) {
-        val annotation = property.getAnnotation(DocumentDeserializer::class.java)
-        if (annotation != null) {
-            val instance = annotationConverter(property, annotation.value.java)
-            return instance as? DocumentBaseDeserializer<*>
-                ?: throw DocumentSerializationException(
-                    "Deserializer ${annotation.value.java.name} for " +
-                        "${property.declaringClass.name}.${property.name} " +
-                        "must implement DocumentBaseDeserializer",
-                )
-        }
+    if (property == null) {
+        return null
     }
-    val converter = propertyConverter(property) ?: return null
-    return converter as? DocumentBaseDeserializer<*>
+    val cached = propertyDeserializerCache[property]
+    if (cached != null) {
+        return if (cached === noConverter) null else cached as DocumentBaseDeserializer<*>
+    }
+    val annotation = property.getAnnotation(DocumentDeserializer::class.java)
+    if (annotation != null) {
+        val instance = annotationConverter(property, annotation.value.java)
+        val deserializer = instance as? DocumentBaseDeserializer<*>
+            ?: throw DocumentSerializationException(
+                "Deserializer ${annotation.value.java.name} for " +
+                    "${property.declaringClass.name}.${property.name} " +
+                    "must implement DocumentBaseDeserializer",
+            )
+        propertyDeserializerCache[property] = deserializer
+        return deserializer
+    }
+    val converter = propertyConverter(property)
+    val deserializer = converter as? DocumentBaseDeserializer<*>
+    propertyDeserializerCache[property] = deserializer ?: noConverter
+    return deserializer
 }
 
 internal fun DocumentMapperCore.annotationConverter(property: DocumentProperty, converterType: Class<*>): Any = converterCache.computeIfAbsent(converterType) {

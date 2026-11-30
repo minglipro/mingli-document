@@ -1,0 +1,44 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    kotlin("jvm")
+    id("org.jlleitschuh.gradle.ktlint")
+}
+
+kotlin {
+    jvmToolchain(17)
+    explicitApi()
+    compilerOptions {
+        // Spring Framework 7 / Spring Boot 4 基线为 JDK 17。
+        jvmTarget.set(JvmTarget.JVM_17)
+        // Spring Framework 7 / Boot 4 自身用较新 Kotlin 编译，适配器只消费其 Java API。
+        freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+}
+
+configurations.configureEach {
+    resolutionStrategy.force(
+        "org.jetbrains.kotlin:kotlin-stdlib:2.0.0",
+        "org.jetbrains.kotlin:kotlin-reflect:2.0.0",
+    )
+}
+
+dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+
+    api(project(":serialization"))
+    api(project(":format-json"))
+    api(project(":format-xml"))
+    api("org.springframework:spring-web")
+    implementation("org.springframework:spring-webmvc")
+    implementation("org.springframework.boot:spring-boot-autoconfigure")
+
+    testImplementation("org.springframework:spring-test")
+    testImplementation("org.springframework.boot:spring-boot-test")
+    testImplementation("org.assertj:assertj-core")
+    testImplementation(kotlin("test"))
+}
+
+tasks.test {
+    useJUnitPlatform()
+}

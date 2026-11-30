@@ -82,9 +82,13 @@ public abstract class DocumentMapperCore internal constructor(
 
     internal val beanCreatorCache = ConcurrentHashMap<Class<*>, Any>()
 
+    internal val beanConstructionCache = ConcurrentHashMap<Class<*>, Boolean>()
+
     internal val noBeanCreator = Any()
 
     internal val beanBuilderCache = ConcurrentHashMap<Class<*>, Any>()
+
+    internal val beanBuilderForCache = ConcurrentHashMap<Class<*>, Any>()
 
     internal val noBeanBuilder = Any()
 
@@ -94,6 +98,18 @@ public abstract class DocumentMapperCore internal constructor(
 
     internal val beanMetadataCache = ConcurrentHashMap<Class<*>, BeanMetadata>()
 
+    @Volatile
+    internal var recentBeanMetadataType: Class<*>? = null
+
+    @Volatile
+    internal var recentBeanMetadata: BeanMetadata? = null
+
+    @Volatile
+    internal var secondBeanMetadataType: Class<*>? = null
+
+    @Volatile
+    internal var secondBeanMetadata: BeanMetadata? = null
+
     internal val hasSerializers = serializers.isNotEmpty()
 
     internal val hasDeserializers = deserializers.isNotEmpty()
@@ -101,6 +117,14 @@ public abstract class DocumentMapperCore internal constructor(
     internal val converterCache = ConcurrentHashMap<Class<*>, Any>()
 
     internal val propertyConverterCache = ConcurrentHashMap<DocumentProperty, Any>()
+
+    internal val propertySerializerCache = ConcurrentHashMap<DocumentProperty, Any>()
+
+    internal val propertyDeserializerCache = ConcurrentHashMap<DocumentProperty, Any>()
+
+    internal val classIncludePolicyCache = ConcurrentHashMap<Class<*>, Any>()
+
+    internal val tokenPropertyPlanCache = ConcurrentHashMap<Class<*>, Map<BeanPropertyAccessor, BeanTokenPropertyPlan>>()
 
     internal val noConverter = Any()
 

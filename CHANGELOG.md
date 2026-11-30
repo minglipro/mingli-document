@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8.0（未发布）
+
+### 新增
+
+- 新增 `@DocumentBeanCodec`：KSP 编译期生成纯 Node serializer/deserializer
+- 支持嵌套 Bean、List/Set、Map（含非 String key）、枚举、命名/Include、自定义 converter、嵌套泛型、sealed 多态、自引用/相互递归与循环检测
+- 生成 `GeneratedBeanDocumentModule` 注册全部 Bean 转换器
+
 ## 2.7.1
 
 ### 变更

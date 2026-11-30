@@ -276,10 +276,21 @@ internal fun DocumentMapperCore.beanBuilder(type: Class<*>): BeanBuilderMetadata
  * [com.mingliqiye.document.annotation.DocumentBuilder] 静态工厂。
  */
 internal fun DocumentMapperCore.beanBuilderFor(type: Class<*>): BeanBuilderMetadata? {
-    if (beanCreator(type) != null || hasNoArgConstructor(type)) {
-        return null
+    val cached = beanBuilderForCache[type]
+    if (cached != null) {
+        return if (cached === noBeanBuilder) null else cached as BeanBuilderMetadata
     }
-    return beanBuilder(type)
+    val builder = if (beanCreator(type) != null || hasNoArgConstructor(type)) {
+        null
+    } else {
+        beanBuilder(type)
+    }
+    beanBuilderForCache[type] = builder ?: noBeanBuilder
+    return builder
+}
+
+internal fun DocumentMapperCore.hasBeanConstruction(type: Class<*>): Boolean = beanConstructionCache.computeIfAbsent(type) {
+    beanCreator(type) != null || beanBuilderFor(type) != null
 }
 
 internal fun DocumentMapperCore.hasNoArgConstructor(type: Class<*>): Boolean = noArgConstructorCache.computeIfAbsent(type) {
@@ -460,7 +471,21 @@ internal fun DocumentMapperCore.buildBean(builder: BeanBuilderMetadata, builderI
  */
 internal fun DocumentMapperCore.serializedDocumentName(creator: BeanCreatorMetadata?, metadata: DocumentProperty): String = creator?.parameterByJavaName(metadata.name)?.explicitDocumentName ?: metadata.documentName
 
-internal fun DocumentMapperCore.beanMetadata(type: Class<*>): BeanMetadata = beanMetadataCache.computeIfAbsent(type, ::createBeanMetadata)
+internal fun DocumentMapperCore.beanMetadata(type: Class<*>): BeanMetadata {
+    val recentType = recentBeanMetadataType
+    if (recentType === type) {
+        recentBeanMetadata?.let { return it }
+    }
+    if (secondBeanMetadataType === type) {
+        secondBeanMetadata?.let { return it }
+    }
+    val metadata = beanMetadataCache.computeIfAbsent(type, ::createBeanMetadata)
+    secondBeanMetadataType = recentType
+    secondBeanMetadata = recentBeanMetadata
+    recentBeanMetadataType = type
+    recentBeanMetadata = metadata
+    return metadata
+}
 
 internal fun DocumentMapperCore.createBeanMetadata(type: Class<*>): BeanMetadata {
     val accessors = LinkedHashMap<String, BeanPropertyAccessor>()
@@ -606,7 +631,22 @@ internal fun DocumentMapperCore.createBeanMetadata(type: Class<*>): BeanMetadata
         accessors[propertyName] = BeanPropertyAccessor(metadata, null, setter, valueType)
     }
 
-    return BeanMetadata(accessors.values.toList(), knownFields)
+    val creator = beanCreator(type)
+    val writerPlans = accessors.values
+        .filter { it.canRead }
+        .map { accessor ->
+            val property = accessor.metadata
+            val serializer = propertySerializer(property)
+            BeanWriterPlan(
+                accessor,
+                property,
+                serializedDocumentName(creator, property),
+                resolveIncludePolicy(property, type),
+                serializer,
+                beanWriteKind(accessor, serializer),
+            )
+        }
+    return BeanMetadata(accessors.values.toList(), knownFields, creator, writerPlans)
 }
 
 internal fun DocumentMapperCore.readField(field: Field, bean: Any): Any? = try {

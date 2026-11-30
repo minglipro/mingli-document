@@ -48,13 +48,10 @@ internal fun DocumentMapperCore.readValue(
         findDeserializer(rawType)?.let { deserializer ->
             return deserializeWithDeserializer(deserializer, reader.readNode(), property, path)
         }
-        if (beanCreator(rawType) != null) {
-            return readBean(reader, rawType, path)
-        }
-        if (beanBuilderFor(rawType) != null) {
-            return readBean(reader, rawType, path)
-        }
         if (objectInstantiator?.canInstantiate(rawType) == true) {
+            if (hasBeanConstruction(rawType)) {
+                return readBean(reader, rawType, path)
+            }
             val streamed = objectInstantiator.instantiate(
                 reader,
                 rawType,
@@ -228,7 +225,8 @@ internal fun DocumentMapperCore.readBean(
     type: Class<*>,
     path: String,
 ): Any {
-    val creator = beanCreator(type)
+    val metadata = beanMetadata(type)
+    val creator = metadata.creator
     if (creator != null) {
         return readBeanWithCreator(reader, type, creator, path)
     }

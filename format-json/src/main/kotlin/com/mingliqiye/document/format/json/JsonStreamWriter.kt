@@ -186,13 +186,7 @@ internal class JsonStreamWriter(
     }
 
     private fun appendString(value: String) {
-        builder.append('"')
-        if (options.needsEscape(value)) {
-            builder.append(options.escape(value))
-        } else {
-            builder.append(value)
-        }
-        builder.append('"')
+        options.appendQuoted(builder, value)
     }
 
     private fun appendNumber(raw: String) {

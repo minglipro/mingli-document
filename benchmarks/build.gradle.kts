@@ -3,7 +3,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(8)
+    jvmToolchain(17)
 }
 
 dependencies {
@@ -13,6 +13,7 @@ dependencies {
     implementation("org.openjdk.jmh:jmh-core:1.37")
     annotationProcessor("org.openjdk.jmh:jmh-generator-annprocess:1.37")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.0")
+    implementation("tools.jackson.core:jackson-databind:3.3.0")
 }
 
 tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
@@ -25,7 +26,7 @@ tasks.register<JavaExec>("jmh") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("org.openjdk.jmh.Main")
     javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(8))
+        languageVersion.set(JavaLanguageVersion.of(17))
     })
     val configuredArgs = (project.findProperty("jmhArgs") as String?)
         ?.trim()

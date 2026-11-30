@@ -1,7 +1,7 @@
 package com.mingliqiye.document.format.json
 
 import com.mingliqiye.document.format.json.exception.JsonParseException
-import com.mingliqiye.document.serialization.DocumentTokenReader
+import com.mingliqiye.document.serialization.DocumentFieldTokenReader
 import com.mingliqiye.document.serialization.DocumentTokenType
 import java.math.BigDecimal
 
@@ -29,7 +29,7 @@ internal class JsonTokenReader(
     private val duplicateKeyPolicy: DuplicateKeyPolicy = DuplicateKeyPolicy.LAST_WINS,
     private val maxDepth: Int = JsonConfig.DEFAULT_MAX_DEPTH,
     private val readFeatures: Set<JsonReadFeature> = JsonConfig.DEFAULT_READ_FEATURES,
-) : DocumentTokenReader {
+) : DocumentFieldTokenReader {
 
     /**
      * 兼容旧构造器。
@@ -44,6 +44,7 @@ internal class JsonTokenReader(
     private var rootStarted = false
     private var rootFinished = false
     private var depth = 0
+    private val fieldNames = FieldNameTable()
     private val trackDuplicateKeys = keyPolicy != DuplicateKeyPolicy.LAST_WINS
     private var containerArrays = BooleanArray(8)
     private var containerPhases = IntArray(8)
@@ -119,7 +120,7 @@ internal class JsonTokenReader(
                             return emit(DocumentTokenType.END_ARRAY)
                         }
                         containerPhases[depth - 1] = ARRAY_AFTER_VALUE
-                        return parseValueStart()
+                        return parseValueStartAfterWhitespace()
                     }
 
                     else -> {
@@ -194,6 +195,10 @@ internal class JsonTokenReader(
 
     private fun parseValueStart(): DocumentTokenType {
         skipWhitespace()
+        return parseValueStartAfterWhitespace()
+    }
+
+    private fun parseValueStartAfterWhitespace(): DocumentTokenType {
         if (!hasNext()) {
             throw error("Unexpected end of input")
         }
@@ -284,12 +289,63 @@ internal class JsonTokenReader(
      * @return FIELD_NAME Token；`FIRST_WINS` 策略下跳过重复字段时返回 `null`
      */
     private fun parseFieldName(): DocumentTokenType? {
+        val key = readFieldName() ?: return null
+        return emit(DocumentTokenType.FIELD_NAME, text = key)
+    }
+
+    override val fastFieldNames: Boolean
+        get() = !trackDuplicateKeys
+
+    override fun nextFieldName(): String? {
+        if (depth == 0 || containerArrays[depth - 1]) {
+            return null
+        }
+        skipWhitespace()
+        return when (containerPhases[depth - 1]) {
+            OBJECT_FIRST_FIELD -> {
+                if (consume('}')) {
+                    depth--
+                    containerKeySets[depth] = null
+                    null
+                } else {
+                    containerPhases[depth - 1] = OBJECT_VALUE
+                    readFieldName()
+                }
+            }
+
+            OBJECT_AFTER_VALUE -> {
+                if (consume('}')) {
+                    depth--
+                    containerKeySets[depth] = null
+                    null
+                } else {
+                    expect(',')
+                    skipWhitespace()
+                    if (peek() == '}') {
+                        if (features.allowTrailingComma) {
+                            position++
+                            depth--
+                            containerKeySets[depth] = null
+                            return null
+                        }
+                        throw error("Trailing comma in object")
+                    }
+                    containerPhases[depth - 1] = OBJECT_VALUE
+                    readFieldName()
+                }
+            }
+
+            else -> null
+        }
+    }
+
+    private fun readFieldName(): String? {
         if (!hasNext()) {
             throw error("Expected object key")
         }
         val key = when {
-            source[position] == '"' -> parseString()
-            source[position] == '\'' && features.allowSingleQuotes -> parseString()
+            source[position] == '"' -> parseQuotedFieldName()
+            source[position] == '\'' && features.allowSingleQuotes -> parseQuotedFieldName()
             features.allowUnquotedFieldNames -> parseUnquotedFieldName()
             else -> throw error("Expected object key")
         }
@@ -307,11 +363,12 @@ internal class JsonTokenReader(
                 DuplicateKeyPolicy.LAST_WINS -> Unit
             }
         }
-        return emit(DocumentTokenType.FIELD_NAME, text = key)
+        return key
     }
 
     private fun parseUnquotedFieldName(): String {
         val start = position
+        var hash = 0
         while (hasNext()) {
             val ch = source[position]
             if (ch.isWhitespace() ||
@@ -324,12 +381,50 @@ internal class JsonTokenReader(
             ) {
                 break
             }
+            hash = 31 * hash + ch.code
             position++
         }
         if (position == start) {
             throw error("Expected object key")
         }
-        return source.substring(start, position)
+        return fieldNames.canonicalize(source, start, position, hash)
+    }
+
+    /**
+     * 解析字段名并复用重复 key 的 String。
+     *
+     * 无转义时直接使用源文本区间做 hash 查找，命中则不创建新 String；
+     * 有转义时回退到 [parseString] 再复用。
+     */
+    private fun parseQuotedFieldName(): String {
+        val quote = source[position]
+        position++
+        val start = position
+        var index = position
+        var hash = 0
+        while (index < source.length) {
+            val ch = source[index]
+            when {
+                ch == quote -> {
+                    position = index + 1
+                    return fieldNames.canonicalize(source, start, index, hash)
+                }
+
+                ch == '\\' -> {
+                    position = start - 1
+                    return fieldNames.canonicalize(parseString())
+                }
+
+                ch < ' ' && !features.allowUnescapedControlChars ->
+                    throw error("Unescaped control character in string")
+
+                else -> {
+                    hash = 31 * hash + ch.code
+                    index++
+                }
+            }
+        }
+        throw error("Unterminated string")
     }
 
     /**
@@ -690,5 +785,107 @@ internal class JsonTokenReader(
             }
         }
         return JsonParseException("$message at line $line, column $column")
+    }
+}
+
+/**
+ * 字段名 symbol 表。
+ *
+ * 小表用开放寻址数组，重复字段名直接复用已有 String；
+ * 唯一字段名超过阈值后退化为 HashMap，避免无限扩容。
+ */
+private class FieldNameTable {
+
+    private var keys = arrayOfNulls<String>(64)
+    private var hashes = IntArray(64)
+    private var size = 0
+    private var overflow: HashMap<String, String>? = null
+
+    fun canonicalize(source: String, start: Int, end: Int): String {
+        var hash = 0
+        for (index in start until end) {
+            hash = 31 * hash + source[index].code
+        }
+        return canonicalize(source, start, end, hash)
+    }
+
+    fun canonicalize(source: String, start: Int, end: Int, hash: Int): String {
+        val fallback = overflow
+        if (fallback != null) {
+            val value = source.substring(start, end)
+            return fallback.getOrPut(value) { value }
+        }
+        var slot = spread(hash) and (keys.size - 1)
+        while (true) {
+            val key = keys[slot]
+            if (key == null) {
+                val value = source.substring(start, end)
+                if (size + 1 >= keys.size) {
+                    return overflow(value)
+                }
+                keys[slot] = value
+                hashes[slot] = hash
+                size++
+                return value
+            }
+            if (hashes[slot] == hash && equalsRange(key, source, start, end)) {
+                return key
+            }
+            slot = (slot + 1) and (keys.size - 1)
+        }
+    }
+
+    fun canonicalize(value: String): String {
+        val fallback = overflow
+        if (fallback != null) {
+            return fallback.getOrPut(value) { value }
+        }
+        val hash = value.hashCode()
+        var slot = spread(hash) and (keys.size - 1)
+        while (true) {
+            val key = keys[slot]
+            if (key == null) {
+                if (size + 1 >= keys.size) {
+                    return overflow(value)
+                }
+                keys[slot] = value
+                hashes[slot] = hash
+                size++
+                return value
+            }
+            if (hashes[slot] == hash && key == value) {
+                return key
+            }
+            slot = (slot + 1) and (keys.size - 1)
+        }
+    }
+
+    private fun overflow(value: String): String {
+        val map = overflow ?: HashMap<String, String>(keys.size * 2).also { target ->
+            for (index in keys.indices) {
+                keys[index]?.let { target[it] = it }
+            }
+            overflow = target
+        }
+        val existing = map[value]
+        if (existing != null) {
+            return existing
+        }
+        map[value] = value
+        return value
+    }
+
+    private fun spread(hash: Int): Int = hash xor (hash ushr 16)
+
+    private fun equalsRange(key: String, source: String, start: Int, end: Int): Boolean {
+        if (key.length != end - start) {
+            return false
+        }
+        for (index in key.indices) {
+            if (key[index] != source[start + index]) {
+                return false
+            }
+        }
+        return true
     }
 }

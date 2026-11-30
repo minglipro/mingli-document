@@ -370,7 +370,8 @@ internal fun DocumentMapperCore.deserializeBean(node: Node, type: Class<*>, path
         throw DocumentSerializationException("Expected object node at $path")
     }
     val objectNode = node.asObject()
-    val creator = beanCreator(type)
+    val metadata = beanMetadata(type)
+    val creator = metadata.creator
     if (creator != null) {
         return deserializeBeanWithCreator(objectNode, type, creator, path)
     }

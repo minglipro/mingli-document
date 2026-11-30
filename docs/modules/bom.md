@@ -39,6 +39,7 @@ BOM **不引入依赖**：导入它不会把任何 jar 加到你的 classpath，
         ├── kotlin-module
         ├── codegen
         ├── openapi
+        ├── spring-boot4
         ├── all
         ├── jdk8-all
         └── format-* × 11

@@ -51,8 +51,10 @@ allprojects {
     // 都不写自动模块名；bom 是 java-platform，没有 jar，已在上方提前返回。
     val automaticModuleName = when {
         project == rootProject || name == "benchmarks" || name == "fuzz" -> null
+
         name.startsWith("format-") ->
             "com.mingliqiye.document.format." + name.removePrefix("format-").replace('-', '.')
+
         else -> "com.mingliqiye.document." + name.replace('-', '.')
     }
 
@@ -161,7 +163,9 @@ allprojects {
             val snapshot = project.version.toString().endsWith("-SNAPSHOT")
             when {
                 repositoryName.contains("GradlePlugin", ignoreCase = true) -> false
+
                 snapshot -> repositoryName.contains("Snapshot", ignoreCase = true)
+
                 else -> repositoryName.contains("Release", ignoreCase = true) ||
                     repositoryName == "MavenCentral"
             }
@@ -287,15 +291,19 @@ allprojects {
             options.release.set(9)
             options.encoding = "UTF-8"
             options.compilerArgs.add("-proc:none")
-            options.compilerArgumentProviders.add(CommandLineArgumentProvider {
-                val patchPath = mainClassesDirs.get().files
-                    .filter { it.exists() }
-                    .joinToString(File.pathSeparator)
-                listOf(
-                    "--module-path", java9ModulePath.asPath,
-                    "--patch-module", "$moduleName=$patchPath",
-                )
-            })
+            options.compilerArgumentProviders.add(
+                CommandLineArgumentProvider {
+                    val patchPath = mainClassesDirs.get().files
+                        .filter { it.exists() }
+                        .joinToString(File.pathSeparator)
+                    listOf(
+                        "--module-path",
+                        java9ModulePath.asPath,
+                        "--patch-module",
+                        "$moduleName=$patchPath",
+                    )
+                },
+            )
         }
 
         tasks.named<Jar>("jar") {
@@ -385,7 +393,7 @@ tasks.register("generateSbom") {
                 project.name.startsWith("format-") -> project.name.removePrefix("format-")
                 else -> project.name
             }
-            val purl = "pkg:maven/${project.group}/${artifactId}@${project.version}"
+            val purl = "pkg:maven/${project.group}/$artifactId@${project.version}"
             components[purl] = Triple(project.group.toString(), artifactId, project.version.toString())
         }
         subprojects.forEach { project ->

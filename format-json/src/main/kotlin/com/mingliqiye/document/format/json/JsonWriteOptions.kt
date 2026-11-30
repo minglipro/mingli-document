@@ -71,6 +71,40 @@ internal class JsonWriteOptions(features: Set<JsonWriteFeature> = JsonConfig.DEF
     fun needsEscape(ch: Char): Boolean = ch == '"' || ch == '\\' || ch < ' ' || (escapeNonAscii && ch > '\u007F')
 
     /**
+     * 追加带引号、必要时转义的字符串。
+     *
+     * 单次扫描：无转义字符时直接追加整段，避免先扫描再复制。
+     */
+    internal fun appendQuoted(builder: StringBuilder, value: String) {
+        builder.append('"')
+        var start = 0
+        for (index in value.indices) {
+            val ch = value[index]
+            if (!needsEscape(ch)) {
+                continue
+            }
+            if (start < index) {
+                builder.append(value, start, index)
+            }
+            when (ch) {
+                '"' -> builder.append("\\\"")
+                '\\' -> builder.append("\\\\")
+                '\b' -> builder.append("\\b")
+                '\u000C' -> builder.append("\\f")
+                '\n' -> builder.append("\\n")
+                '\r' -> builder.append("\\r")
+                '\t' -> builder.append("\\t")
+                else -> appendUnicodeEscape(builder, ch.code)
+            }
+            start = index + 1
+        }
+        if (start < value.length) {
+            builder.append(value, start, value.length)
+        }
+        builder.append('"')
+    }
+
+    /**
      * 转义字符串内容（不含首尾双引号）。
      *
      * @param value 原始字符串

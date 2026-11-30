@@ -26,6 +26,7 @@ dependencies {
         api(project(":kotlin-module"))
         api(project(":codegen"))
         api(project(":openapi"))
+        api(project(":spring-boot4"))
         api("com.mingliqiye.document:mingli-document-all:$version")
         api("com.mingliqiye.document:mingli-document-jdk8-all:$version")
 

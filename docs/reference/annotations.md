@@ -27,6 +27,7 @@ implementation("com.mingliqiye.document:annotation:2.7.1")
 | `@DocumentNumberFormat` | RUNTIME | 同上 | `value`、`locale = ""` | 数字格式 |
 | `@DocumentRootName` | RUNTIME | CLASS | `value: String` | XML 根元素名 |
 | `@DocumentEnumCodec` | **SOURCE** | CLASS | `converterPackage`、`converterName`、`moduleName`（默认 `""`） | KSP 枚举代码生成 |
+| `@DocumentBeanCodec` | **SOURCE** | CLASS | `converterPackage`、`converterName`、`moduleName`（默认 `""`） | KSP Bean 纯生成 |
 
 ## 公共接口
 

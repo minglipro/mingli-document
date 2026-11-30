@@ -386,6 +386,28 @@ internal fun DocumentMapperCore.serializeReflectArray(
  * 字段级 [DocumentInclude] > 类级 [DocumentInclude] > 全局 `writeNulls`。
  * [DocumentIncludePolicy.USE_DEFAULTS] 表示回退到下一优先级。
  */
+/** 预判属性能否走标量专用写出路径。 */
+internal fun DocumentMapperCore.beanWriteKind(
+    accessor: BeanPropertyAccessor,
+    serializer: DocumentBaseSerializer<*>?,
+): BeanWriteKind {
+    if (serializer != null || mapperConfiguration.hasSubtypes) {
+        return BeanWriteKind.GENERIC
+    }
+    val rawType = rawClassOrNull(accessor.valueType) ?: return BeanWriteKind.GENERIC
+    if (hasSerializers && findSerializer(rawType) != null) {
+        return BeanWriteKind.GENERIC
+    }
+    return when (rawType) {
+        String::class.java, CharSequence::class.java -> BeanWriteKind.STRING
+        Boolean::class.javaObjectType, Boolean::class.javaPrimitiveType -> BeanWriteKind.BOOLEAN
+        Int::class.javaObjectType, Int::class.javaPrimitiveType -> BeanWriteKind.INT
+        Long::class.javaObjectType, Long::class.javaPrimitiveType -> BeanWriteKind.LONG
+        Double::class.javaObjectType, Double::class.javaPrimitiveType -> BeanWriteKind.DOUBLE
+        else -> BeanWriteKind.GENERIC
+    }
+}
+
 internal fun DocumentMapperCore.shouldWriteProperty(value: Any?, metadata: DocumentProperty, beanClass: Class<*>): Boolean = when (resolveIncludePolicy(metadata, beanClass)) {
     DocumentIncludePolicy.ALWAYS -> true
     DocumentIncludePolicy.NON_NULL -> value != null
@@ -408,11 +430,20 @@ internal fun DocumentMapperCore.resolveIncludePolicy(metadata: DocumentProperty,
 
 /** 查找类级 [DocumentInclude]（含父类链）。 */
 internal fun DocumentMapperCore.classIncludePolicy(type: Class<*>): DocumentIncludePolicy? {
+    val cached = classIncludePolicyCache[type]
+    if (cached != null) {
+        return if (cached === noConverter) null else cached as DocumentIncludePolicy
+    }
     var current: Class<*>? = type
     while (current != null && current != Any::class.java) {
-        current.getAnnotation(DocumentInclude::class.java)?.let { return it.value }
+        val annotation = current.getAnnotation(DocumentInclude::class.java)
+        if (annotation != null) {
+            classIncludePolicyCache[type] = annotation.value
+            return annotation.value
+        }
         current = current.superclass
     }
+    classIncludePolicyCache[type] = noConverter
     return null
 }
 
@@ -438,8 +469,9 @@ internal fun DocumentMapperCore.serializeBean(
     references?.register(bean, pointer)
     return withCycleCheck(bean, seen) {
         val fields = LinkedHashMap<String, Node>()
-        val creator = beanCreator(bean.javaClass)
-        for (accessor in beanMetadata(bean.javaClass).readableProperties) {
+        val metadata = beanMetadata(bean.javaClass)
+        val creator = metadata.creator
+        for (accessor in metadata.readableProperties) {
             val metadata = accessor.metadata
             val value = accessor.read(bean)
             if (!shouldWriteProperty(value, metadata, bean.javaClass)) {

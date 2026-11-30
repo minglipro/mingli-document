@@ -56,17 +56,14 @@ internal fun DocumentMapperCore.readTokenValue(
         if (hasDeserializers && findDeserializer(rawType) != null) {
             return deserializeValue(TokenTreeReader.readNode(reader), type, path.toString(), property)
         }
-        if (beanCreator(rawType) != null) {
-            return readTokenBean(reader, rawType, path)
-        }
-        if (beanBuilderFor(rawType) != null) {
-            return readTokenBean(reader, rawType, path)
-        }
         val instantiator = objectInstantiator
         if (token == DocumentTokenType.START_OBJECT &&
             instantiator != null &&
             instantiator.canInstantiate(rawType)
         ) {
+            if (hasBeanConstruction(rawType)) {
+                return readTokenBean(reader, rawType, path)
+            }
             val streamed = instantiator.instantiate(
                 reader,
                 rawType,
@@ -241,7 +238,8 @@ internal fun DocumentMapperCore.readTokenBean(reader: DocumentTokenReader, type:
     if (reader.currentToken != DocumentTokenType.START_OBJECT) {
         throw DocumentSerializationException("Expected object at $path but was ${reader.currentToken}")
     }
-    val creator = beanCreator(type)
+    val metadata = beanMetadata(type)
+    val creator = metadata.creator
     if (creator != null) {
         return readTokenBeanWithCreator(reader, type, creator, path)
     }
@@ -265,7 +263,12 @@ internal fun DocumentMapperCore.readTokenBeanFields(
     type: Class<*>,
     path: DecodePath,
 ) {
+    if (reader is DocumentFieldTokenReader && reader.fastFieldNames) {
+        readTokenBeanFieldsFast(reader, instance, type, path)
+        return
+    }
     val metadata = beanMetadata(type)
+    val plans = tokenPlans(type, metadata)
     val trackSeen = mapperConfiguration.missingFieldPolicy != MissingFieldPolicy.KEEP_DEFAULT
     val seen: MutableSet<String>? = if (trackSeen) HashSet() else null
     while (true) {
@@ -281,7 +284,8 @@ internal fun DocumentMapperCore.readTokenBeanFields(
                     seen?.add(fieldName)
                     val mark = path.mark()
                     path.field(fieldName)
-                    val value = readTokenValue(reader, accessor.valueType, accessor.metadata, path)
+                    val value = plans[accessor]?.let { readTokenSimple(it, reader, path) }
+                        ?: readTokenValue(reader, accessor.valueType, accessor.metadata, path)
                     path.truncate(mark)
                     accessor.write(instance, value)
                 } else {
@@ -295,6 +299,42 @@ internal fun DocumentMapperCore.readTokenBeanFields(
             }
 
             else -> throw DocumentSerializationException("Expected field name or end of object at $path")
+        }
+    }
+    if (trackSeen) {
+        applyMissingFields(instance, metadata, seen ?: emptySet(), path.toString())
+    }
+}
+
+private fun DocumentMapperCore.readTokenBeanFieldsFast(
+    reader: DocumentFieldTokenReader,
+    instance: Any,
+    type: Class<*>,
+    path: DecodePath,
+) {
+    val metadata = beanMetadata(type)
+    val plans = tokenPlans(type, metadata)
+    val trackSeen = mapperConfiguration.missingFieldPolicy != MissingFieldPolicy.KEEP_DEFAULT
+    val seen: MutableSet<String>? = if (trackSeen) HashSet() else null
+    while (true) {
+        val fieldName = reader.nextFieldName() ?: break
+        reader.nextToken() ?: throw DocumentSerializationException("Unexpected end of object at $path")
+        val accessor = metadata.property(fieldName)
+        if (accessor != null && accessor.canWrite) {
+            seen?.add(fieldName)
+            val mark = path.mark()
+            path.field(fieldName)
+            val value = plans[accessor]?.let { readTokenSimple(it, reader, path) }
+                ?: readTokenValue(reader, accessor.valueType, accessor.metadata, path)
+            path.truncate(mark)
+            accessor.write(instance, value)
+        } else {
+            if (mapperConfiguration.failOnUnknownFields && fieldName !in metadata.knownFields) {
+                throw DocumentSerializationException(
+                    "Unknown field '$fieldName' for ${type.name} at $path",
+                )
+            }
+            TokenTreeReader.skipValue(reader)
         }
     }
     if (trackSeen) {
@@ -446,6 +486,91 @@ internal fun DocumentMapperCore.readTokenArray(
                 path.truncate(mark)
             }
         }
+    }
+}
+
+internal fun DocumentMapperCore.tokenPlans(
+    type: Class<*>,
+    metadata: BeanMetadata,
+): Map<BeanPropertyAccessor, BeanTokenPropertyPlan> = tokenPropertyPlanCache.computeIfAbsent(type) {
+    val plans = HashMap<BeanPropertyAccessor, BeanTokenPropertyPlan>()
+    for (accessor in metadata.properties) {
+        if (!accessor.canWrite) {
+            continue
+        }
+        val rawType = rawClassOrNull(accessor.valueType) ?: continue
+        val plan = tokenPropertyPlan(accessor, rawType) ?: continue
+        plans[accessor] = plan
+    }
+    plans
+}
+
+private fun DocumentMapperCore.tokenPropertyPlan(
+    accessor: BeanPropertyAccessor,
+    rawType: Class<*>,
+): BeanTokenPropertyPlan? {
+    if (propertyDeserializer(accessor.metadata) != null) {
+        return null
+    }
+    if (mapperConfiguration.hasSubtypes) {
+        return null
+    }
+    if (hasDeserializers && findDeserializer(rawType) != null) {
+        return null
+    }
+    if (objectInstantiator?.canInstantiate(rawType) == true) {
+        return null
+    }
+    val kind = when (rawType) {
+        String::class.java, CharSequence::class.java -> TokenValueKind.STRING
+        Boolean::class.javaObjectType, Boolean::class.javaPrimitiveType -> TokenValueKind.BOOLEAN
+        Byte::class.javaObjectType, Byte::class.javaPrimitiveType,
+        Short::class.javaObjectType, Short::class.javaPrimitiveType,
+        Int::class.javaObjectType, Int::class.javaPrimitiveType,
+        Long::class.javaObjectType, Long::class.javaPrimitiveType,
+        Float::class.javaObjectType, Float::class.javaPrimitiveType,
+        Double::class.javaObjectType, Double::class.javaPrimitiveType,
+        BigDecimal::class.java, BigInteger::class.java,
+        -> TokenValueKind.NUMBER
+
+        ByteArray::class.java -> TokenValueKind.BINARY
+        else -> when {
+            rawType.isEnum -> TokenValueKind.ENUM
+            Collection::class.java.isAssignableFrom(rawType) -> TokenValueKind.COLLECTION
+            Map::class.java.isAssignableFrom(rawType) -> return null
+            rawType.isArray -> return null
+            !rawType.isInterface && !java.lang.reflect.Modifier.isAbstract(rawType.modifiers) -> TokenValueKind.BEAN
+            else -> return null
+        }
+    }
+    val elementType = if (kind == TokenValueKind.COLLECTION) {
+        (accessor.valueType as? ParameterizedType)?.actualTypeArguments?.getOrNull(0) ?: Any::class.java
+    } else {
+        null
+    }
+    return BeanTokenPropertyPlan(accessor, rawType, kind, elementType)
+}
+
+private fun DocumentMapperCore.readTokenSimple(
+    plan: BeanTokenPropertyPlan,
+    reader: DocumentTokenReader,
+    path: DecodePath,
+): Any? {
+    if (reader.currentToken == DocumentTokenType.NULL) {
+        return if (plan.rawType.isPrimitive) {
+            nullPrimitiveValue(plan.rawType, path.toString())
+        } else {
+            null
+        }
+    }
+    return when (plan.kind) {
+        TokenValueKind.STRING -> readTokenString(reader, path)
+        TokenValueKind.BOOLEAN -> readTokenBoolean(reader, path)
+        TokenValueKind.NUMBER -> readTokenNumber(reader, plan.rawType, path)
+        TokenValueKind.BINARY -> readTokenBinary(reader, path)
+        TokenValueKind.ENUM -> readTokenDocumentEnum(plan.rawType, reader, path)
+        TokenValueKind.COLLECTION -> readTokenCollection(reader, plan.elementType ?: Any::class.java, plan.rawType, path)
+        TokenValueKind.BEAN -> readTokenBean(reader, plan.rawType, path)
     }
 }
 

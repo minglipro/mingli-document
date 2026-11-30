@@ -120,7 +120,7 @@ Maven：
 
 ### JPMS 模块与 module-info
 
-全部 29 个可发布模块的主 jar 都是 **Multi-Release JAR**：JDK 9+ 使用 jar 内显式的
+全部 30 个可发布模块的主 jar 都是 **Multi-Release JAR**：JDK 9+ 使用 jar 内显式的
 `META-INF/versions/9/module-info.class`（`jar --describe-module --release 9` 不再显示
 `automatic`），JDK 8 仍按 classpath 使用原有 JDK 8 字节码，行为不变：
 
@@ -131,6 +131,7 @@ Maven：
 | `jpa-hibernate` | `com.mingliqiye.document.jpa.hibernate` | ✅ 显式 `module-info`（Multi-Release） |
 | `kotlin-module` / `openapi` / `codegen` / `codegen-test` | `com.mingliqiye.document.kotlin.module` / `.openapi` / `.codegen` / `.codegen.test` | ✅ 显式 `module-info`（Multi-Release，本批新增） |
 | `record-support` | `com.mingliqiye.document.record.support` | ✅ 显式 `module-info`（Multi-Release，本批新增；JDK 17 字节码，`provides JavaRecordSupport`） |
+| `spring-boot4` | `com.mingliqiye.document.spring.boot4` | ✅ 显式 `module-info`（JDK 17 字节码；自动配置） |
 | `all` / `jdk8-all` | `com.mingliqiye.document.all` / `.jdk8.all` | ✅ 显式 `module-info`（Multi-Release；聚合模块） |
 
 `serialization` 依赖的 `alias-for` 自 1.0.4 起提供合法模块名
@@ -520,7 +521,7 @@ JMH 基准位于 `benchmarks` 模块：
 gradle :benchmarks:jmh
 ```
 
-当前 JSON/CBOR 的一组结果见 [benchmarks/README.md](benchmarks/README.md)。
+当前 JSON/CBOR 的一组结果见 [benchmarks/README.md](benchmarks/README.md)。基准模块使用 JDK 17，对照 Jackson 2.23.0 与 Jackson 3.3.0。
 
 ## 项目结构
 
@@ -535,6 +536,7 @@ gradle :benchmarks:jmh
 | `record-support` | Java record 支持（JDK 17+，`JavaRecordSupport` SPI 实现） |
 | `codegen` | KSP 编译期代码生成（不参与常规依赖） |
 | `openapi` | OpenAPI 3.0 文档生成 |
+| `spring-boot4` | Spring Boot 4 JSON/XML `HttpMessageConverter` 适配（JDK 17+） |
 | `schema` | 格式无关 Schema |
 | `schema-registry` | Schema Registry 适配 |
 | `validation` | Jakarta Bean Validation 集成 |
@@ -565,6 +567,7 @@ gradle :benchmarks:jmh
 [record-support](record-support/README.md) ·
 [codegen](codegen/README.md) ·
 [openapi](openapi/README.md) ·
+[spring-boot4](spring-boot4/README.md) ·
 [json](format-json/README.md) ·
 [yaml](format-yaml/README.md) ·
 [xml](format-xml/README.md) ·
@@ -623,7 +626,7 @@ gradle publish
 
 - 目标字节码：JDK 8（`record-support` 为 JDK 17）
 - Java record：需要 JDK 17+ 运行时 + `record-support` 模块；未引入时按普通 Bean 处理
-- JPMS：全部 29 个可发布模块提供 Multi-Release 显式 `module-info`（JDK 9+），没有本库的
+- JPMS：全部 30 个可发布模块提供 Multi-Release 显式 `module-info`（JDK 9+），没有本库的
   自动模块；主 classes 仍是 JDK 8 字节码（`record-support` 为 JDK 17 字节码，仅 JDK 17+），
   JDK 8 按 classpath 使用；`record-support` / `codegen` 通过 `provides` 声明服务；`format-json` 依赖链已支持
   `jlink`（`:format-json:jlinkImage`），其余模块仍受第三方自动模块限制；

@@ -39,24 +39,29 @@ public class JsonMapperBenchmark {
     private JsonMapper ourMapper;
     private JsonMapper kotlinMapper;
     private ObjectMapper jacksonMapper;
+    private tools.jackson.databind.ObjectMapper jackson3Mapper;
     private List<BenchUser> users;
     private List<KotlinUser> kotlinUsers;
     private String json;
     private String kotlinJson;
     private DocumentTypeReference<List<BenchUser>> typeReference;
     private TypeReference<List<BenchUser>> jacksonType;
+    private tools.jackson.core.type.TypeReference<List<BenchUser>> jackson3Type;
 
     @Setup(Level.Trial)
     public void setup() {
         ourMapper = new JsonMapper();
         kotlinMapper = JsonMapper.builder().addModule(KotlinModuleKt.kotlinModule()).build();
         jacksonMapper = new ObjectMapper();
+        jackson3Mapper = new tools.jackson.databind.json.JsonMapper();
         users = createUsers(1000);
         kotlinUsers = createKotlinUsers(1000);
         json = ourMapper.format(users);
         kotlinJson = kotlinMapper.format(kotlinUsers);
         typeReference = DocumentTypeReference.listType(BenchUser.class);
         jacksonType = new TypeReference<List<BenchUser>>() {
+        };
+        jackson3Type = new tools.jackson.core.type.TypeReference<List<BenchUser>>() {
         };
     }
 
@@ -66,8 +71,13 @@ public class JsonMapperBenchmark {
     }
 
     @Benchmark
-    public Object jacksonParseTree() throws Exception {
+    public Object jackson2ParseTree() throws Exception {
         return jacksonMapper.readTree(json);
+    }
+
+    @Benchmark
+    public Object jackson3ParseTree() throws Exception {
+        return jackson3Mapper.readTree(json);
     }
 
     @Benchmark
@@ -76,8 +86,13 @@ public class JsonMapperBenchmark {
     }
 
     @Benchmark
-    public Object jacksonParseData() throws Exception {
+    public Object jackson2ParseData() throws Exception {
         return jacksonMapper.readValue(json, jacksonType);
+    }
+
+    @Benchmark
+    public Object jackson3ParseData() throws Exception {
+        return jackson3Mapper.readValue(json, jackson3Type);
     }
 
     @Benchmark
@@ -91,8 +106,13 @@ public class JsonMapperBenchmark {
     }
 
     @Benchmark
-    public Object jacksonFormat() throws Exception {
+    public Object jackson2Format() throws Exception {
         return jacksonMapper.writeValueAsString(users);
+    }
+
+    @Benchmark
+    public Object jackson3Format() throws Exception {
+        return jackson3Mapper.writeValueAsString(users);
     }
 
     private static List<KotlinUser> createKotlinUsers(int size) {

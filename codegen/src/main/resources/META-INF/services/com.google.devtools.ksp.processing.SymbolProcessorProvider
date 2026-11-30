@@ -1,1 +1,2 @@
 com.mingliqiye.document.codegen.DocumentEnumCodecProcessorProvider
+com.mingliqiye.document.codegen.DocumentBeanCodecProcessorProvider

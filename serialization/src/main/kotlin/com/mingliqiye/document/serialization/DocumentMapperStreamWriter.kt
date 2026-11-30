@@ -1,5 +1,6 @@
 package com.mingliqiye.document.serialization
 
+import com.mingliqiye.document.annotation.DocumentIncludePolicy
 import com.mingliqiye.document.contract.DocumentEnum
 import com.mingliqiye.document.core.BinaryNode
 import com.mingliqiye.document.core.Node
@@ -35,12 +36,14 @@ internal fun DocumentMapperCore.writeValue(
     writer: DocumentValueWriter,
     declaredType: Type? = property?.type,
     polymorphic: Boolean = true,
+    precomputedSerializer: DocumentBaseSerializer<*>? = null,
 ) {
     if (depth > MAX_SERIALIZATION_DEPTH) {
         throw DocumentSerializationException("Maximum serialization depth exceeded")
     }
     if (value != null && value !is Node) {
-        propertySerializer(property)?.let { serializer ->
+        val propertySerializer = precomputedSerializer ?: propertySerializer(property)
+        propertySerializer?.let { serializer ->
             writer.writeNode(serializeWithSerializer(serializer, value, property, path.toString()))
             return
         }
@@ -174,27 +177,55 @@ internal fun DocumentMapperCore.writeBean(
 ) {
     withCycleCheck(bean, seen) {
         writer.startObject()
-        val creator = beanCreator(bean.javaClass)
-        for (accessor in beanMetadata(bean.javaClass).readableProperties) {
-            val metadata = accessor.metadata
-            val value = accessor.read(bean)
-            if (!shouldWriteProperty(value, metadata, bean.javaClass)) {
+        val metadata = beanMetadata(bean.javaClass)
+        for (plan in metadata.writerPlans) {
+            val value = plan.accessor.read(bean)
+            if (!shouldWrite(plan, value)) {
                 continue
             }
-            writer.fieldName(serializedDocumentName(creator, metadata))
+            writer.fieldName(plan.documentName)
+            val property = plan.metadata
+            if (plan.writeKind != BeanWriteKind.GENERIC) {
+                writeScalarValue(plan.writeKind, value, writer)
+                continue
+            }
             val mark = path.mark()
-            path.field(metadata.name)
+            path.field(property.name)
             writeValue(
                 value,
                 seen,
                 depth + 1,
-                metadata,
+                property,
                 path,
                 writer,
-                metadata.type,
+                property.type,
+                precomputedSerializer = plan.serializer,
             )
             path.truncate(mark)
         }
         writer.endObject()
     }
+}
+
+private fun writeScalarValue(kind: BeanWriteKind, value: Any?, writer: DocumentValueWriter) {
+    if (value == null) {
+        writer.writeNull()
+        return
+    }
+    when (kind) {
+        BeanWriteKind.STRING -> writer.writeString(value.toString())
+        BeanWriteKind.BOOLEAN -> writer.writeBoolean(value as Boolean)
+        BeanWriteKind.INT -> writer.writeInt((value as Number).toInt())
+        BeanWriteKind.LONG -> writer.writeLong((value as Number).toLong())
+        BeanWriteKind.DOUBLE -> writer.writeDouble((value as Number).toDouble())
+        BeanWriteKind.GENERIC -> error("not a scalar plan")
+    }
+}
+
+private fun DocumentMapperCore.shouldWrite(plan: BeanWriterPlan, value: Any?): Boolean = when (plan.includePolicy) {
+    DocumentIncludePolicy.ALWAYS -> true
+    DocumentIncludePolicy.NON_NULL -> value != null
+    DocumentIncludePolicy.NON_EMPTY -> !isEmptyPropertyValue(value)
+    null, DocumentIncludePolicy.USE_DEFAULTS -> mapperConfiguration.writeNulls || value != null
+    else -> mapperConfiguration.writeNulls || value != null
 }

@@ -31,6 +31,10 @@ internal class DefaultDocumentProperty(
     private val namingStrategy: PropertyNamingStrategy = PropertyNamingStrategy.AS_IS,
 ) : DocumentProperty {
 
+    private val annotationCache = java.util.concurrent.ConcurrentHashMap<Class<*>, Any>()
+
+    private val noAnnotation = Any()
+
     override val annotations: List<Annotation> =
         (elements.flatMap { it.annotations.toList() } + additionalAnnotations).distinct()
 
@@ -45,8 +49,16 @@ internal class DefaultDocumentProperty(
         return namingStrategy.translate(name)
     }
 
-    override fun <A : Annotation> getAnnotation(annotationClass: Class<A>): A? = additionalAnnotations.firstOrNull { annotationClass.isInstance(it) }?.let(annotationClass::cast)
-        ?: elements.firstNotNullOfOrNull { AnnotationGetter.getAnnotation(it, annotationClass) }
+    override fun <A : Annotation> getAnnotation(annotationClass: Class<A>): A? {
+        val cached = annotationCache[annotationClass]
+        if (cached != null) {
+            return if (cached === noAnnotation) null else annotationClass.cast(cached)
+        }
+        val resolved = additionalAnnotations.firstOrNull { annotationClass.isInstance(it) }?.let(annotationClass::cast)
+            ?: elements.firstNotNullOfOrNull { AnnotationGetter.getAnnotation(it, annotationClass) }
+        annotationCache[annotationClass] = resolved ?: noAnnotation
+        return resolved
+    }
 
     override fun hasAnnotation(annotationClass: Class<out Annotation>): Boolean = getAnnotation(annotationClass) != null
 

@@ -119,6 +119,7 @@ export default defineUserConfig({
           children: [
             '/modules/codegen.md',
             '/modules/openapi.md',
+            '/modules/spring-boot4.md',
             '/modules/all.md',
             '/modules/jdk8-all.md',
             '/modules/bom.md',

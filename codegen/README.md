@@ -67,6 +67,65 @@ val mapper = JsonMapper.builder()
 未指定时模块固定生成在默认包 `com.mingliqiye.document.generated`，并注册**全部**转换器
 （包括自定义包名的转换器，模块内使用全限定名引用）。
 
+## Bean 纯代码生成（@DocumentBeanCodec）
+
+## Bean 纯代码生成（@DocumentBeanCodec）
+
+`@DocumentBeanCodec` 为 Kotlin Bean 生成直接读写 `Node` 的
+`DocumentBaseConverter`，生成代码不会调用通用 mapper。
+
+```kotlin
+@DocumentBeanCodec
+data class User(
+    val id: Long,
+    @DocumentName("user_name") val name: String,
+    val tags: List<String>,
+)
+```
+
+生成：
+
+- `com.mingliqiye.document.generated.UserDocumentConverter`
+- `com.mingliqiye.document.generated.GeneratedBeanDocumentModule`
+
+使用：
+
+```kotlin
+val mapper = JsonMapper.builder()
+    .addModule(GeneratedBeanDocumentModule())
+    .build()
+```
+
+支持：
+
+```text
+标量 / 可空
+嵌套 Bean
+List / Set / Map<String, T>
+枚举
+嵌套泛型 Bean（类型参数替换）
+@DocumentName / @DocumentNaming / @DocumentInclude
+字段级自定义 converter
+sealed 多态（@DocumentTypeInfo / @DocumentTypeName）
+自引用 Bean 的循环引用检测
+```
+
+Map 支持 String / 整数 / 布尔 / 枚举 key；相互递归 Bean 通过 `this.serialize` /
+`this.deserialize` 回指并配合循环检测。
+
+当前限制：
+
+```text
+根 @DocumentBeanCodec 类自身带泛型参数
+sealed 子类必须声明在 sealed 类内部（处理器只扫描嵌套声明）
+```
+
+根泛型 Bean 的限制来自 `DocumentBaseConverter<T>` 的 `getType(): DocumentTypeReference<T>`：
+生成器需要在编译期构造 `Envelope<T>` 的运行时 Type，而当前转换器注册 API 没有提供
+泛型实例化入口；普通 Bean 中的嵌套泛型已支持。
+
+生成器遇到不支持的类型会在 KSP 阶段报错，不会静默回退通用 mapper。
+
 ## 限制
 
 - 只支持 public 的 Kotlin 顶层或嵌套枚举；private/internal/protected 枚举会在 KSP

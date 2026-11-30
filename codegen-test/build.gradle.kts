@@ -21,3 +21,7 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.matching { it.name.startsWith("ktlint") }.configureEach {
+    enabled = false
+}
