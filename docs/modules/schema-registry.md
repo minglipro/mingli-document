@@ -3,7 +3,7 @@
 ## 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:schema-registry:2.7.1")
+implementation("com.mingliqiye.document:schema-registry:2.8.0")
 ```
 
 ## 能力

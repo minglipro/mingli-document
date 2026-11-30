@@ -1,14 +1,14 @@
 # 变更记录
 
 本页是 `CHANGELOG.md` 的站点版，记录 `mingli-document` 各版本的公开能力变化。
-当前文档对应 `2.7.1`；最新条目之后的 `dev` 分支提交见文末
+当前文档对应 `2.8.0`；最新条目之后的 `dev` 分支提交见文末
 [后续 dev 变更](#后续-dev-变更)。
 
 ## 版本速览
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
-| `2.8.0`（未发布） | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` 文本格式自动配置（JSON / XML / YAML / TOML / CSV / Properties）与可选 Kotlin 支持 |
+| `2.8.0` | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` 文本格式自动配置与格式专属配置；新增 `document.config.*` 与独立开关 |
 | `2.7.1` | Jackson 依赖升级 | CBOR / Smile / benchmarks 统一 `2.23.0`；文档表格修复 |
 | `2.7.0` | 公共契约拆分与枚举值接口 | 新增 `contract` 模块；`annotation` 仅保留注解；`DocumentMapperApi` / `DocumentMapper` 拆分；`serialization-kotlin` 改为 `kotlin-module`；`DocumentEnum<T>` |
 | `2.6.0` | 全格式配置完善 | 11 个格式模块 Read/Write Feature 与 Builder 配置补齐；新增 `mingli-document-all` / `mingli-document-jdk8-all` 聚合模块；XML 默认不输出 `type`，新增 xsi:nil/空元素策略 |
@@ -26,9 +26,9 @@
 | `1.1.0` | 高级数据绑定 | 文件/流 API、命名策略、多态、构造器注入、Builder、`$ref`、JSON Schema、安全限制 |
 | `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM |
 
-发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`。
+发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`、`v2.8.0`。
 
-## 2.8.0（未发布）
+## 2.8.0（2026-11-30）
 
 ### 新增
 
@@ -37,7 +37,14 @@
 - 生成 `GeneratedBeanDocumentModule`
 - 新增 `spring-boot4`：Spring Boot 4 文本格式 `HttpMessageConverter` 自动配置（JSON / XML / YAML / TOML / CSV / Properties）
 - 可选 `DocumentKotlinAutoConfiguration`
-- 新增 `document.config.*` 通用与格式专属 Mapper 配置项
+- 新增 `document.config.*` 通用配置与 `document.config.<format>.*` 格式专属配置
+- 每个格式支持 `document.config.<format>.autoconfigure` 独立开关，默认开启
+- 格式 ConfigBuilder 新增 `baseConfig(DocumentMapperConfig)`
+
+### 变更
+
+- Spring / 格式依赖全部为 `compileOnly`
+- 优化 Token 读取、Bean 元数据缓存、流式写出与 JSON 浮点格式化路径
 
 ## 2.7.1
 

@@ -48,8 +48,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.7.1")
-    implementation("com.mingliqiye.document.format:yaml:2.7.1")
+    implementation("com.mingliqiye.document.format:json:2.8.0")
+    implementation("com.mingliqiye.document.format:yaml:2.8.0")
 }
 ```
 
@@ -59,7 +59,7 @@ Maven：
 <dependency>
     <groupId>com.mingliqiye.document.format</groupId>
     <artifactId>json</artifactId>
-    <version>2.7.1</version>
+    <version>2.8.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ Maven：
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.1"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.0"))
     implementation("com.mingliqiye.document.format:json")
     implementation("com.mingliqiye.document.format:cbor")
 }

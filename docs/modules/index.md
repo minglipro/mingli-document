@@ -25,7 +25,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 当前版本 | `2.7.1`（根 `gradle.properties` 的 `projectVersion`）；`record-support` / `spring-boot4` 为 JDK 17 可选模块 |
+| 当前版本 | `2.8.0`（根 `gradle.properties` 的 `projectVersion`）；`record-support` / `spring-boot4` 为 JDK 17 可选模块 |
 | 目标字节码 | JDK 8（`jvmVersion=8`）；`record-support` 为 JDK 17 |
 | 构建 Kotlin | 2.0.0（根 `build.gradle.kts`） |
 | KSP | `2.0.0-1.0.21`（仅 `codegen` 与使用方需要） |
@@ -165,8 +165,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.mingliqiye.document.format:json:2.7.1")
-    implementation("com.mingliqiye.document:kotlin-module:2.7.1")
+    implementation("com.mingliqiye.document.format:json:2.8.0")
+    implementation("com.mingliqiye.document:kotlin-module:2.8.0")
 }
 ```
 
@@ -174,7 +174,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.7.1"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.0"))
 
     implementation("com.mingliqiye.document:core")
     implementation("com.mingliqiye.document:serialization")

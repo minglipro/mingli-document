@@ -105,7 +105,7 @@ USE_DEFAULTS  回退到下一优先级，最终使用全局 writeNulls
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:annotation:2.7.1")
+implementation("com.mingliqiye.document:annotation:2.8.0")
 ```
 
 ## 示例

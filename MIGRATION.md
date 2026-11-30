@@ -1,4 +1,17 @@
-# 从 1.x 迁移到 2.7.1
+# 从 1.x 迁移到 2.8.0
+
+## 2.8.0
+
+2.8.0 变更：
+
+```text
+新增 @DocumentBeanCodec 与 KSP 纯代码生成
+新增 spring-boot4 模块（JDK 17）
+新增 document.config.* 与 document.config.<format>.* Spring 配置
+格式 ConfigBuilder 新增 baseConfig(DocumentMapperConfig)
+Spring / 格式依赖以 compileOnly 发布
+没有移除既有公开 API
+```
 
 ## 2.7.1
 

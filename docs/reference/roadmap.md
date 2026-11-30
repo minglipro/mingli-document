@@ -151,6 +151,14 @@
 
 ## 历史交付状态
 
+### 2.8.0
+
+- `@DocumentBeanCodec`、`spring-boot4`、文本格式自动配置
+- `document.config.*` 与 `document.config.<format>.*`
+- 全量构建 1943 tests 通过
+- dev / v2.8.0 / 私服 / 文档站点发布
+
+
 ### 1.1.0
 
 已验证：
@@ -287,7 +295,13 @@
 > 仓库根的 `TODO.md` 记录了更细粒度的待办项，本表只列路线图级目标。
 
 
-## 当前状态（2.7.1）
+## 当前状态（2.8.0）
+
+- `@DocumentBeanCodec` KSP 纯代码生成
+- `spring-boot4` 模块与全部文本格式自动配置
+- `document.config.*` / 格式专属配置 / 独立开关
+- 全量构建 1943 tests 通过
+- master / v2.8.0 发布
 
 - Jackson 2.23.0 依赖升级
 - core-concepts 表格修复

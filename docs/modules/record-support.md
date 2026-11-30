@@ -17,7 +17,7 @@ record 映射。
 ## 坐标与依赖
 
 ```kotlin
-implementation("com.mingliqiye.document:record-support:2.7.1") // JDK 17+
+implementation("com.mingliqiye.document:record-support:2.8.0") // JDK 17+
 ```
 
 - group：`com.mingliqiye.document`；artifactId：`record-support`；

@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.8.0（未发布）
+## 2.8.0（2026-11-30）
 
 ### 新增
 
@@ -10,9 +10,21 @@
 - 新增 `spring-boot4` 模块：Spring Boot 4 / Spring Framework 7 文本格式 `HttpMessageConverter`
 - 自动配置 JSON / XML / YAML / TOML / CSV / Properties Mapper 与 `WebMvcConfigurer`
 - 新增 `document.config.*` 通用 Mapper 配置项与 `document.config.<format>.*` 格式专属配置项
+- 每个格式支持 `document.config.<format>.autoconfigure` 独立开关，默认开启
 - 支持 `DocumentBuilder` 扩展点
 - 可选 `DocumentKotlinAutoConfiguration`：classpath 存在 `kotlin-module` 时自动注册 Kotlin 类型支持
-- Spring / 格式依赖均为 `compileOnly`，由业务项目提供
+- 格式模块 ConfigBuilder 新增 `baseConfig(DocumentMapperConfig)`，支持通用配置与格式专属配置合并
+
+### 变更
+
+- Spring / 格式依赖全部为 `compileOnly`，由业务项目按需提供
+- 优化 Token 读取、Bean 元数据缓存、流式写出与 JSON 浮点格式化路径
+- `codegen-test` 增加 KSP 生成转换器的完整集成测试
+
+### 文档
+
+- 新增 Spring Boot 4 适配文档与格式专属配置文档
+- 更新版本坐标到 `2.8.0`，补充 JPMS、安装、格式与模块文档
 
 ## 2.7.1
 
@@ -352,3 +364,4 @@
 - JSON / YAML / XML / Properties / TOML / CSV / Ion / CBOR / Smile / Avro / Protobuf
 - Maven BOM
 - GPG 签名发布
+

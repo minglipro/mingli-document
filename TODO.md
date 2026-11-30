@@ -1,6 +1,6 @@
 # TODO
 
-当前分支：`dev`，版本 `2.7.1`。
+当前分支：`dev`，版本 `2.8.0`。
 
 ## 已完成（2.4.0）
 
@@ -15,6 +15,15 @@
 - @DocumentNaming / @DocumentInclude
 - 对象映射便捷 API
 - reified 扩展迁移到 kotlin-module
+
+## 已完成（2.8.0）
+
+- `@DocumentBeanCodec` KSP 纯代码生成（纯 Node serializer/deserializer）
+- `spring-boot4` 模块：Spring Boot 4 文本格式自动配置
+- `document.config.*` 与格式专属配置
+- 每格式 `document.config.<format>.autoconfigure` 独立开关
+- 格式 ConfigBuilder `baseConfig(DocumentMapperConfig)`
+- 全量构建 1943 tests 通过
 
 ## 已完成（2.7.1）
 

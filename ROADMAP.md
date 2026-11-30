@@ -132,7 +132,7 @@
 | 第八批 | 2.6.0 | 11 个格式配置完善、all / jdk8-all 聚合模块、XML 协议调整 | 完成 |
 | 第九批 | 2.7.0 | contract 模块、Mapper API/实现拆分、kotlin-module 改名、DocumentEnum | 完成 |
 | 第十批 | 2.7.1 | Jackson 2.23.0 依赖升级、文档修复 | 完成 |
-| 后续 | 2.8.0 | 第三方依赖显式模块化、扩大 jlink 范围、更多格式对齐 | 规划中 |
+| 第十一批 | 2.8.0 | Bean 纯代码生成、Spring Boot 4 适配、文本格式自动配置与格式专属配置 | 完成 |
 
 ---
 
@@ -309,6 +309,17 @@
 - 全量构建 1566 tests 通过
 - Gitea CI / Maven Central：已放弃
 - 私服 / GitHub Release 已发布
+
+## 2.8.0 交付状态
+
+- 新增 `@DocumentBeanCodec` KSP 纯代码生成
+- 新增 `spring-boot4` 模块（JDK 17）
+- JSON / XML / YAML / TOML / CSV / Properties 自动配置
+- `document.config.*` 与 `document.config.<format>.*` 配置
+- 每格式独立 `autoconfigure` 开关
+- 格式 ConfigBuilder `baseConfig(DocumentMapperConfig)`
+- 全量构建 1943 tests 通过
+- dev / v2.8.0 / 私服 / 文档站点发布
 
 ## 2.7.1 交付状态
 

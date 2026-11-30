@@ -16,22 +16,22 @@ Properties
 
 ## 坐标
 
-测试版本：
+发布版本：
 
 ```kotlin
-implementation("com.mingliqiye.document:spring-boot4:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document:spring-boot4:2.8.0")
 implementation("org.springframework.boot:spring-boot-starter-web:4.2.0")
 ```
 
 格式模块按需引入：
 
 ```kotlin
-implementation("com.mingliqiye.document.format:json:2.8.0-SNAPSHOT")
-implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
-implementation("com.mingliqiye.document.format:yaml:2.8.0-SNAPSHOT")
-implementation("com.mingliqiye.document.format:toml:2.8.0-SNAPSHOT")
-implementation("com.mingliqiye.document.format:csv:2.8.0-SNAPSHOT")
-implementation("com.mingliqiye.document.format:properties:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document.format:json:2.8.0")
+implementation("com.mingliqiye.document.format:xml:2.8.0")
+implementation("com.mingliqiye.document.format:yaml:2.8.0")
+implementation("com.mingliqiye.document.format:toml:2.8.0")
+implementation("com.mingliqiye.document.format:csv:2.8.0")
+implementation("com.mingliqiye.document.format:properties:2.8.0")
 ```
 
 全部格式依赖都是 `compileOnly`，不会由适配模块传递。
@@ -227,7 +227,7 @@ class DocumentMapperConfiguration {
 添加：
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.8.0-SNAPSHOT")
+implementation("com.mingliqiye.document:kotlin-module:2.8.0")
 ```
 
 `DocumentKotlinAutoConfiguration` 会自动把 `kotlinModule()` 注册到所有文本格式
@@ -291,4 +291,5 @@ Spring Framework 7.1
 - 适配模块使用 `-Xskip-metadata-version-check` 兼容仓库 Kotlin 2.0 与 Spring 7
   的 Kotlin 元数据；实际 Spring Boot 4 项目建议使用 Kotlin 2.2+。
 - 模块名以 `boot4` 结尾，javac 会提示模块名末端数字警告，不影响构建。
+
 

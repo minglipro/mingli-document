@@ -5,7 +5,7 @@
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-all:2.7.1")
+implementation("com.mingliqiye.document:mingli-document-all:2.8.0")
 ```
 
 ## 内容
