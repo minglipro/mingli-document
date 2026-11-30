@@ -3,7 +3,7 @@
 ## 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:jpa-hibernate:2.8.0")
+implementation("com.mingliqiye.document:jpa-hibernate:2.8.1")
 ```
 
 ## 能力

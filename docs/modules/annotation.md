@@ -6,7 +6,7 @@
 
 - 坐标：`com.mingliqiye.document:annotation`
 - 依赖：`com.mingliqiye.document:contract`（`api`）
-- 当前版本：`2.8.0`
+- 当前版本：`2.8.1`
 - 包名：`com.mingliqiye.document.annotation`
 - 目标字节码：JDK 8
 - 保留策略：除 `@DocumentEnumCodec` 外全部为 `RUNTIME`

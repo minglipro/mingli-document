@@ -3,7 +3,7 @@
 Spring Boot 4 / Spring Framework 7 的文本格式 `HttpMessageConverter` 适配器。
 
 - 坐标：`com.mingliqiye.document:spring-boot4`
-- 发布版本：`2.8.0`
+- 发布版本：`2.8.1`
 - 包名：`com.mingliqiye.document.spring.boot4.autoconfigure`
 - 目标字节码：JDK 17
 - JPMS 模块：`com.mingliqiye.document.spring.boot4`
@@ -210,16 +210,16 @@ spring-boot-autoconfigure
 业务项目按需添加：
 
 ```kotlin
-implementation("com.mingliqiye.document.format:yaml:2.8.0")
-implementation("com.mingliqiye.document.format:toml:2.8.0")
-implementation("com.mingliqiye.document.format:csv:2.8.0")
-implementation("com.mingliqiye.document.format:properties:2.8.0")
+implementation("com.mingliqiye.document.format:yaml:2.8.1")
+implementation("com.mingliqiye.document.format:toml:2.8.1")
+implementation("com.mingliqiye.document.format:csv:2.8.1")
+implementation("com.mingliqiye.document.format:properties:2.8.1")
 ```
 
 需要 Kotlin data class / value class / Kotlin object 支持时添加：
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.8.0")
+implementation("com.mingliqiye.document:kotlin-module:2.8.1")
 ```
 
 存在 `kotlin-module` 时，`DocumentKotlinAutoConfiguration` 会自动注册

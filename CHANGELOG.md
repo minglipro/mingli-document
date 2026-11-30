@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.8.1（2026-11-30）
+
+### 新增
+
+- `spring-boot4` 增加 `additional-spring-configuration-metadata.json`
+- 为 `document.config.*`、各格式专属配置和 `autoconfigure` 开关补充 IDE 自动补全元数据
+- 增加 8 个配置分组、76 个配置项和 9 组枚举提示
+
+### 变更
+
+- 通过 `spring-boot-configuration-processor` 合并手写额外元数据到 `spring-configuration-metadata.json`
+
+### 文档
+
+- 说明配置元数据只用于 IDE 提示，不参与运行时绑定
+
 ## 2.8.0（2026-11-30）
 
 ### 新增

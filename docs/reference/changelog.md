@@ -1,13 +1,14 @@
 # 变更记录
 
 本页是 `CHANGELOG.md` 的站点版，记录 `mingli-document` 各版本的公开能力变化。
-当前文档对应 `2.8.0`；最新条目之后的 `dev` 分支提交见文末
+当前文档对应 `2.8.1`；最新条目之后的 `dev` 分支提交见文末
 [后续 dev 变更](#后续-dev-变更)。
 
 ## 版本速览
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
+| `2.8.1` | Spring Boot 配置元数据 | `spring-boot4` 增加 IDE 自动补全元数据（76 项、9 组枚举提示） |
 | `2.8.0` | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` 文本格式自动配置与格式专属配置；新增 `document.config.*` 与独立开关 |
 | `2.7.1` | Jackson 依赖升级 | CBOR / Smile / benchmarks 统一 `2.23.0`；文档表格修复 |
 | `2.7.0` | 公共契约拆分与枚举值接口 | 新增 `contract` 模块；`annotation` 仅保留注解；`DocumentMapperApi` / `DocumentMapper` 拆分；`serialization-kotlin` 改为 `kotlin-module`；`DocumentEnum<T>` |
@@ -26,7 +27,19 @@
 | `1.1.0` | 高级数据绑定 | 文件/流 API、命名策略、多态、构造器注入、Builder、`$ref`、JSON Schema、安全限制 |
 | `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM |
 
-发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`、`v2.8.0`。
+发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`、`v2.8.0`、`v2.8.1`。
+
+## 2.8.1（2026-11-30）
+
+### 新增
+
+- `spring-boot4` 增加 `additional-spring-configuration-metadata.json`
+- 补充 `document.config.*`、各格式专属配置和 `autoconfigure` 开关的 IDE 自动补全
+- 8 个配置分组、76 个配置项、9 组枚举提示
+
+### 变更
+
+- 配置处理器把额外元数据合并为 `spring-configuration-metadata.json`
 
 ## 2.8.0（2026-11-30）
 

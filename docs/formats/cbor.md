@@ -12,14 +12,14 @@ CBOR 是纯二进制格式，Mapper 只实现字节 API：`parse(String)` / `for
 ## Maven 坐标与依赖
 
 ```kotlin
-implementation("com.mingliqiye.document.format:cbor:2.8.0")
+implementation("com.mingliqiye.document.format:cbor:2.8.1")
 ```
 
 | 项 | 值 |
 |---|---|
 | groupId | `com.mingliqiye.document.format` |
 | artifactId | `cbor` |
-| 版本 | `2.8.0` |
+| 版本 | `2.8.1` |
 | 传递依赖 | `core`、`exception`、`serialization` |
 | 第三方依赖 | `第三方底层库坐标.dataformat:CBOR 底层库:2.23.0` |
 | 字节码 | JDK 8 |

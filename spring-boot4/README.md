@@ -19,19 +19,19 @@ Properties
 发布版本：
 
 ```kotlin
-implementation("com.mingliqiye.document:spring-boot4:2.8.0")
+implementation("com.mingliqiye.document:spring-boot4:2.8.1")
 implementation("org.springframework.boot:spring-boot-starter-web:4.2.0")
 ```
 
 格式模块按需引入：
 
 ```kotlin
-implementation("com.mingliqiye.document.format:json:2.8.0")
-implementation("com.mingliqiye.document.format:xml:2.8.0")
-implementation("com.mingliqiye.document.format:yaml:2.8.0")
-implementation("com.mingliqiye.document.format:toml:2.8.0")
-implementation("com.mingliqiye.document.format:csv:2.8.0")
-implementation("com.mingliqiye.document.format:properties:2.8.0")
+implementation("com.mingliqiye.document.format:json:2.8.1")
+implementation("com.mingliqiye.document.format:xml:2.8.1")
+implementation("com.mingliqiye.document.format:yaml:2.8.1")
+implementation("com.mingliqiye.document.format:toml:2.8.1")
+implementation("com.mingliqiye.document.format:csv:2.8.1")
+implementation("com.mingliqiye.document.format:properties:2.8.1")
 ```
 
 全部格式依赖都是 `compileOnly`，不会由适配模块传递。
@@ -227,7 +227,7 @@ class DocumentMapperConfiguration {
 添加：
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.8.0")
+implementation("com.mingliqiye.document:kotlin-module:2.8.1")
 ```
 
 `DocumentKotlinAutoConfiguration` 会自动把 `kotlinModule()` 注册到所有文本格式

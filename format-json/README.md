@@ -5,7 +5,7 @@ JSON / JSONC 格式模块，行为对齐 参考实现 2.15.3 的 JSON 读写配�
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:json:2.8.0")
+implementation("com.mingliqiye.document.format:json:2.8.1")
 ```
 
 ## 主要 API

@@ -310,6 +310,13 @@
 - Gitea CI / Maven Central：已放弃
 - 私服 / GitHub Release 已发布
 
+## 2.8.1 交付状态
+
+- `spring-boot4` 增加 IDE 配置元数据
+- 8 个配置分组、76 个配置项、9 组枚举提示
+- 全量构建通过
+- dev / v2.8.1 / 私服 / 文档站点发布
+
 ## 2.8.0 交付状态
 
 - 新增 `@DocumentBeanCodec` KSP 纯代码生成
