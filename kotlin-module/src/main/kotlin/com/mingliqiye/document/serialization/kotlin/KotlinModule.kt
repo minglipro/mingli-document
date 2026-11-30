@@ -1,5 +1,7 @@
 package com.mingliqiye.document.serialization.kotlin
 
+import com.mingliqiye.document.serialization.DocumentMapper
+import com.mingliqiye.document.serialization.DocumentMapperBuilder
 import com.mingliqiye.document.serialization.DocumentModule
 import com.mingliqiye.document.serialization.ModuleSetupContext
 import com.mingliqiye.document.serialization.exception.DocumentSerializationException
@@ -36,7 +38,6 @@ import kotlin.reflect.KClass
  * @throws DocumentSerializationException value class 形态不受支持（例如泛型 value
  *   class、value class 嵌套 value class）时抛出
  */
-@JvmOverloads
 public fun kotlinModule(vararg valueClasses: KClass<*>): DocumentModule {
     val codecs = LinkedHashMap<Class<*>, KotlinValueClass>()
     for (kClass in valueClasses) {
@@ -75,3 +76,18 @@ internal class KotlinModule(
         }
     }
 }
+
+/**
+ * 向 Mapper Builder 注册 Kotlin 类型支持模块。
+ *
+ * 等价于：
+ * ```kotlin
+ * builder.addModule(kotlinModule(*valueClasses))
+ * ```
+ *
+ * @param valueClasses 需要额外注册标量编解码器的 Kotlin value class
+ * @return 当前 Builder
+ */
+public fun <T : DocumentMapper> DocumentMapperBuilder<T>.addKotlinModule(
+    vararg valueClasses: KClass<*>,
+): DocumentMapperBuilder<T> = addModule(kotlinModule(*valueClasses))

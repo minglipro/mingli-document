@@ -6,6 +6,7 @@ module com.mingliqiye.document.spring.boot4 {
     requires transitive com.mingliqiye.document.serialization;
     requires static com.mingliqiye.document.format.json;
     requires static com.mingliqiye.document.format.xml;
+    requires static com.mingliqiye.document.kotlin.module;
 
     requires spring.beans;
     requires spring.context;

@@ -107,10 +107,15 @@ class WebConfig : WebMvcConfigurer {
 ```text
 format-json
 format-xml
+kotlin-module（可选）
 spring-web
 spring-webmvc
 spring-boot-autoconfigure
 ```
+
+引入 `kotlin-module` 后，`DocumentKotlinAutoConfiguration` 会自动把
+`kotlinModule()` 注册到 JSON/XML Mapper，支持 data class、value class、Kotlin object
+等类型；未引入时自动配置不生效。
 
 JSON/XML 自动配置通过 `@ConditionalOnClass` 判断对应 `JsonMapper` / `XmlMapper`
 是否存在；未引入的格式不会注册转换器。

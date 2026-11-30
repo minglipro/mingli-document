@@ -13,12 +13,12 @@ import com.mingliqiye.document.serialization.DocumentMapperConfig
  * @see DocumentMapperConfig
  */
 @FunctionalInterface
-public interface DocumentBuilder {
+public fun interface DocumentBuilder {
     /**
      * 自定义 Mapper Builder。
      *
-     * @param config 当前格式的 Mapper Builder；JSON/XML 自动配置各自传入对应 Builder
+     * @param mapperBuilder 当前格式的 Mapper Builder；JSON/XML 自动配置各自传入对应 Builder
      * @param mapperConfig 创建 Mapper 时使用的配置快照
      */
-    public fun customize(config: DocumentMapperBuilder<*>, mapperConfig: DocumentMapperConfig)
+    public fun customize(mapperBuilder: DocumentMapperBuilder<*>, mapperConfig: DocumentMapperConfig)
 }

@@ -117,12 +117,22 @@ implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
 ```text
 format-json
 format-xml
+kotlin-module（可选）
 spring-web
 spring-webmvc
 spring-boot-autoconfigure
 ```
 
-业务项目通过 Spring Boot 4 starter 和所需格式模块提供。只引入
+业务项目通过 Spring Boot 4 starter 和所需格式模块提供。
+
+需要 Kotlin data class / value class / Kotlin object 支持时额外添加：
+
+```kotlin
+implementation("com.mingliqiye.document:kotlin-module:2.8.0-SNAPSHOT")
+```
+
+存在 `kotlin-module` 时，`DocumentKotlinAutoConfiguration` 会自动注册
+`kotlinModule()` 到 JSON/XML Mapper。只引入
 `format-json` 时只注册 JSON 转换器，只引入 `format-xml` 时只注册 XML 转换器。
 
 ## 请求示例
