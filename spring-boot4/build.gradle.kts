@@ -24,17 +24,21 @@ configurations.configureEach {
 }
 
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
-
-    api(project(":serialization"))
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     compileOnly(project(":format-json"))
     compileOnly(project(":format-xml"))
-    api("org.springframework:spring-web")
-    implementation("org.springframework:spring-webmvc")
-    implementation("org.springframework.boot:spring-boot-autoconfigure")
+    compileOnly("org.springframework:spring-web")
+    compileOnly("org.springframework:spring-webmvc")
+    compileOnly("org.springframework.boot:spring-boot-autoconfigure")
 
+    api(project(":serialization"))
+
+    testImplementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     testImplementation(project(":format-json"))
     testImplementation(project(":format-xml"))
+    testImplementation("org.springframework:spring-web")
+    testImplementation("org.springframework:spring-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-autoconfigure")
     testImplementation("org.springframework:spring-test")
     testImplementation("org.springframework.boot:spring-boot-test")
     testImplementation("org.assertj:assertj-core")

@@ -102,9 +102,14 @@ class WebConfig : WebMvcConfigurer {
 
 ## 依赖
 
+`spring-boot4` 的以下依赖都是 `compileOnly`，由业务项目的 Spring Boot / 格式模块提供：
+
 ```text
-compileOnly: format-json / format-xml
-runtime:     spring-web / spring-webmvc / spring-boot-autoconfigure
+format-json
+format-xml
+spring-web
+spring-webmvc
+spring-boot-autoconfigure
 ```
 
 JSON/XML 自动配置通过 `@ConditionalOnClass` 判断对应 `JsonMapper` / `XmlMapper`

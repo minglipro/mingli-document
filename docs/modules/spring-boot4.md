@@ -110,6 +110,21 @@ implementation("com.mingliqiye.document.format:xml:2.8.0-SNAPSHOT")
 
 只引入一个格式时，对应 `@ConditionalOnClass` 只会注册该格式的转换器。
 
+## 依赖说明
+
+以下依赖在 `spring-boot4` 中都是 `compileOnly`，不会由适配模块传递：
+
+```text
+format-json
+format-xml
+spring-web
+spring-webmvc
+spring-boot-autoconfigure
+```
+
+业务项目通过 Spring Boot 4 starter 和所需格式模块提供。只引入
+`format-json` 时只注册 JSON 转换器，只引入 `format-xml` 时只注册 XML 转换器。
+
 ## 请求示例
 
 ```kotlin
