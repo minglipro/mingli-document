@@ -28,6 +28,13 @@ internal object XmlDom {
         factory.isNamespaceAware = namespaceAware
         factory.isXIncludeAware = false
         factory.isExpandEntityReferences = false
+        // JDK 25 的 JAXP 默认把元素深度限制为 100，会先于本库自身的 maxDepth 校验失败；
+        // 关闭该限制以保持与 JDK 8/17/21 一致，深度防护仍由 XmlReader/XmlTokenReader 负责。
+        try {
+            factory.setAttribute("jdk.xml.maxElementDepth", 0)
+        } catch (_: IllegalArgumentException) {
+            // JDK 8 等不识别该属性时忽略。
+        }
         try {
             factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
             factory.setFeature("http://xml.org/sax/features/external-general-entities", false)
