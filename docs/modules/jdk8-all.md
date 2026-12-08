@@ -5,7 +5,7 @@ JDK 8 可用的模块聚合依赖。
 ## Maven 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-jdk8-all:2.8.1")
+implementation("com.mingliqiye.document:mingli-document-jdk8-all:2.8.2")
 ```
 
 ## 聚合内容

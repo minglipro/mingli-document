@@ -4,9 +4,9 @@
 变更与路线图。与「模块」章节的区别是：模块章节按模块讲职责与用法，参考章节按**主题**
 做全库索引，方便查签名、查行为、查异常。
 
-- 文档对应版本：`2.8.1`（Jackson 2.23.0 依赖升级；2.7.0 的 contract/Mapper 拆分/kotlin-module 改名）
+- 文档对应版本：`2.8.2`（Jackson 2.23.0 依赖升级；2.7.0 的 contract/Mapper 拆分/kotlin-module 改名）
 - 源码基线：`dev` 分支（文档编写时的仓库状态；`gradle.properties` 中
-  `projectVersion=2.8.1`）
+  `projectVersion=2.8.2`）
 - 目标平台：JDK 8+（Java record 支持需要 JDK 17+ 运行时 + `record-support` 模块）
 - 语言：Kotlin 2.0.0、Java 8+
 

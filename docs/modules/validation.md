@@ -3,7 +3,7 @@
 ## 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:validation:2.8.1")
+implementation("com.mingliqiye.document:validation:2.8.2")
 ```
 
 需要运行期提供 Jakarta Validation Provider，例如 Hibernate Validator。

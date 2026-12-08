@@ -1,4 +1,16 @@
-# 从 1.x 迁移到 2.8.1
+# 从 1.x 迁移到 2.8.2
+
+## 2.8.2
+
+2.8.2 变更：
+
+```text
+修复 JDK 17+ 强封装下 JDK 类型字段（URI/Path/File/URL/Duration/Optional 等）序列化崩溃
+反射访问不可访问成员时安全降级，不再抛 InaccessibleObjectException
+HttpMessageConverter 不再接管 Resource/InputStream/File/Path/URI/URL
+修复 JDK 25 下 format-xml 默认元素深度限制问题
+没有公开 API 变化
+```
 
 ## 2.8.1
 

@@ -5,7 +5,7 @@
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:contract:2.8.1")
+implementation("com.mingliqiye.document:contract:2.8.2")
 ```
 
 ## 内容

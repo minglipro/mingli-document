@@ -5,7 +5,7 @@
 Schema 适配到这套接口，`openapi` 再把它们翻译成 OpenAPI 3.0 文档。
 
 - 坐标：`com.mingliqiye.document:schema`
-- 当前版本：`2.8.1`
+- 当前版本：`2.8.2`
 - 包名：`com.mingliqiye.document.schema`
 - 目标字节码：JDK 8
 - 公开依赖：`com.mingliqiye.document:core`（`api`）
@@ -306,10 +306,10 @@ val document = OpenApiGenerator.of(config)
 
 ```kotlin
 // Gradle
-implementation("com.mingliqiye.document:schema:2.8.1")
+implementation("com.mingliqiye.document:schema:2.8.2")
 
 // 或使用 BOM
-implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.1"))
+implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.2"))
 implementation("com.mingliqiye.document:schema")
 ```
 

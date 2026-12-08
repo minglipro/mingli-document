@@ -22,7 +22,7 @@ ByteArrayPool
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document:core:2.8.1")
+implementation("com.mingliqiye.document:core:2.8.2")
 ```
 
 ## 示例

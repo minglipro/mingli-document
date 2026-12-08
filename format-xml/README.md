@@ -5,7 +5,7 @@ XML 格式模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:xml:2.8.1")
+implementation("com.mingliqiye.document.format:xml:2.8.2")
 ```
 
 ## 主要 API

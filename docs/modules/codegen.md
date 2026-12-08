@@ -7,7 +7,7 @@
 `@DocumentBeanCodec` 还可为 Kotlin Bean 生成直接读写 Node 的纯代码转换器，覆盖嵌套 Bean、集合、Map、枚举、命名/Include、自定义 converter、泛型嵌套和多态；详见 [codegen README](../../codegen/README.md)。
 
 - 坐标：`com.mingliqiye.document:codegen`
-- 当前版本：`2.8.1`
+- 当前版本：`2.8.2`
 - 包名：`com.mingliqiye.document.codegen`
 - 目标字节码：JDK 8
 - 实现依赖：`com.google.devtools.ksp:symbol-processing-api:2.0.0-1.0.21`
@@ -93,9 +93,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.mingliqiye.document:annotation:2.8.1")
-    implementation("com.mingliqiye.document:serialization:2.8.1")
-    ksp("com.mingliqiye.document:codegen:2.8.1")
+    implementation("com.mingliqiye.document:annotation:2.8.2")
+    implementation("com.mingliqiye.document:serialization:2.8.2")
+    ksp("com.mingliqiye.document:codegen:2.8.2")
 }
 ```
 
@@ -365,11 +365,11 @@ gradle :codegen-test:test
 
 ```kotlin
 // 作为 KSP 处理器
-ksp("com.mingliqiye.document:codegen:2.8.1")
+ksp("com.mingliqiye.document:codegen:2.8.2")
 
 // 使用 BOM 统一版本
 dependencies {
-    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.1"))
+    implementation(platform("com.mingliqiye.document:mingli-document-bom:2.8.2"))
     ksp("com.mingliqiye.document:codegen")
     api("com.mingliqiye.document:annotation")
     api("com.mingliqiye.document:serialization")

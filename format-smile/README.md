@@ -5,7 +5,7 @@ Smile 二进制格式模块。
 ## Maven
 
 ```kotlin
-implementation("com.mingliqiye.document.format:smile:2.8.1")
+implementation("com.mingliqiye.document.format:smile:2.8.2")
 ```
 
 ## 主要 API

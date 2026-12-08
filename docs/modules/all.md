@@ -5,7 +5,7 @@
 ## Maven 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:mingli-document-all:2.8.1")
+implementation("com.mingliqiye.document:mingli-document-all:2.8.2")
 ```
 
 ## 聚合内容

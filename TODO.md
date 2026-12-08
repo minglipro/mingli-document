@@ -1,6 +1,6 @@
 # TODO
 
-当前分支：`dev`，版本 `2.8.1`。
+当前分支：`dev`，版本 `2.8.2`。
 
 ## 已完成（2.4.0）
 
@@ -15,6 +15,16 @@
 - @DocumentNaming / @DocumentInclude
 - 对象映射便捷 API
 - reified 扩展迁移到 kotlin-module
+
+## 已完成（2.8.2）
+
+- 修复 JDK 17+ 强封装下 JDK 类型字段序列化崩溃（`InaccessibleObjectException`）
+- 流式 / Node 树写出路径 JDK 标量短路，`Path` 因实现 `Iterable` 单独特判
+- Bean 元数据反射改为可失败探测，不可访问成员安全降级
+- `DocumentHttpMessageConverter` 不再接管 `Resource` / `InputStream` / `File` / `Path` /
+  `URI` / `URL`
+- 修复 JDK 25 下 `format-xml` 的 JAXP 默认元素深度限制问题
+- 全量构建 1950 tests 通过（JDK 8 / 17 / 21 / 25）
 
 ## 已完成（2.8.1）
 

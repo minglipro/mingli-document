@@ -3,7 +3,7 @@
 ## 坐标
 
 ```kotlin
-implementation("com.mingliqiye.document:jdbc:2.8.1")
+implementation("com.mingliqiye.document:jdbc:2.8.2")
 ```
 
 ## 读取 ResultSet

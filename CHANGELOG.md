@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.8.2（2026-12-08）
+
+### 修复
+
+- 修复 JDK 17+ 强封装下，序列化含 `java.net.URI` 等 JDK 类型字段的 Bean 抛
+  `InaccessibleObjectException`、并被包装为 `HttpMessageNotWritableException` 的问题
+- 流式 `writeValue` 与 Node 树 `serializeValue` 两条写出路径对 JDK 类型（`URI` / `Path` /
+  `File` / `URL` / `Duration` / `Optional` 等）按标量 `toString()` 输出；`Path` 因实现
+  `Iterable`，在集合分支前单独处理
+- Bean 元数据反射访问改为可失败探测：JDK 9+ 不再因无法访问的字段/访问器抛异常，
+  JDK 8 回退原有行为
+- `DocumentHttpMessageConverter` 不再接管 `Resource` / `InputStream` / `File` / `Path` /
+  `URI` / `URL` 响应类型
+- 修复 JDK 25 下 `format-xml` 因 JAXP 默认 `jdk.xml.maxElementDepth=100` 导致的解析失败
+
+### 测试
+
+- 全量构建 1950 tests 通过（JDK 8 / 17 / 21 / 25）
+
+### 文档
+
+- 更新版本坐标到 `2.8.2`
+
 ## 2.8.1（2026-11-30）
 
 ### 新增

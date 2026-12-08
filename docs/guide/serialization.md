@@ -347,7 +347,7 @@ Mapper 会自动识别 record 组件：
 
 ```kotlin
 // 依赖：serialization（或任一格式模块）+ record-support（JDK 17+）
-implementation("com.mingliqiye.document:record-support:2.8.1")
+implementation("com.mingliqiye.document:record-support:2.8.2")
 ```
 
 ```java
@@ -416,7 +416,7 @@ public final class ReadOnlyUser {
 ### 引入模块
 
 ```kotlin
-implementation("com.mingliqiye.document:kotlin-module:2.8.1")
+implementation("com.mingliqiye.document:kotlin-module:2.8.2")
 ```
 
 ```kotlin

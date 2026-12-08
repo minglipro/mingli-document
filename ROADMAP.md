@@ -310,6 +310,18 @@
 - Gitea CI / Maven Central：已放弃
 - 私服 / GitHub Release 已发布
 
+## 2.8.2 交付状态
+
+- 修复 JDK 17+ 强封装下 JDK 类型字段（`URI` / `Path` / `File` / `URL` / `Duration` /
+  `Optional` 等）序列化抛出 `InaccessibleObjectException` 的问题
+- 流式与 Node 树写出路径对 JDK 类型按标量输出，`Path` 因实现 `Iterable` 单独处理
+- Bean 元数据反射改为可失败探测，不可访问的字段/访问器安全降级
+- `DocumentHttpMessageConverter` 不再接管 `Resource` / `InputStream` / `File` / `Path` /
+  `URI` / `URL` 响应类型
+- 修复 JDK 25 下 `format-xml` 的 JAXP 默认元素深度限制问题
+- 全量构建 1950 tests 通过（JDK 8 / 17 / 21 / 25）
+- dev / v2.8.2 / 私服 / 文档站点发布
+
 ## 2.8.1 交付状态
 
 - `spring-boot4` 增加 IDE 配置元数据

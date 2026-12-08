@@ -1,13 +1,14 @@
 # 变更记录
 
 本页是 `CHANGELOG.md` 的站点版，记录 `mingli-document` 各版本的公开能力变化。
-当前文档对应 `2.8.1`；最新条目之后的 `dev` 分支提交见文末
+当前文档对应 `2.8.2`；最新条目之后的 `dev` 分支提交见文末
 [后续 dev 变更](#后续-dev-变更)。
 
 ## 版本速览
 
 | 版本 | 主题 | 关键能力 |
 |---|---|---|
+| `2.8.2` | JDK 类型序列化修复与 JDK 25 兼容 | JDK 17+ 强封装下 `URI`/`Path`/`File`/`URL`/`Duration`/`Optional` 等字段按字符串输出；反射不可访问成员安全降级；Spring 转换器不再接管资源类型；JDK 25 XML 深度限制兼容 |
 | `2.8.1` | Spring Boot 配置元数据 | `spring-boot4` 增加 IDE 自动补全元数据（76 项、9 组枚举提示） |
 | `2.8.0` | Bean 纯代码生成、Spring Boot 4 适配 | 新增 `@DocumentBeanCodec`；新增 `spring-boot4` 文本格式自动配置与格式专属配置；新增 `document.config.*` 与独立开关 |
 | `2.7.1` | Jackson 依赖升级 | CBOR / Smile / benchmarks 统一 `2.23.0`；文档表格修复 |
@@ -27,7 +28,27 @@
 | `1.1.0` | 高级数据绑定 | 文件/流 API、命名策略、多态、构造器注入、Builder、`$ref`、JSON Schema、安全限制 |
 | `1.0.0` | 初始发布 | core/annotation/exception/schema/serialization/kotlin-module + 11 格式 + BOM |
 
-发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`、`v2.8.0`、`v2.8.1`。
+发布标签：`1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.4.0`、`v2.5.0`、`v2.5.1`、`v2.6.0`、`v2.7.0`、`v2.7.1`、`v2.8.0`、`v2.8.1`、`v2.8.2`。
+
+## 2.8.2（2026-12-08）
+
+### 修复
+
+- 修复 JDK 17+ 强封装下，序列化含 `java.net.URI` 等 JDK 类型字段的 Bean 抛
+  `InaccessibleObjectException`、并被包装为 `HttpMessageNotWritableException` 的问题
+- 流式 `writeValue` 与 Node 树 `serializeValue` 两条写出路径对 JDK 类型（`URI` / `Path` /
+  `File` / `URL` / `Duration` / `Optional` 等）按标量 `toString()` 输出；`Path` 因实现
+  `Iterable`，在集合分支前单独处理
+- Bean 元数据反射访问改为可失败探测：JDK 9+ 不再因无法访问的字段/访问器抛异常，
+  JDK 8 回退原有行为
+- `DocumentHttpMessageConverter` 不再接管 `Resource` / `InputStream` / `File` / `Path` /
+  `URI` / `URL` 响应类型
+- 修复 JDK 25 下 `format-xml` 因 JAXP 默认 `jdk.xml.maxElementDepth=100` 导致的解析失败
+
+### 变更
+
+- 全量构建 1950 tests 通过（JDK 8 / 17 / 21 / 25）
+- 版本坐标更新到 `2.8.2`
 
 ## 2.8.1（2026-11-30）
 
