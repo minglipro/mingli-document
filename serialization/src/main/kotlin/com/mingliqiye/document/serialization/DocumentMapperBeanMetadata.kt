@@ -115,11 +115,7 @@ internal fun DocumentMapperCore.createBeanCreator(type: Class<*>): BeanCreatorMe
         selected = constructor
     }
     val constructor = selected ?: return null
-    try {
-        constructor.isAccessible = true
-    } catch (e: Exception) {
-        throw DocumentSerializationException("Cannot access @DocumentCreator constructor of ${type.name}", e)
-    }
+    constructor.trySetAccessibleCompat()
     val parameters = constructor.parameters.mapIndexed { index, parameter ->
         createBeanCreatorParameter(type, index, parameter)
     }
@@ -189,14 +185,7 @@ internal fun DocumentMapperCore.createRecordBeanCreator(type: Class<*>): BeanCre
             "Cannot find canonical constructor of record ${type.name}; " +
                 "declare an @DocumentCreator constructor instead",
         )
-    try {
-        constructor.isAccessible = true
-    } catch (e: Exception) {
-        throw DocumentSerializationException(
-            "Cannot access canonical constructor of record ${type.name}",
-            e,
-        )
-    }
+    constructor.trySetAccessibleCompat()
     val parameters = components.mapIndexed { index, component ->
         createRecordBeanCreatorParameter(type, constructor, index, component)
     }
@@ -332,14 +321,7 @@ internal fun DocumentMapperCore.createBeanBuilder(type: Class<*>): BeanBuilderMe
             "@DocumentBuilder method ${factory.name} on ${type.name} must return a builder type",
         )
     }
-    try {
-        factory.isAccessible = true
-    } catch (e: Exception) {
-        throw DocumentSerializationException(
-            "Cannot access @DocumentBuilder method ${factory.name} on ${type.name}",
-            e,
-        )
-    }
+    factory.trySetAccessibleCompat()
     val buildMethod = findBuildMethod(type, builderType)
     return BeanBuilderMetadata(type, builderType, factory, buildMethod)
 }
@@ -384,14 +366,7 @@ internal fun DocumentMapperCore.findBuildMethod(ownerType: Class<*>, builderType
                 method.returnType.name,
         )
     }
-    try {
-        method.isAccessible = true
-    } catch (e: Exception) {
-        throw DocumentSerializationException(
-            "Cannot access @DocumentBuild method ${method.name} on builder ${builderType.name}",
-            e,
-        )
-    }
+    method.trySetAccessibleCompat()
     return method
 }
 
@@ -499,15 +474,14 @@ internal fun DocumentMapperCore.createBeanMetadata(type: Class<*>): BeanMetadata
         if (metadata.isIgnored()) {
             continue
         }
-        val field = findField(type, property.name)
         val readMethod = property.readMethod
             ?.takeIf { !Modifier.isStatic(it.modifiers) && it.parameterCount == 0 }
+            ?.takeIf { it.trySetAccessibleCompat() }
         val writeMethod = property.writeMethod
             ?.takeIf { !Modifier.isStatic(it.modifiers) && it.parameterCount == 1 }
-
-        readMethod?.isAccessible = true
-        writeMethod?.isAccessible = true
-        field?.isAccessible = true
+            ?.takeIf { it.trySetAccessibleCompat() }
+        val field = findField(type, property.name)
+            ?.takeIf { it.trySetAccessibleCompat() }
         val getter: java.util.function.Function<Any, Any?>? = when {
             readMethod != null -> BeanAccessorFactory.getter(readMethod) ?: java.util.function.Function<Any, Any?> { bean -> invoke(readMethod, bean) }
             field != null && !Modifier.isStatic(field.modifiers) && !field.isSynthetic ->
@@ -576,7 +550,9 @@ internal fun DocumentMapperCore.createBeanMetadata(type: Class<*>): BeanMetadata
         if (metadata.isIgnored()) {
             continue
         }
-        field.isAccessible = true
+        if (!field.trySetAccessibleCompat()) {
+            continue
+        }
         val setter: ((Any, Any?) -> Unit)? =
             if (Modifier.isFinal(field.modifiers)) {
                 null
@@ -623,7 +599,7 @@ internal fun DocumentMapperCore.createBeanMetadata(type: Class<*>): BeanMetadata
         if (metadata.isIgnored()) {
             continue
         }
-        method.isAccessible = true
+        method.trySetAccessibleCompat()
         val setter: java.util.function.BiConsumer<Any, Any?> = BeanAccessorFactory.setter(method)
             ?: java.util.function.BiConsumer<Any, Any?> { bean, value ->
                 invoke(method, bean, value)

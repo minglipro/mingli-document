@@ -3,11 +3,13 @@ package com.mingliqiye.document.spring.boot4
 import com.mingliqiye.document.format.json.JsonMapper
 import com.mingliqiye.document.format.xml.XmlMapper
 import com.mingliqiye.document.spring.boot4.autoconfigure.DocumentHttpMessageConverter
+import org.springframework.core.io.FileSystemResource
 import org.springframework.http.MediaType
 import org.springframework.mock.http.MockHttpInputMessage
 import org.springframework.mock.http.MockHttpOutputMessage
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 public class SpringSample {
@@ -74,6 +76,21 @@ class DocumentHttpMessageConverterTest {
         assertTrue(converter.canWrite(SpringSample::class.java, MediaType.APPLICATION_JSON))
         assertTrue(converter.canWrite(SpringSample::class.java, MediaType.parseMediaType("application/problem+json")))
         assertTrue(converter.canWrite(SpringSample::class.java, MediaType.APPLICATION_XML).not())
+    }
+
+    @Test
+    fun converterRejectsResourceTypes() {
+        val converter = jsonConverter()
+        assertFalse(converter.canWrite(java.io.File::class.java, MediaType.APPLICATION_JSON))
+        assertFalse(converter.canWrite(java.nio.file.Path::class.java, MediaType.APPLICATION_JSON))
+        assertFalse(converter.canWrite(java.net.URI::class.java, MediaType.APPLICATION_JSON))
+        assertFalse(converter.canWrite(java.net.URL::class.java, MediaType.APPLICATION_JSON))
+        assertFalse(
+            converter.canWrite(FileSystemResource::class.java, MediaType.APPLICATION_JSON),
+        )
+        assertFalse(converter.canWrite(java.io.ByteArrayInputStream::class.java, MediaType.APPLICATION_JSON))
+        assertTrue(converter.canWrite(SpringSample::class.java, MediaType.APPLICATION_JSON))
+        assertTrue(converter.canWrite(java.util.ArrayList::class.java, MediaType.APPLICATION_JSON))
     }
 
     @Test

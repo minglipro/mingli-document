@@ -19,6 +19,7 @@ import java.lang.reflect.TypeVariable
 import java.lang.reflect.WildcardType
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.nio.file.Path
 import java.util.IdentityHashMap
 import java.util.LinkedHashMap
 import java.lang.reflect.Array as ReflectArray
@@ -104,6 +105,8 @@ internal fun DocumentMapperCore.serializeValue(
                 StringNode.of(value.name)
             }
         }
+        // Path 是 Iterable，必须在集合分支之前按标量写出，否则会迭代出 Path 元素并无限递归。
+        is Path -> StringNode.of(value.toString())
         is Map<*, *> -> serializeMap(value, seen, depth, declaredType, path, pointer, references)
         is Iterable<*> -> serializeIterable(value, seen, depth, declaredType, path, pointer, references)
         is Array<*> -> serializeArray(value, seen, depth, declaredType, path, pointer, references)
@@ -111,6 +114,8 @@ internal fun DocumentMapperCore.serializeValue(
             val type = value.javaClass
             if (type.isArray) {
                 serializeReflectArray(value, seen, depth, declaredType, path, pointer, references)
+            } else if (isJdkScalarType(type)) {
+                StringNode.of(value.toString())
             } else {
                 serializeBean(value, seen, depth, path, pointer, references)
             }

@@ -6,6 +6,7 @@ import com.mingliqiye.document.core.BinaryNode
 import com.mingliqiye.document.core.Node
 import com.mingliqiye.document.serialization.exception.DocumentSerializationException
 import java.lang.reflect.Type
+import java.nio.file.Path
 import java.util.IdentityHashMap
 import java.lang.reflect.Array as ReflectArray
 
@@ -95,6 +96,8 @@ internal fun DocumentMapperCore.writeValue(
                 writer.writeString(value.name)
             }
         }
+        // Path 是 Iterable，必须在集合分支之前按标量写出，否则会迭代出 Path 元素并无限递归。
+        is Path -> writer.writeString(value.toString())
         is Map<*, *> -> {
             val valueType = mapValueType(declaredType)
             writer.startObject()
@@ -141,6 +144,8 @@ internal fun DocumentMapperCore.writeValue(
             val type = value.javaClass
             if (type.isArray) {
                 writeReflectArray(value, seen, depth, path, writer, declaredType)
+            } else if (isJdkScalarType(type)) {
+                writer.writeString(value.toString())
             } else {
                 writeBean(value, seen, depth, path, writer)
             }
